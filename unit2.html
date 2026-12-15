@@ -3,281 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PHP Programming: Unit II (Syntax, Variables, Data Types, Operators & Conditionals) In-Depth</title>
+<title>Software Testing Methodologies: Unit II in Depth</title>
 <style>
-:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
-@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
 header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
 header b{font-size:1.2rem}
 #menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
 .wrap{display:flex;min-height:calc(100vh - 52px)}
-aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside{width:290px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
 aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
-aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.9rem;border-left:3px solid transparent;line-height:1.35}
 aside a:hover{background:var(--gl)}
 aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
-main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+main{flex:1;min-width:0;max-width:880px;padding:24px 32px 60px}
 h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
 .meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
-h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
-h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+h2{font-size:1.3rem;margin:30px 0 8px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.05rem;margin:20px 0 4px;color:var(--gd)}
 p,ul,ol{margin:10px 0}
-li{margin:5px 0}
+li{margin:4px 0}
 code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
 .cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
 pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
 pre code{background:none;padding:0}
-.out{border-top:1px dashed var(--line);background:var(--gl)}
-.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
-.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
-.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
-.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
-.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
-.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
-.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
-.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
-.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
-.pros h4{color:var(--gd)}
-.cons h4{color:var(--badb)}
-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--g);color:#fff}
 .tw{overflow-x:auto}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
 .nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
 .nav button:hover{background:var(--gd)}
-@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-300px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}}
 </style>
 </head>
 <body>
-<header><button id="menu" aria-label="Topics">Topics</button><b>PHP Programming &mdash; Unit II (Syntax, Variables &amp; Conditionals)</b></header>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Software Testing Tutorial</b></header>
 <div class="wrap"><aside id="side"></aside><main id="main"></main></div>
 <script>
-const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'PHP Code Example & Rendered Browser Output')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Rendered Browser Output / Interactive Simulator</b><div class="render">'+out+'</div></div>':'')+'</div>';
-const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Pitfalls</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
-const T=[];
-const add=(u,t,h)=>T.push({u,t,h});
+const T = [{"u": "Unit II", "t": "1. Flow Graphs & Path Testing Fundamentals", "h": "\n<h2>What is Path Testing &amp; Control Flow Graphs (CFGs)?</h2>\n<p><b>Path Testing</b> is a structural (white-box) testing methodology developed by Boris Beizer that uses the internal control structure of a program to select test paths. Rather than guessing inputs from specifications alone, testers translate source code into a directed graph called a <b>Control Flow Graph (CFG)</b> and choose paths through it.</p>\n\n<svg viewBox=\"0 0 760 270\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Control Flow Graph (CFG) Elements &amp; Mapping</text>\n\n  <!-- Left: Flowchart vs Flowgraph -->\n  <rect x=\"25\" y=\"42\" width=\"230\" height=\"205\" rx=\"8\" fill=\"var(--bg)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/>\n  <text x=\"140\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">CFG Building Blocks</text>\n  <circle cx=\"55\" cy=\"95\" r=\"14\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"55\" y=\"99\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">N</text>\n  <text x=\"82\" y=\"92\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--ink)\">Process Block (Node)</text>\n  <text x=\"82\" y=\"106\" font-size=\"9.5\" fill=\"var(--mut)\">Sequential statements; 1 entry, 1 exit</text>\n\n  <polygon points=\"55,125 71,141 55,157 39,141\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"55\" y=\"145\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">D</text>\n  <text x=\"82\" y=\"138\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--ink)\">Decision Node</text>\n  <text x=\"82\" y=\"152\" font-size=\"9.5\" fill=\"var(--mut)\">Branching point (if, while, switch)</text>\n\n  <circle cx=\"55\" cy=\"186\" r=\"11\" fill=\"var(--gl)\" stroke=\"var(--gd)\" stroke-width=\"2\"/>\n  <text x=\"55\" y=\"190\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">J</text>\n  <text x=\"82\" y=\"183\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--ink)\">Junction Node</text>\n  <text x=\"82\" y=\"197\" font-size=\"9.5\" fill=\"var(--mut)\">Where 2+ control links merge</text>\n\n  <line x1=\"40\" y1=\"224\" x2=\"70\" y2=\"224\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <polygon points=\"68,220 76,224 68,228\" fill=\"var(--g)\"/>\n  <text x=\"82\" y=\"222\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--ink)\">Link (Directed Edge)</text>\n  <text x=\"82\" y=\"236\" font-size=\"9.5\" fill=\"var(--mut)\">Control transfer between nodes</text>\n\n  <!-- Right: Sample CFG -->\n  <rect x=\"280\" y=\"42\" width=\"455\" height=\"205\" rx=\"8\" fill=\"var(--bg)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/>\n  <text x=\"507\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">Sample CFG (If-Else Followed by Loop)</text>\n\n  <circle cx=\"330\" cy=\"145\" r=\"16\" fill=\"#2f8d46\"/>\n  <text x=\"330\" y=\"149\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#fff\">1</text>\n  <text x=\"330\" y=\"174\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">Entry</text>\n\n  <line x1=\"346\" y1=\"145\" x2=\"386\" y2=\"145\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <polygon points=\"384,141 392,145 384,149\" fill=\"var(--g)\"/>\n\n  <circle cx=\"408\" cy=\"145\" r=\"16\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"408\" y=\"149\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">2</text>\n  <text x=\"408\" y=\"174\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">Decision</text>\n\n  <!-- True branch -->\n  <path d=\"M 418 132 Q 455 90 492 102\" fill=\"none\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <polygon points=\"490,97 498,104 488,106\" fill=\"var(--g)\"/>\n  <text x=\"455\" y=\"92\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">a (T)</text>\n  <circle cx=\"512\" cy=\"108\" r=\"15\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"512\" y=\"112\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">3</text>\n\n  <!-- False branch -->\n  <path d=\"M 418 158 Q 455 200 492 188\" fill=\"none\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <polygon points=\"488,184 498,186 490,193\" fill=\"var(--g)\"/>\n  <text x=\"455\" y=\"206\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--badb)\">b (F)</text>\n  <circle cx=\"512\" cy=\"182\" r=\"15\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"512\" y=\"186\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">4</text>\n\n  <!-- Merge to Junction 5 -->\n  <line x1=\"526\" y1=\"114\" x2=\"576\" y2=\"138\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <line x1=\"526\" y1=\"176\" x2=\"576\" y2=\"152\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <circle cx=\"592\" cy=\"145\" r=\"16\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"592\" y=\"149\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">5</text>\n  <text x=\"592\" y=\"174\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">Junction</text>\n\n  <!-- Loop back edge -->\n  <path d=\"M 592 129 C 592 70, 408 70, 408 126\" fill=\"none\" stroke=\"#e67e22\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <polygon points=\"404,123 408,131 412,123\" fill=\"#e67e22\"/>\n  <text x=\"500\" y=\"75\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#e67e22\">Loop back (e)</text>\n\n  <!-- Exit -->\n  <line x1=\"608\" y1=\"145\" x2=\"668\" y2=\"145\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <polygon points=\"666,141 674,145 666,149\" fill=\"var(--g)\"/>\n  <text x=\"641\" y=\"138\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">f</text>\n  <circle cx=\"690\" cy=\"145\" r=\"16\" fill=\"#1f6b33\"/>\n  <text x=\"690\" y=\"149\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#fff\">6</text>\n  <text x=\"690\" y=\"174\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">Exit</text>\n</svg>\n\n<h2>Path Testing Coverage Hierarchy (P<sub>&infin;</sub>, P<sub>1</sub>, P<sub>2</sub>)</h2>\n<p>Beizer defines a strict hierarchy of structural path coverage criteria\u2014stronger criteria automatically satisfy weaker ones:</p>\n<div class=\"tw\"><table>\n<tr><th>Criterion</th><th>Formal Name</th><th>Requirement</th><th>Strength &amp; Practicality</th></tr>\n<tr><td><b>C<sub>1</sub> (Statement Coverage)</b></td><td>Node Coverage</td><td>Every node (statement block) in the CFG is executed at least once.</td><td>Weakest metric; can miss bugs in false branches of <code>if</code> without <code>else</code>.</td></tr>\n<tr><td><b>C<sub>2</sub> (Branch Coverage)</b></td><td>Link / Edge Coverage</td><td>Every outgoing link (True &amp; False outcomes of every decision) is traversed at least once.</td><td>Minimum mandatory standard for unit testing; stronger than C<sub>1</sub>.</td></tr>\n<tr><td><b>P<sub>1</sub> / P<sub>2</sub></b></td><td>Structured Path Subset</td><td>Exercise every branch plus meaningful loop iterations (0, 1, 2, max passes).</td><td>Practical engineering compromise used in industry.</td></tr>\n<tr><td><b>P<sub>&infin;</sub> (All Paths)</b></td><td>Complete Path Coverage</td><td>Every possible execution path from Entry to Exit is tested.</td><td>Strongest, but <b>impossible</b> in general due to loops and exponential branch combinations.</td></tr>\n</table></div>\n\n<h2>Worked Example: Statement (C<sub>1</sub>) vs. Branch (C<sub>2</sub>) Coverage</h2>\n<div class=\"cb\"><div class=\"ch\">C / Java Snippet &amp; Test Derivation</div><pre><code>int compute(int x, int y) {\n    int z = x;\n    if (y &gt; 0) {        // Decision D1\n        z = z + y;      // Node N2\n    }\n    return z;           // Exit N3\n}\n\n// Test Case 1: (x = 5, y = 3) -> Executes N1 -> D1(True) -> N2 -> N3.\n// Achieves 100% Statement Coverage (C1), but ONLY 50% Branch Coverage (D1=False untested)!\n// Test Case 2: (x = 5, y = -2) -> Executes N1 -> D1(False) -> N3.\n// Together, TC1 + TC2 achieve 100% Branch Coverage (C2).</code></pre></div>\n\n<h2>Advantages &amp; Disadvantages of Path Testing</h2>\n<div class=\"tw\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>\n  <ul>\n    <li>Catches <b>65%+ of all unit-level structural bugs</b> (missing branches, wrong conditions, dead code).</li>\n    <li>Provides quantitative coverage metrics (C<sub>1</sub>, C<sub>2</sub>) to measure test completeness.</li>\n    <li>Forces thorough inspection of internal control logic.</li>\n  </ul>\n</td><td>\n  <ul>\n    <li>Does <b>not</b> detect missing specifications (features never coded have no paths in the CFG).</li>\n    <li>Exponential path explosion when many sequential <code>if</code> statements or loops exist.</li>\n    <li>Requires full access to source code (white-box only).</li>\n  </ul>\n</td></tr>\n</table></div>\n"}, {"u": "Unit II", "t": "2. Achievable Paths, Path Selection & Predicates", "h": "\n<h2>Path Predicates &amp; Achievable (Feasible) Paths</h2>\n<p>Not every geometric path traced through a Control Flow Graph can actually be executed by real input data. A path is <b>achievable (feasible)</b> if and only if there exists at least one set of input values that satisfies every branch condition along that path.</p>\n\n<ul>\n  <li><b>Process Step:</b> A sequence of statements uninterrupted by decisions or junctions.</li>\n  <li><b>Predicate:</b> The logical condition evaluated at a decision node (e.g., <code>x &gt; 10</code>).</li>\n  <li><b>Path Predicate Expression:</b> The logical conjunction (<code>AND</code>) of all predicates along a chosen path, expressed purely in terms of the program's <b>input variables</b> (by symbolically substituting intermediate assignments).</li>\n  <li><b>Unachievable (Infeasible) Path:</b> A path whose path predicate reduces to a logical contradiction (<code>FALSE</code>), such as <code>(x &gt; 10) AND (x &lt; 5)</code>.</li>\n</ul>\n\n<svg viewBox=\"0 0 760 220\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Correlated Decisions &amp; Unachievable Paths</text>\n\n  <circle cx=\"70\" cy=\"115\" r=\"16\" fill=\"#2f8d46\"/>\n  <text x=\"70\" y=\"119\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#fff\">In</text>\n  <line x1=\"86\" y1=\"115\" x2=\"145\" y2=\"115\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n\n  <!-- D1 -->\n  <polygon points=\"185,82 225,115 185,148 145,115\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"185\" y=\"119\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">X &gt; 10?</text>\n\n  <!-- D1 True -->\n  <path d=\"M 215 98 Q 275 55 335 80\" fill=\"none\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"275\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">True (X &gt; 10)</text>\n\n  <!-- D1 False -->\n  <path d=\"M 215 132 Q 275 175 335 150\" fill=\"none\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"275\" y=\"176\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--badb)\">False (X &le; 10)</text>\n\n  <!-- Junction -->\n  <circle cx=\"350\" cy=\"115\" r=\"14\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"350\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">J</text>\n  <line x1=\"364\" y1=\"115\" x2=\"415\" y2=\"115\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n\n  <!-- D2 -->\n  <polygon points=\"455,82 495,115 455,148 415,115\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"455\" y=\"119\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">X &lt; 5?</text>\n\n  <!-- D2 True -->\n  <path d=\"M 485 98 Q 545 55 605 80\" fill=\"none\" stroke=\"var(--badb)\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <text x=\"545\" y=\"64\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--badb)\">True (X &lt; 5)</text>\n\n  <!-- D2 False -->\n  <path d=\"M 485 132 Q 545 175 605 150\" fill=\"none\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"545\" y=\"176\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">False (X &ge; 5)</text>\n\n  <circle cx=\"620\" cy=\"115\" r=\"16\" fill=\"#1f6b33\"/>\n  <text x=\"620\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#fff\">Out</text>\n\n  <text x=\"380\" y=\"204\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"var(--badb)\">Path [D1=True, D2=True] requires (X &gt; 10) AND (X &lt; 5) = FALSE &rarr; UNACHIEVABLE PATH!</text>\n</svg>\n\n<h2>Path Sensitizing &amp; Heuristic Selection Rules</h2>\n<p><b>Path Sensitizing</b> is the act of finding a set of input values that forces the program to execute a chosen path:</p>\n<ol>\n  <li><b>Identify Independent vs. Correlated Decisions:</b> If a variable is modified between two decisions, rewrite the second predicate in terms of original inputs (symbolic execution).</li>\n  <li><b>Cover Uncorrelated Decisions First:</b> Choose simple, straight-line paths that cover the maximum number of untested links in one run.</li>\n  <li><b>Handle Loops Systematically (Beizer's Loop Testing Rules):</b>\n    <ul>\n      <li><b>Case 1 (Zero iterations):</b> Bypass the loop completely (if entry condition allows).</li>\n      <li><b>Case 2 (One iteration):</b> Enter the loop once to verify loop initialization and exit.</li>\n      <li><b>Case 3 (Two iterations):</b> Verify loop-carried data dependencies across consecutive passes.</li>\n      <li><b>Case 4 (Typical <i>k</i>, <i>N-1</i>, <i>N</i>, <i>N+1</i> iterations):</b> Test normal operation and upper boundary limits.</li>\n    </ul>\n  </li>\n</ol>\n\n<h2>Worked Example: Solving Path Predicates</h2>\n<div class=\"cb\"><div class=\"ch\">Symbolic Substitution &amp; Input Derivation</div><pre><code>Read(A, B);\nX = A + B;\nif (X &gt; 20) {          // Predicate P1: (A + B) &gt; 20\n    Y = X - 5;\n} else {\n    Y = X + 10;\n}\nif (Y == 25) {         // Predicate P2: Y == 25\n    Print(\"Target\");\n}\n\n// Goal: Sensitize Path [P1 = True, P2 = True]\n// Step 1: Along P1 = True, Y is assigned (X - 5) = (A + B - 5).\n// Step 2: Substitute Y into P2: (A + B - 5 == 25)  ==&gt;  A + B == 30.\n// Step 3: Check consistency with P1: (30 &gt; 20) is TRUE!\n// Sensitizing Test Input: A = 18, B = 12 (Achievable Path).</code></pre></div>\n\n<h2>Advantages &amp; Disadvantages of Path Sensitizing</h2>\n<div class=\"tw\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>\n  <ul>\n    <li>Reveals dead/unreachable code and contradictory branch logic during predicate analysis.</li>\n    <li>Provides exact mathematical input values rather than blind trial-and-error.</li>\n  </ul>\n</td><td>\n  <ul>\n    <li>Solving non-linear predicates (e.g., <code>x\u00b2 + y\u00b2 == z\u00b2</code> or pointer aliasing) is computationally undecidable in general.</li>\n    <li>Manual symbolic substitution becomes tedious for deeply nested procedures.</li>\n  </ul>\n</td></tr>\n</table></div>\n"}, {"u": "Unit II", "t": "3. Path Instrumentation", "h": "\n<h2>What is Path Instrumentation &amp; the Coincidental Correctness Problem?</h2>\n<p>When executing a test case, simply observing that the program produced the <b>right output</b> does <b>not</b> prove it took the <b>intended path</b>. A bug in one branch can accidentally produce the same output as the correct branch\u2014a phenomenon called <b>Coincidental Correctness</b>.</p>\n<p><b>Path Instrumentation</b> solves this by inserting diagnostic probes (counters, trace statements, or markers) into the program so testers can verify the <i>exact sequence of nodes and links</i> traversed during execution.</p>\n\n<svg viewBox=\"0 0 760 210\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Coincidental Correctness vs. Link Marker Instrumentation</text>\n\n  <!-- Example of Coincidental Correctness -->\n  <rect x=\"25\" y=\"42\" width=\"335\" height=\"148\" rx=\"8\" fill=\"var(--bad)\" stroke=\"var(--badb)\" stroke-width=\"1.6\"/>\n  <text x=\"192\" y=\"63\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--badb)\">Coincidental Correctness Trap</text>\n  <text x=\"40\" y=\"85\" font-size=\"10.5\" fill=\"var(--ink)\">Spec: if (x == 2) y = x + 2; else y = x * 2;</text>\n  <text x=\"40\" y=\"105\" font-size=\"10.5\" fill=\"var(--ink)\">Buggy Code: if (x == 3) y = x + 2; else y = x * 2;</text>\n  <text x=\"40\" y=\"128\" font-size=\"10.5\" fill=\"var(--ink)\">Test Input: x = 2 &rarr; Takes ELSE branch, gives y = 4.</text>\n  <text x=\"40\" y=\"148\" font-size=\"10.5\" fill=\"var(--ink)\">Expected Output for x = 2 is ALSO y = 4!</text>\n  <text x=\"40\" y=\"172\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--badb)\">Output matches, but THEN branch was NEVER tested!</text>\n\n  <!-- Link Marker Solution -->\n  <rect x=\"395\" y=\"42\" width=\"340\" height=\"148\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.6\"/>\n  <text x=\"565\" y=\"63\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--gd)\">Link Marker Instrumentation</text>\n  <text x=\"410\" y=\"86\" font-size=\"10.5\" fill=\"var(--ink)\">1. Assign unique ID to every link: L1, L2, L3...</text>\n  <text x=\"410\" y=\"108\" font-size=\"10.5\" fill=\"var(--ink)\">2. Insert trace probe on each link: record(\"L2\")</text>\n  <text x=\"410\" y=\"130\" font-size=\"10.5\" fill=\"var(--ink)\">3. Run test x = 2 &rarr; Trace log outputs: [L1, L3]</text>\n  <text x=\"410\" y=\"152\" font-size=\"10.5\" fill=\"var(--ink)\">4. Compare Actual Trace [L1, L3] vs Expected [L1, L2]</text>\n  <text x=\"410\" y=\"172\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">Mismatch immediately exposes the wrong branch!</text>\n</svg>\n\n<h2>Types of Path Instrumentation Techniques</h2>\n<div class=\"tw\"><table>\n<tr><th>Technique</th><th>How It Works</th><th>What It Detects</th></tr>\n<tr><td><b>1. Interpretive Trace Program</b></td><td>Runs the program inside an interpreter/debugger that logs every instruction, branch, and register value executed.</td><td>Complete instruction-level path trace without modifying source code (very slow).</td></tr>\n<tr><td><b>2. Traversal Markers (Link Markers)</b></td><td>Inserts unique print/log tags on every CFG link (e.g., <code>trace += \"L2-\"</code>) to record the exact ordered path string.</td><td>Exact path order, missing links, and coincidental correctness.</td></tr>\n<tr><td><b>3. Two-Link Marker Method</b></td><td>Places markers at both the <b>beginning</b> and <b>end</b> of every link so every node has an entry tag and exit tag.</td><td>Catches wild jumps (corrupted <code>goto</code>/pointers) that enter the middle of a process block.</td></tr>\n<tr><td><b>4. Link Counters</b></td><td>Increments an integer counter array <code>count[link_id]++</code> each time a link executes rather than printing strings.</td><td>Low-overhead branch coverage measurement and loop iteration counts (loses exact ordering).</td></tr>\n</table></div>\n\n<h2>Worked Example: Link Counter vs. Link Marker</h2>\n<div class=\"cb\"><div class=\"ch\">Instrumented Code Example</div><pre><code>int link_count[4] = {0, 0, 0, 0};\nString path_trace = \"\";\n\nvoid checkNumber(int n) {\n    link_count[0]++; path_trace += \"L0-&gt;\";\n    if (n &gt;= 0) {\n        link_count[1]++; path_trace += \"L1-&gt;\";\n        print(\"Non-negative\");\n    } else {\n        link_count[2]++; path_trace += \"L2-&gt;\";\n        print(\"Negative\");\n    }\n    link_count[3]++; path_trace += \"L3\";\n}\n// Running checkNumber(5) produces:\n// path_trace = \"L0-&gt;L1-&gt;L3\", link_count = [1, 1, 0, 1]</code></pre></div>\n\n<h2>Advantages &amp; Disadvantages of Path Instrumentation</h2>\n<div class=\"tw\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>\n  <ul>\n    <li>Eliminates false confidence caused by coincidental correctness.</li>\n    <li>Automates branch/statement coverage reporting (e.g., JaCoCo, gcov, Istanbul).</li>\n    <li>Detects illegal mid-block jumps when two-link markers are used.</li>\n  </ul>\n</td><td>\n  <ul>\n    <li><b>Probe Effect (Heisenbug):</b> Instrumentation overhead alters execution timing, which can mask race conditions in real-time/concurrent systems.</li>\n    <li>Increases executable binary size, memory usage, and execution time.</li>\n  </ul>\n</td></tr>\n</table></div>\n"}, {"u": "Unit II", "t": "4. Application & Transaction Flow Testing Techniques", "h": "\n<h2>Application of Path Testing</h2>\n<p>Path testing is most effective during <b>unit and component testing</b> of new or modified code\u2014especially modules with dense conditional logic, mathematical formulas, parsers, and device drivers. Every bug discovered via path testing should be analyzed to improve unit-level checklists.</p>\n\n<h2>What is Transaction Flow Testing?</h2>\n<p>While a Control Flow Graph models <b>code execution</b> inside a module, a <b>Transaction Flow Graph (TFG)</b> models a <b>functional workflow (transaction)</b> from the user's or system's perspective\u2014such as processing an ATM withdrawal, an airline ticket booking, or an online order.</p>\n\n<svg viewBox=\"0 0 760 225\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Transaction Flow Graph (ATM Withdrawal Example)</text>\n\n  <!-- Start -->\n  <rect x=\"20\" y=\"95\" width=\"85\" height=\"40\" rx=\"6\" fill=\"#2f8d46\"/>\n  <text x=\"62\" y=\"119\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#fff\">Insert Card</text>\n  <line x1=\"105\" y1=\"115\" x2=\"135\" y2=\"115\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n\n  <!-- Validate PIN -->\n  <polygon points=\"180,82 225,115 180,148 135,115\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"180\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">PIN OK?</text>\n\n  <!-- Retry Loop -->\n  <path d=\"M 180 82 C 180 42, 115 42, 115 108\" fill=\"none\" stroke=\"#e67e22\" stroke-width=\"1.6\" stroke-dasharray=\"4,3\"/>\n  <text x=\"150\" y=\"46\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#e67e22\">No (&lt;3 tries)</text>\n\n  <!-- Eat Card -->\n  <line x1=\"180\" y1=\"148\" x2=\"180\" y2=\"178\" stroke=\"var(--badb)\" stroke-width=\"1.6\"/>\n  <rect x=\"130\" y=\"178\" width=\"100\" height=\"32\" rx=\"5\" fill=\"var(--bad)\" stroke=\"var(--badb)\" stroke-width=\"1.5\"/>\n  <text x=\"180\" y=\"198\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--badb)\">Retain Card (Exit)</text>\n\n  <!-- Yes -> Balance Check -->\n  <line x1=\"225\" y1=\"115\" x2=\"265\" y2=\"115\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"245\" y=\"108\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--gd)\">Yes</text>\n\n  <polygon points=\"315,82 365,115 315,148 265,115\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"315\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">Funds OK?</text>\n\n  <!-- Split (Parallel Fork) -->\n  <line x1=\"365\" y1=\"115\" x2=\"405\" y2=\"115\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <rect x=\"405\" y=\"88\" width=\"14\" height=\"54\" fill=\"var(--gd)\"/>\n  <text x=\"412\" y=\"78\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--gd)\">Split</text>\n\n  <!-- Parallel Steps -->\n  <line x1=\"419\" y1=\"98\" x2=\"455\" y2=\"75\" stroke=\"var(--g)\" stroke-width=\"1.6\"/>\n  <rect x=\"455\" y=\"55\" width=\"110\" height=\"34\" rx=\"5\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.5\"/>\n  <text x=\"510\" y=\"76\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">Dispense Cash</text>\n\n  <line x1=\"419\" y1=\"132\" x2=\"455\" y2=\"155\" stroke=\"var(--g)\" stroke-width=\"1.6\"/>\n  <rect x=\"455\" y=\"140\" width=\"110\" height=\"34\" rx=\"5\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.5\"/>\n  <text x=\"510\" y=\"161\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">Debit Account</text>\n\n  <!-- Merge (Join) -->\n  <line x1=\"565\" y1=\"72\" x2=\"600\" y2=\"98\" stroke=\"var(--g)\" stroke-width=\"1.6\"/>\n  <line x1=\"565\" y1=\"157\" x2=\"600\" y2=\"132\" stroke=\"var(--g)\" stroke-width=\"1.6\"/>\n  <rect x=\"600\" y=\"88\" width=\"14\" height=\"54\" fill=\"var(--gd)\"/>\n  <text x=\"607\" y=\"78\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--gd)\">Merge</text>\n\n  <!-- Complete -->\n  <line x1=\"614\" y1=\"115\" x2=\"650\" y2=\"115\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <rect x=\"650\" y=\"95\" width=\"90\" height=\"40\" rx=\"6\" fill=\"#1f6b33\"/>\n  <text x=\"695\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#fff\">Print Receipt</text>\n</svg>\n\n<h2>Key Transaction Flow Concepts &amp; Complications</h2>\n<div class=\"tw\"><table>\n<tr><th>Construct</th><th>Meaning in Transaction Flow Graphs</th><th>Testing Focus / Bug Risk</th></tr>\n<tr><td><b>Birth &amp; Death</b></td><td>A transaction is created (e.g., user submits order) and later completed/destroyed (receipt issued or cancelled).</td><td>Verify no orphan records or memory/session leaks remain after abnormal exits.</td></tr>\n<tr><td><b>Merges &amp; Junctions</b></td><td>Two separate transaction paths combine into a shared processing step.</td><td>Ensure shared steps do not assume state variables set by only one incoming path.</td></tr>\n<tr><td><b>Splits (Forks)</b></td><td>One transaction spawns parallel sub-transactions (parent + child tasks).</td><td>Test synchronization, race conditions, and rollback if one parallel branch fails.</td></tr>\n<tr><td><b>Absorption &amp; Conjugation</b></td><td><b>Absorption:</b> multiple transactions merge into one.<br><b>Conjugation:</b> two transactions join temporarily and split again.</td><td>High risk of data corruption and mismatched transaction IDs.</td></tr>\n</table></div>\n\n<h2>Transaction Flow Testing Techniques (Step-by-Step)</h2>\n<ol>\n  <li><b>Get the Transaction Flows:</b> Map end-to-end workflows from requirements, user stories, and system architecture before coding finishes.</li>\n  <li><b>Inspections, Reviews &amp; Walkthroughs:</b> Walk through every flow with domain experts to catch missing exception paths (e.g., network timeout, insufficient balance, user cancel) early.</li>\n  <li><b>Path Selection:</b> Select a covering set of end-to-end transaction paths (C<sub>1</sub> + C<sub>2</sub>), prioritizing critical business paths, error recovery loops, and high-risk splits/merges.</li>\n  <li><b>Path Sensitization:</b> Construct realistic database states and input payloads to trigger each chosen workflow path.</li>\n  <li><b>Instrumentation &amp; Execution:</b> Use transaction IDs, audit logs, and database snapshots to verify that parallel forks, merges, and rollbacks execute in the exact expected order.</li>\n</ol>\n\n<h2>Advantages &amp; Disadvantages of Transaction Flow Testing</h2>\n<div class=\"tw\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>\n  <ul>\n    <li>Bridges black-box business workflows with structured graph coverage.</li>\n    <li>Uncovers integration, concurrency, rollback, and state-leak bugs across multiple modules.</li>\n    <li>Can be designed early from functional specifications before code is written.</li>\n  </ul>\n</td><td>\n  <ul>\n    <li>Setting up multi-step database and external-service preconditions for sensitization is complex.</li>\n    <li>Parallel splits and asynchronous queues can produce non-deterministic timing behavior.</li>\n  </ul>\n</td></tr>\n</table></div>\n"}];
+const side = document.getElementById('side'), main = document.getElementById('main');
+let html = '<h3>Unit II &middot; Path &amp; Flow Testing</h3>';
+T.forEach((t, i) => { html += '<a href="#t' + i + '" data-i="' + i + '">' + t.t + '</a>'; });
+side.innerHTML = html;
 
-/* TOPIC 1: PHP SYNTAX, EMBEDDING PHP IN HTML & EMBEDDING HTML IN PHP */
-add('Unit II','1. PHP Programming Basics: Syntax, Embedding PHP in HTML & HTML in PHP',
-'<h2>1. Core Syntax Rules of PHP</h2>' +
-'<p>Every PHP script is saved with a <b><code>.php</code></b> extension and parsed on the server by the Zend Engine. Only code inside PHP delimiter tags is executed by the PHP interpreter; everything outside those tags is sent directly to the browser as plain HTML:</p>' +
-'<ul>' +
-'<li><b>Standard Delimiter Tags:</b> <code>&lt;?php ... ?&gt;</code> (always enabled on every server). Short echo tag <code>&lt;?= $var ?&gt;</code> is shorthand for <code>&lt;?php echo $var; ?&gt;</code>.</li>' +
-'<li><b>Statement Terminator:</b> Every PHP statement must end with a semicolon (<code>;</code>).</li>' +
-'<li><b>Case Sensitivity:</b> <b>Variables</b> (<code>$name</code> vs. <code>$Name</code>) and <b>Constants</b> are <b>strictly case-sensitive</b>, whereas keywords (<code>if, echo, while</code>) and function names are case-insensitive.</li>' +
-'<li><b>Comments:</b> Single-line <code>// comment</code> or <code># comment</code>; Multi-line <code>/* block comment */</code>.</li>' +
-'<li><b>Output Statements:</b> <code>echo</code> (faster, takes multiple comma-separated arguments, returns no value) vs. <code>print</code> (takes one argument, returns <code>1</code> so it can be used inside expressions).</li>' +
-'</ul>' +
-
-'<h2>2. Two Bidirectional Embedding Patterns</h2>' +
-'<figure class="diag">' +
-'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="18" y="18" width="345" height="180" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="190" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">Pattern A: Embedding PHP inside HTML</text>' +
-'<text x="190" y="64" text-anchor="middle" font-size="10" fill="#222">HTML layout dominates; small &lt;?php ?&gt; islands inject data</text>' +
-'<rect x="36" y="76" width="308" height="84" rx="5" fill="#fff" stroke="#2f8d46"/>' +
-'<text x="48" y="96" font-size="10" font-family="Consolas,monospace" fill="#111">&lt;h2&gt;Welcome, &lt;?php echo $user; ?&gt;!&lt;/h2&gt;</text>' +
-'<text x="48" y="116" font-size="10" font-family="Consolas,monospace" fill="#111">&lt;p&gt;City: &lt;?= $city ?&gt;&lt;/p&gt;</text>' +
-'<text x="48" y="136" font-size="10" font-family="Consolas,monospace" fill="#1f6b33">&lt;!-- Clean designer-friendly HTML --&gt;</text>' +
-'<text x="190" y="182" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Best for Web Pages, Templates &amp; Views</text>' +
-'<rect x="387" y="18" width="345" height="180" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
-'<text x="559" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">Pattern B: Embedding HTML inside PHP</text>' +
-'<text x="559" y="64" text-anchor="middle" font-size="10" fill="#222">PHP logic dominates; echo/print generates HTML markup</text>' +
-'<rect x="405" y="76" width="308" height="84" rx="5" fill="#fff" stroke="#d9822b"/>' +
-'<text x="417" y="96" font-size="10" font-family="Consolas,monospace" fill="#111">&lt;?php</text>' +
-'<text x="417" y="114" font-size="10" font-family="Consolas,monospace" fill="#111">  echo "&lt;div class=\'card\'&gt;&lt;b&gt;$msg&lt;/b&gt;&lt;/div&gt;";</text>' +
-'<text x="417" y="132" font-size="10" font-family="Consolas,monospace" fill="#111">?&gt;</text>' +
-'<text x="559" y="182" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Best for Dynamic Loops, Alerts &amp; Table Rows</text>' +
-'</svg>' +
-'<figcaption>Figure 2.1: Bidirectional Integration — Embedding PHP Islands inside HTML Templates vs. Echoing HTML Tags inside PHP Scripts.</figcaption>' +
-'</figure>' +
-
-c('<!DOCTYPE html>\n' +
-  '<html>\n' +
-  '<body>\n' +
-  '  <?php\n' +
-  '    $student = "Aravind";\n' +
-  '    $course  = "B.Sc Computer Science";\n' +
-  '    // Embedding HTML inside PHP:\n' +
-  '    echo "<div style=\'padding:10px;border-left:4px solid #2f8d46;background:#fff\'>";\n' +
-  '    echo "<strong>Student:</strong> " . $student . "<br>";\n' +
-  '  ?>\n' +
-  '    <!-- Embedding PHP inside HTML: -->\n' +
-  '    <strong>Department:</strong> <?= $course ?>\n' +
-  '  </div>\n' +
-  '</body>\n' +
-  '</html>',
-  '<div style="padding:10px;border-left:4px solid #2f8d46;background:#fff;color:#111">' +
-  '<strong>Student:</strong> Aravind<br>' +
-  '<strong>Department:</strong> B.Sc Computer Science' +
-  '</div>',
-  'Embedding PHP in HTML & HTML in PHP Example') +
-
-pc(
-  ['<b>Seamless HTML interoperability:</b> Designers edit standard HTML tags while developers drop in dynamic PHP variables anywhere.',
-   '<b>Fast switching:</b> Opening and closing <code>&lt;?php ... ?&gt;</code> multiple times in one file preserves variable state across the entire script.'],
-  ['<b>Quote-escaping clutter when echoing large HTML blocks:</b> Mixing double quotes inside <code>echo "&lt;a href=\\"...\\"&gt;"</code> becomes error-prone unless single quotes or Heredoc syntax (<code>&lt;&lt;&lt;HTML</code>) are used.',
-   '<b>Spaghetti code risk:</b> Mixing heavy SQL queries directly inside HTML markup makes large projects harder to maintain.']
-)
-);
-
-/* TOPIC 2: PHP VARIABLES & UNDERSTANDING DATA TYPES */
-add('Unit II','2. Introduction to PHP Variables & Understanding Data Types',
-'<h2>1. PHP Variables &amp; Dynamic (Loose) Typing</h2>' +
-'<p>In PHP, a <b>Variable</b> is a named container in server memory that always begins with a <b>dollar sign (<code>$</code>)</b>. PHP is a <b>loosely typed (dynamically typed)</b> language—you do not declare data types manually; PHP automatically infers the type from the assigned value:</p>' +
-'<ul>' +
-'<li><b>Naming Rules:</b> Must start with <code>$</code> followed by a letter (<code>a–z, A–Z</code>) or underscore (<code>_</code>), followed by letters, digits, or underscores. Cannot start with a number (<code>$1name</code> is invalid) and is <b>case-sensitive</b>.</li>' +
-'<li><b>Variable Constants:</b> Defined via <code>define("SITE_NAME", "Anna University");</code> or <code>const TAX = 0.18;</code> (no <code>$</code> prefix, immutable).</li>' +
-'<li><b>Double vs. Single Quotes:</b> Double-quoted strings (<code>"Hello $name"</code>) <b>interpolate (expand)</b> variables and escape sequences (<code>\\n, \\t</code>), whereas single-quoted strings (<code>\'Hello $name\'</code>) print literally.</li>' +
-'</ul>' +
-
-'<h2>2. Eight Core PHP Data Types (Scalar, Compound &amp; Special)</h2>' +
-'<figure class="diag">' +
-'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="16" y="18" width="232" height="180" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="132" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Scalar Types (4 Single Values)</text>' +
-'<text x="132" y="70" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Integer:</b> <code>$age = 20;</code></text>' +
-'<text x="132" y="92" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Float (Double):</b> <code>$gpa = 8.95;</code></text>' +
-'<text x="132" y="114" text-anchor="middle" font-size="10" fill="#111">&bull; <b>String:</b> <code>$city = "Chennai";</code></text>' +
-'<text x="132" y="136" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Boolean:</b> <code>$pass = true;</code></text>' +
-'<text x="132" y="174" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Holds One Atomic Value</text>' +
-'<rect x="260" y="18" width="230" height="180" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
-'<text x="375" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">2. Compound Types (2 Multi-Value)</text>' +
-'<text x="375" y="76" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Array:</b> Ordered map of keys &amp; values</text>' +
-'<text x="375" y="96" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#333">$marks = [85, 90, 78];</text>' +
-'<text x="375" y="126" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Object:</b> Instance of a PHP Class</text>' +
-'<text x="375" y="146" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#333">$obj = new Student();</text>' +
-'<text x="375" y="174" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Holds Collections &amp; Properties</text>' +
-'<rect x="502" y="18" width="232" height="180" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
-'<text x="618" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">3. Special Types (2 System)</text>' +
-'<text x="618" y="76" text-anchor="middle" font-size="10" fill="#111">&bull; <b>NULL:</b> Variable with no value</text>' +
-'<text x="618" y="96" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#333">$data = null;</text>' +
-'<text x="618" y="126" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Resource:</b> External handle</text>' +
-'<text x="618" y="146" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#333">$fp = fopen("a.txt","r");</text>' +
-'<text x="618" y="174" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">System &amp; Empty States</text>' +
-'</svg>' +
-'<figcaption>Figure 2.2: Eight Core PHP Data Types grouped into Scalar, Compound, and Special Categories (inspected via <code>var_dump()</code>).</figcaption>' +
-'</figure>' +
-
-c('<?php\n' +
-  '  $rollNo = 1042;              // integer\n' +
-  '  $cgpa   = 9.18;              // float\n' +
-  '  $name   = "Priya";           // string\n' +
-  '  $active = true;              // boolean\n' +
-  '  $remark = null;              // NULL\n' +
-  '  var_dump($rollNo, $cgpa, $name, $active, $remark);\n' +
-  '?>',
-  '<pre style="margin:0;background:#fff;color:#111">int(1042)\nfloat(9.18)\nstring(5) "Priya"\nbool(true)\nNULL</pre>',
-  'Inspecting PHP Data Types with var_dump()') +
-
-pc(
-  ['<b>Rapid prototyping:</b> Loose typing lets variables convert seamlessly between numeric strings (<code>"25"</code>) and integers during HTTP form handling.',
-   '<b>Built-in inspection:</b> <code>var_dump($x)</code> and <code>gettype($x)</code> instantly display exact data type, byte length, and value during debugging.'],
-  ['<b>Silent type-juggling bugs:</b> Comparing <code>0 == "abc"</code> in older PHP versions evaluated to <code>true</code> due to implicit string-to-number coercion—always use strict <code>===</code>!']
-)
-);
-
-/* TOPIC 3: USING OPERATORS IN PHP */
-add('Unit II','3. Using Operators in PHP (Arithmetic, String, Comparison, Logical & Null Coalescing)',
-'<h2>1. Categories of PHP Operators</h2>' +
-'<p>PHP provides a rich set of operators to manipulate variables and values:</p>' +
-'<div class="tw"><table>' +
-'<tr><th>Category</th><th>Operators</th><th>PHP-Specific Behavior &amp; Examples</th></tr>' +
-'<tr><td><b>1. Arithmetic</b></td><td><code>+ &nbsp; - &nbsp; * &nbsp; / &nbsp; % &nbsp; **</code></td><td><code>10 ** 3</code> = <code>1000</code> (Exponentiation); <code>17 % 5</code> = <code>2</code> (Modulus remainder).</td></tr>' +
-'<tr><td><b>2. String Operators</b></td><td><code>.</code> (Concatenation)<br><code>.=</code> (Concat Assign)</td><td><b>CRITICAL:</b> PHP uses <b>dot (<code>.</code>)</b>, NOT <code>+</code>, to join strings! <code>"Hi " . "All"</code> &rarr; <code>"Hi All"</code>.</td></tr>' +
-'<tr><td><b>3. Assignment &amp; Inc/Dec</b></td><td><code>= &nbsp; += &nbsp; -= &nbsp; *= &nbsp; /=</code><br><code>++$x &nbsp; $x++ &nbsp; --$x &nbsp; $x--</code></td><td><code>++$x</code> (Pre-increment: adds 1 first, then returns); <code>$x++</code> (Post-increment: returns first, then adds 1).</td></tr>' +
-'<tr><td><b>4. Comparison</b></td><td><code>== &nbsp; === &nbsp; != &nbsp; &lt;&gt; &nbsp; !==<br>&lt; &nbsp; &gt; &nbsp; &lt;= &nbsp; &gt;= &nbsp; &lt;=&gt;</code></td><td><code>==</code> checks <b>value only</b> (<code>5 == "5"</code> is <code>true</code>); <code>===</code> (Identical) checks <b>value AND data type</b> (<code>5 === "5"</code> is <code>false</code>). Spaceship <code>$a &lt;=&gt; $b</code> returns <code>-1, 0, 1</code>.</td></tr>' +
-'<tr><td><b>5. Logical</b></td><td><code>&amp;&amp; &nbsp; || &nbsp; ! &nbsp; and &nbsp; or &nbsp; xor</code></td><td>Prefer <code>&amp;&amp;</code> and <code>||</code> over <code>and</code>/<code>or</code> because <code>=</code> has higher precedence than <code>and</code>/<code>or</code>!</td></tr>' +
-'<tr><td><b>6. Ternary &amp; Null Coalescing</b></td><td><code>? :</code> &nbsp; and &nbsp; <code>??</code></td><td><code>$user = $_POST[\'name\'] ?? "Guest";</code> returns left operand if set &amp; not null, else <code>"Guest"</code>.</td></tr>' +
-'</table></div>' +
-
-pc(
-  ['<b>Dedicated dot (<code>.</code>) string operator:</b> Eliminates ambiguity between string concatenation (<code>"10" . "20" = "1020"</code>) and numeric addition (<code>"10" + "20" = 30</code>).',
-   '<b>Null coalescing (<code>??</code>):</b> Simplifies safe default values for optional HTML form fields without Undefined Array Key warnings.'],
-  ['<b><code>and</code> / <code>or</code> vs. <code>=</code> precedence trap:</b> Writing <code>$res = false || true;</code> sets <code>$res = true</code>, whereas <code>$res = false or true;</code> assigns <code>false</code> to <code>$res</code> first!']
-)
-);
-
-/* TOPIC 4: CONDITIONAL STATEMENTS — IF(), ELSE IF() AND ELSE */
-add('Unit II','4. Conditional Statements: if(), elseif() / else if() & else',
-'<h2>1. Decision-Making Flow in PHP</h2>' +
-'<p>Conditional statements execute different PHP code blocks depending on whether test conditions evaluate to <code>true</code> or <code>false</code>. PHP supports both <b><code>elseif</code></b> (one word, recommended) and <b><code>else if</code></b> (two words) inside curly-brace syntax:</p>' +
-
-'<figure class="diag">' +
-'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="18" y="20" width="225" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="130" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. if (condition)</text>' +
-'<text x="130" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">if ($age &gt;= 18) { ... }</text>' +
-'<text x="130" y="102" text-anchor="middle" font-size="10" fill="#222">Executes block ONLY when</text>' +
-'<text x="130" y="118" text-anchor="middle" font-size="10" fill="#222">condition is true.</text>' +
-'<text x="130" y="160" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Single-Branch Guard</text>' +
-'<rect x="262" y="20" width="225" height="165" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="374" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">2. if ... else</text>' +
-'<text x="374" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">if ($m &gt;= 40) ... else ...</text>' +
-'<text x="374" y="102" text-anchor="middle" font-size="10" fill="#222">Chooses True branch OR</text>' +
-'<text x="374" y="118" text-anchor="middle" font-size="10" fill="#222">Fallback False branch.</text>' +
-'<text x="374" y="160" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Binary Decision (Pass/Fail)</text>' +
-'<rect x="506" y="20" width="225" height="165" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
-'<text x="618" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">3. if ... elseif ... else</text>' +
-'<text x="618" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">if(c1).. elseif(c2).. else..</text>' +
-'<text x="618" y="102" text-anchor="middle" font-size="10" fill="#222">Evaluates top-to-bottom;</text>' +
-'<text x="618" y="118" text-anchor="middle" font-size="10" fill="#222">runs FIRST true match only.</text>' +
-'<text x="618" y="160" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Multi-Tiered Slabs &amp; Grades</text>' +
-'</svg>' +
-'<figcaption>Figure 2.3: PHP Conditional Branching Structures — Single if(), Binary if-else, and Multi-Branch if-elseif-else Ladder.</figcaption>' +
-'</figure>' +
-
-'<h2>2. Worked PHP Program &amp; Live Interactive Conditional Simulator</h2>' +
-c('<?php\n' +
-  '  $units = 240; // Electricity units consumed\n' +
-  '  if ($units <= 100) {\n' +
-  '    $bill = $units * 2.50;\n' +
-  '  } elseif ($units <= 200) {\n' +
-  '    $bill = (100 * 2.50) + (($units - 100) * 4.00);\n' +
-  '  } else {\n' +
-  '    $bill = (100 * 2.50) + (100 * 4.00) + (($units - 200) * 6.00);\n' +
-  '  }\n' +
-  '  echo "Units: $units | Total Bill: Rs. " . number_format($bill, 2);\n' +
-  '?>',
-  '<div>' +
-  'Test Electricity Units (<code>$units</code>): <input id="php_u" type="number" value="240" min="0" oninput="calcPhpBill()" style="width:80px;padding:4px"> ' +
-  '<span id="php_bout" style="margin-left:10px;font-family:Consolas,monospace;font-size:.9rem"></span>' +
-  '</div>' +
-  '<script>function calcPhpBill(){var u=Math.max(0,Number(document.getElementById("php_u").value)),b=0,br="";if(u<=100){b=u*2.5;br="if ($units <= 100)";}else if(u<=200){b=250+(u-100)*4;br="elseif ($units <= 200)";}else{b=650+(u-200)*6;br="else ($units > 200)";}document.getElementById("php_bout").innerHTML="Matched: <b style=color:#1f6b33>"+br+"</b> &rarr; Bill = <b>Rs. "+b.toFixed(2)+"</b>";}calcPhpBill();<\/script>',
-  'PHP if / elseif / else Progressive Electricity Tariff Program & Simulator') +
-
-pc(
-  ['<b>Flexible range &amp; compound logic:</b> Unlike <code>switch()</code>, <code>if / elseif / else</code> handles inequalities (<code>&gt;=, &lt;=</code>), ranges, and multi-variable <code>&amp;&amp; / ||</code> conditions.',
-   '<b>Template-friendly alternative syntax:</b> <code>&lt;?php if ($loggedIn): ?&gt; ... &lt;?php endif; ?&gt;</code> keeps HTML templates readable without tangled curly braces.'],
-  ['<b>Order-sensitive ladder traps:</b> Placing <code>if ($marks &gt;= 50)</code> before <code>elseif ($marks &gt;= 90)</code> prevents <code>95</code> from ever reaching the <code>90</code> branch—always order conditions from most specific to broadest!']
-)
-);
-
-/* ---------- UI ---------- */
-const side=document.getElementById('side'),main=document.getElementById('main');
-let html='<h3>Unit II (PHP Basics)</h3>';
-T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
-side.innerHTML=html;
-function show(){
-  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
-  if(!(i>=0&&i<T.length))i=0;
-  const t=T[i];
-  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live PHP Simulators, Pros &amp; Cons</div>'+t.h+
-  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
-  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
-  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - PHP Tutorial';
+function show() {
+  let i = parseInt((location.hash.match(/^#t(\d+)$/) || [])[1] || 0);
+  if (!(i >= 0 && i < T.length)) i = 0;
+  const t = T[i];
+  main.innerHTML = '<h1>' + t.t + '</h1><div class="meta">' + t.u + ' &middot; Topic ' + (i + 1) + ' of ' + T.length + '</div>' + t.h +
+    '<div class="nav"><button ' + (i ? '' : 'style="visibility:hidden" ') + 'data-go="' + (i - 1) + '">Previous</button>' +
+    '<button ' + (i < T.length - 1 ? '' : 'style="visibility:hidden" ') + 'data-go="' + (i + 1) + '">Next</button></div>';
+  side.querySelectorAll('a').forEach(a => a.classList.toggle('on', +a.dataset.i === i));
+  side.classList.remove('open');
+  window.scrollTo(0, 0);
+  document.title = t.t + ' - Software Testing Tutorial';
 }
-main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
-document.getElementById('menu').onclick=()=>side.classList.toggle('open');
-window.addEventListener('hashchange',show);show();
+main.addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (b) location.hash = 't' + b.dataset.go; });
+document.getElementById('menu').onclick = () => side.classList.toggle('open');
+window.addEventListener('hashchange', show);
+show();
 </script>
 </body>
 </html>
