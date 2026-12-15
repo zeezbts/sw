@@ -3,287 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PHP Programming: Unit III (Switch, Loops, Functions & Arrays) In-Depth</title>
+<title>Software Testing Methodologies: Unit III in Depth</title>
 <style>
-:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
-@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
 header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
 header b{font-size:1.2rem}
 #menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
 .wrap{display:flex;min-height:calc(100vh - 52px)}
-aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside{width:290px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
 aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
-aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.9rem;border-left:3px solid transparent;line-height:1.35}
 aside a:hover{background:var(--gl)}
 aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
-main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+main{flex:1;min-width:0;max-width:880px;padding:24px 32px 60px}
 h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
 .meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
-h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
-h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+h2{font-size:1.3rem;margin:30px 0 8px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.05rem;margin:20px 0 4px;color:var(--gd)}
 p,ul,ol{margin:10px 0}
-li{margin:5px 0}
+li{margin:4px 0}
 code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
 .cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
 pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
 pre code{background:none;padding:0}
-.out{border-top:1px dashed var(--line);background:var(--gl)}
-.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
-.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
-.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
-.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
-.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
-.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
-.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
-.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
-.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
-.pros h4{color:var(--gd)}
-.cons h4{color:var(--badb)}
-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--g);color:#fff}
 .tw{overflow-x:auto}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
 .nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
 .nav button:hover{background:var(--gd)}
-@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-300px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}}
 </style>
 </head>
 <body>
-<header><button id="menu" aria-label="Topics">Topics</button><b>PHP Programming &mdash; Unit III</b></header>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Software Testing Tutorial</b></header>
 <div class="wrap"><aside id="side"></aside><main id="main"></main></div>
 <script>
-const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'PHP Worked Example & Live Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Browser Output &amp; Interactive Result</b><div class="render">'+out+'</div></div>':'')+'</div>';
-const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
-const T=[];
-const add=(u,t,h)=>T.push({u,t,h});
+const T = [{"u": "Unit III", "t": "1. Data Flow Testing: Fundamentals & Anomaly Detection", "h": "\n<h2>What is Data Flow Testing?</h2>\n<p><b>Data Flow Testing</b> is a white-box structural testing methodology that focuses on the <b>lifecycle of variables (data objects)</b> as control moves through a program. While Control Flow Testing checks whether branches and paths execute, Data Flow Testing verifies that every variable is properly <b>defined (initialized/assigned)</b> before it is <b>used</b>, and that defined values are actually consumed before being overwritten or destroyed.</p>\n\n<svg viewBox=\"0 0 760 225\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Variable Lifecycle States: Defined (d), Referenced/Used (u), Killed (k)</text>\n\n  <!-- Node d -->\n  <rect x=\"35\" y=\"55\" width=\"185\" height=\"65\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"127\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">1. Defined (d)</text>\n  <text x=\"127\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">Variable created, initialized,</text>\n  <text x=\"127\" y=\"110\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">or assigned: x = 10; read(x);</text>\n\n  <line x1=\"220\" y1=\"87\" x2=\"275\" y2=\"87\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <polygon points=\"273,82 283,87 273,92\" fill=\"var(--g)\"/>\n  <text x=\"251\" y=\"79\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--gd)\">du-path</text>\n\n  <!-- Node u -->\n  <rect x=\"285\" y=\"45\" width=\"205\" height=\"85\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"387\" y=\"67\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">2. Used / Referenced (u)</text>\n  <text x=\"387\" y=\"85\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\"><b>c-use (Computational):</b> y = x + 5</text>\n  <text x=\"387\" y=\"101\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\"><b>p-use (Predicate):</b> if (x &gt; 0)</text>\n  <text x=\"387\" y=\"117\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">Reads value without altering x</text>\n\n  <line x1=\"490\" y1=\"87\" x2=\"545\" y2=\"87\" stroke=\"var(--badb)\" stroke-width=\"2\"/>\n  <polygon points=\"543,82 553,87 543,92\" fill=\"var(--badb)\"/>\n\n  <!-- Node k -->\n  <rect x=\"555\" y=\"55\" width=\"175\" height=\"65\" rx=\"8\" fill=\"var(--bad)\" stroke=\"var(--badb)\" stroke-width=\"2\"/>\n  <text x=\"642\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--badb)\">3. Killed / Destroyed (k)</text>\n  <text x=\"642\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">Out of scope, freed, loop</text>\n  <text x=\"642\" y=\"110\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">index exit, or overwritten</text>\n\n  <!-- Bottom Anomaly Alert Box -->\n  <rect x=\"35\" y=\"145\" width=\"695\" height=\"62\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--line)\" stroke-width=\"1.4\"/>\n  <text x=\"382\" y=\"166\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">Two-Letter State Pair Anomalies (Static &amp; Dynamic Analysis)</text>\n  <text x=\"382\" y=\"184\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--badb)\"><b>dd</b> (Double define without use = wasted/bug) &nbsp;|&nbsp; <b>ku / ~u</b> (Use after kill or before define = garbage/crash) &nbsp;|&nbsp; <b>dk</b> (Define then kill = dead store)</text>\n  <text x=\"382\" y=\"199\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--gd)\"><b>du</b> (Define then Use = Normal valid lifecycle) &nbsp;|&nbsp; <b>uk</b> (Use then Kill = Normal cleanup) &nbsp;|&nbsp; <b>kd</b> (Kill then Re-define = Normal reuse)</text>\n</svg>\n\n<h2>Data Flow Anomaly State Table</h2>\n<p>By tracking pairs of consecutive actions (<code>d</code> = define, <code>u</code> = use, <code>k</code> = kill, <code>~</code> = pre-entry/uninitialized) on any variable along a path, testers classify behavior into normal sequences, suspicious warnings, or severe bugs:</p>\n<div class=\"tw\"><table>\n<tr><th>Pair</th><th>Sequence Meaning</th><th>Status</th><th>Interpretation / Typical Bug</th></tr>\n<tr><td><code>~d</code></td><td>First defined after entry</td><td>Normal</td><td>Standard variable initialization.</td></tr>\n<tr><td><code>~u</code></td><td>Used before any definition</td><td><b>Bug!</b></td><td>Reads uninitialized garbage memory or throws runtime exception.</td></tr>\n<tr><td><code>~k</code></td><td>Killed before definition</td><td><b>Bug!</b></td><td>Freeing a null/unallocated pointer or closing an unopened file.</td></tr>\n<tr><td><code>dd</code></td><td>Defined twice with no use between</td><td>Suspicious / Bug</td><td>First assignment was overwritten without ever being read (dead store or wrong variable name).</td></tr>\n<tr><td><code>du</code></td><td>Defined, then used</td><td>Normal</td><td>Expected, healthy data flow.</td></tr>\n<tr><td><code>dk</code></td><td>Defined, then killed without use</td><td>Suspicious / Bug</td><td>Computed a value that is immediately discarded at scope exit.</td></tr>\n<tr><td><code>ud</code></td><td>Used, then redefined</td><td>Normal</td><td>Updating an accumulator or loop variable (<code>sum = sum + x</code>).</td></tr>\n<tr><td><code>uu</code></td><td>Used multiple times consecutively</td><td>Normal</td><td>Reading a constant or configuration value repeatedly.</td></tr>\n<tr><td><code>uk</code></td><td>Used, then killed</td><td>Normal</td><td>Normal end-of-life cleanup after final read.</td></tr>\n<tr><td><code>kd</code></td><td>Killed, then redefined</td><td>Normal</td><td>Reusing a local variable slot in a new block or iteration.</td></tr>\n<tr><td><code>ku</code></td><td>Killed, then used</td><td><b>Bug!</b></td><td>Use-after-free pointer bug or reading an out-of-scope variable.</td></tr>\n<tr><td><code>kk</code></td><td>Killed twice consecutively</td><td><b>Bug!</b></td><td>Double-free memory corruption or closing a stream twice.</td></tr>\n</table></div>\n\n<h2>Worked Code Example: Spotting Data Flow Anomalies</h2>\n<div class=\"cb\"><div class=\"ch\">C / Java Snippet with Anomalies</div><pre><code>void processOrder(int qty, boolean isVip) {\n    double discount;                  // State: ~ (uninitialized)\n    double tax = 0.08;                // State: d (defined)\n    if (isVip) {\n        discount = 0.20;              // State: d (defined ONLY on True branch)\n    }\n    double finalPrice = qty * 100 * (1 - discount); // ANOMALY (~u) when isVip == false!\n    tax = 0.10;                       // ANOMALY (dd): tax = 0.08 was defined and overwritten without use!\n}</code></pre></div>\n"}, {"u": "Unit III", "t": "2. Data Flow Testing Strategies (All-Defs, All-Uses, All-DU-Paths)", "h": "\n<h2>Data Flow Definitions: du-Paths &amp; Definition-Clear Paths</h2>\n<p>To turn variable lifecycles into systematic test suites, Beizer and Rapps-Weyuker define exact path-selection criteria over a Control Flow Graph annotated with variable definitions (<code>d</code>), computational uses (<code>c-use</code>), and predicate uses (<code>p-use</code>):</p>\n<ul>\n  <li><b>Definition-Clear Path (dc-path):</b> A path from node <i>i</i> to node <i>j</i> with respect to variable <i>x</i> such that <i>x</i> is <b>not redefined or killed</b> at any intermediate node along the path.</li>\n  <li><b>du-Path (Definition-Use Path):</b> A simple path (no repeated nodes, except possibly the first and last in a loop) from a definition of <i>x</i> at node <i>i</i> to a use of <i>x</i> at node <i>j</i> that is <b>definition-clear</b>.</li>\n</ul>\n\n<svg viewBox=\"0 0 760 250\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Subsumption Hierarchy of Data Flow Testing Strategies</text>\n\n  <!-- Pyramid / Hierarchy Boxes -->\n  <rect x=\"210\" y=\"38\" width=\"340\" height=\"32\" rx=\"6\" fill=\"#1f6b33\"/>\n  <text x=\"380\" y=\"58\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#fff\">1. All-Paths (P&infin;) \u2014 Strongest (Theoretical)</text>\n\n  <line x1=\"380\" y1=\"70\" x2=\"380\" y2=\"82\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n\n  <rect x=\"180\" y=\"82\" width=\"400\" height=\"32\" rx=\"6\" fill=\"#2f8d46\"/>\n  <text x=\"380\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#fff\">2. All-DU-Paths (ADUP) \u2014 Every simple du-path covered</text>\n\n  <line x1=\"380\" y1=\"114\" x2=\"380\" y2=\"126\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n\n  <rect x=\"150\" y=\"126\" width=\"460\" height=\"32\" rx=\"6\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"380\" y=\"146\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--gd)\">3. All-Uses (AU) \u2014 Every def reaches every reachable c-use &amp; p-use</text>\n\n  <line x1=\"260\" y1=\"158\" x2=\"220\" y2=\"174\" stroke=\"var(--g)\" stroke-width=\"1.6\"/>\n  <line x1=\"500\" y1=\"158\" x2=\"540\" y2=\"174\" stroke=\"var(--g)\" stroke-width=\"1.6\"/>\n\n  <rect x=\"65\" y=\"174\" width=\"290\" height=\"30\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--g)\" stroke-width=\"1.5\"/>\n  <text x=\"210\" y=\"193\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"var(--ink)\">4a. All-C-Uses / Some-P-Uses</text>\n\n  <rect x=\"405\" y=\"174\" width=\"290\" height=\"30\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--g)\" stroke-width=\"1.5\"/>\n  <text x=\"550\" y=\"193\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"var(--ink)\">4b. All-P-Uses / Some-C-Uses</text>\n\n  <line x1=\"220\" y1=\"204\" x2=\"310\" y2=\"216\" stroke=\"var(--g)\" stroke-width=\"1.6\"/>\n  <line x1=\"540\" y1=\"204\" x2=\"450\" y2=\"216\" stroke=\"var(--g)\" stroke-width=\"1.6\"/>\n\n  <rect x=\"220\" y=\"214\" width=\"320\" height=\"28\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--gd)\" stroke-width=\"1.5\"/>\n  <text x=\"380\" y=\"232\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"var(--gd)\">5. All-Defs (AD) \u2014 Each def reaches at least ONE use</text>\n</svg>\n\n<h2>Comparison of Data Flow Testing Strategies</h2>\n<div class=\"tw\"><table>\n<tr><th>Strategy</th><th>Formal Criterion</th><th>Practical Strength</th></tr>\n<tr><td><b>All-Defs (AD)</b></td><td>For every definition of every variable <i>x</i>, execute at least <b>one</b> definition-clear path to some use (c-use or p-use).</td><td>Weakest data-flow strategy; guarantees no definition is completely untested, but misses alternate uses.</td></tr>\n<tr><td><b>All-P-Uses (APU)</b></td><td>For every definition of <i>x</i>, execute at least one dc-path to every reachable <b>predicate use (p-use)</b>.</td><td>Stronger than Branch Coverage (C<sub>2</sub>); ensures every decision evaluates data from every definition.</td></tr>\n<tr><td><b>All-C-Uses (ACU)</b></td><td>For every definition of <i>x</i>, execute at least one dc-path to every reachable <b>computational use (c-use)</b>.</td><td>Focuses on arithmetic/output calculations rather than branching conditions.</td></tr>\n<tr><td><b>All-Uses (AU)</b></td><td>For every definition of <i>x</i>, execute at least one dc-path to <b>every reachable use</b> (both c-uses and p-uses).</td><td><b>Industry sweet spot:</b> catches almost all data-flow bugs without exponential path explosion.</td></tr>\n<tr><td><b>All-DU-Paths (ADUP)</b></td><td>Execute <b>every simple du-path</b> from every definition of <i>x</i> to every reachable use of <i>x</i>.</td><td>Strongest practical data-flow criterion; covers multiple distinct paths between the same def-use pair.</td></tr>\n</table></div>\n\n<h2>Worked Example: Deriving All-Defs &amp; All-Uses Paths</h2>\n<div class=\"cb\"><div class=\"ch\">CFG Node Trace &amp; Path Selection</div><pre><code>Node 1: read(a, b);          // Defines: a, b\nNode 2: if (a &gt; 0)           // p-use of a on edges (2,3) and (2,4)\nNode 3:   x = a + b;         // c-use of a, b; Defines: x\nNode 4: else x = a - b;      // c-use of a, b; Defines: x\nNode 5: if (x &gt; 10)          // p-use of x on edges (5,6) and (5,7)\nNode 6:   print(x * 2);      // c-use of x\nNode 7: else print(x);       // c-use of x\n\n// All-Defs for variable 'x':\n//   - Def at Node 3 needs 1 path to a use: e.g., [1, 2, 3, 5, 6]\n//   - Def at Node 4 needs 1 path to a use: e.g., [1, 2, 4, 5, 7]\n// All-Uses for variable 'x' (must reach BOTH p-uses (5,6),(5,7) AND c-uses at 6, 7 from BOTH defs):\n//   1. [1, 2, 3, 5, 6]  (a=8, b=5 -> x=13)\n//   2. [1, 2, 3, 5, 7]  (a=4, b=2 -> x=6)\n//   3. [1, 2, 4, 5, 6]  (a=-2, b=-15 -> x=13)\n//   4. [1, 2, 4, 5, 7]  (a=-5, b=2 -> x=-7)</code></pre></div>\n\n<h2>Advantages &amp; Disadvantages of Data Flow Testing</h2>\n<div class=\"tw\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>\n  <ul>\n    <li>Catches subtle variable misuse bugs (uninitialized reads, overwritten values, wrong variable in formulas) that pure Branch Coverage misses.</li>\n    <li><b>All-Uses</b> is strictly stronger than Branch Coverage (C<sub>2</sub>) while avoiding the infinite paths of All-Paths (P<sub>&infin;</sub>).</li>\n    <li>Can be partially automated via static compiler analysis.</li>\n  </ul>\n</td><td>\n  <ul>\n    <li>Difficult to apply accurately when programs use dynamic arrays, pointers, aliasing, or object references.</li>\n    <li>Some du-paths may be unachievable (infeasible) due to correlated branch predicates.</li>\n    <li>Higher test-design effort than simple statement or branch coverage.</li>\n  </ul>\n</td></tr>\n</table></div>\n"}, {"u": "Unit III", "t": "3. Domain Testing: Domains, Paths & Boundary Bugs", "h": "\n<h2>What is Domain Testing?</h2>\n<p><b>Domain Testing</b> is a specification- and structure-based testing method that views a program as a classifier: it partitions the multi-dimensional <b>input space</b> into distinct regions called <b>domains</b>, where every input inside a given domain follows the <b>same execution path</b> and undergoes the same computation.</p>\n<p>Because programmers frequently write wrong relational operators (e.g., <code>&lt;</code> instead of <code>&le;</code>) or miscalculate threshold constants, <b>domain bugs concentrate along the boundaries separating adjacent domains</b>.</p>\n\n<svg viewBox=\"0 0 760 250\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">2-D Input Space Partitioning &amp; ON / OFF Boundary Points</text>\n\n  <!-- Left: 2D Domain Grid -->\n  <rect x=\"35\" y=\"42\" width=\"320\" height=\"190\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/>\n  <line x1=\"75\" y1=\"205\" x2=\"335\" y2=\"205\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/>\n  <line x1=\"75\" y1=\"55\" x2=\"75\" y2=\"205\" stroke=\"var(--ink)\" stroke-width=\"1.5\"/>\n  <text x=\"330\" y=\"220\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--ink)\">X</text>\n  <text x=\"62\" y=\"65\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--ink)\">Y</text>\n\n  <!-- Domain 1 & Domain 2 separated by slanted boundary -->\n  <polygon points=\"75,55 260,55 150,205 75,205\" fill=\"var(--gl)\"/>\n  <text x=\"125\" y=\"110\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">Domain D1</text>\n  <text x=\"125\" y=\"124\" font-size=\"9.5\" fill=\"var(--ink)\">(Path P1)</text>\n\n  <text x=\"245\" y=\"155\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--mut)\">Domain D2</text>\n  <text x=\"245\" y=\"169\" font-size=\"9.5\" fill=\"var(--mut)\">(Path P2)</text>\n\n  <!-- Boundary Line -->\n  <line x1=\"260\" y1=\"55\" x2=\"150\" y2=\"205\" stroke=\"var(--g)\" stroke-width=\"2.5\"/>\n  <text x=\"245\" y=\"52\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--gd)\">Boundary B1</text>\n\n  <!-- ON and OFF points -->\n  <circle cx=\"216\" cy=\"115\" r=\"5\" fill=\"#2f8d46\"/>\n  <text x=\"225\" y=\"112\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--gd)\">ON</text>\n  <circle cx=\"183\" cy=\"160\" r=\"5\" fill=\"#2f8d46\"/>\n  <text x=\"192\" y=\"158\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--gd)\">ON</text>\n  <circle cx=\"215\" cy=\"142\" r=\"5\" fill=\"#c0392b\"/>\n  <text x=\"224\" y=\"145\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--badb)\">OFF</text>\n\n  <!-- Right: 1-D Closed vs Open Boundary Rules -->\n  <rect x=\"380\" y=\"42\" width=\"355\" height=\"190\" rx=\"8\" fill=\"var(--bg)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/>\n  <text x=\"557\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">Beizer's 1-D ON / OFF Point Strategy</text>\n\n  <text x=\"398\" y=\"88\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--ink)\">1. Closed Boundary (e.g., X &le; 10):</text>\n  <text x=\"410\" y=\"105\" font-size=\"10\" fill=\"var(--gd)\">&bull; <b>ON point</b> (X = 10): Lies ON boundary, INSIDE domain.</text>\n  <text x=\"410\" y=\"120\" font-size=\"10\" fill=\"var(--badb)\">&bull; <b>OFF point</b> (X = 10 + &epsilon; = 11): Minimum step OUTSIDE domain.</text>\n\n  <text x=\"398\" y=\"148\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--ink)\">2. Open Boundary (e.g., X &lt; 10):</text>\n  <text x=\"410\" y=\"165\" font-size=\"10\" fill=\"var(--badb)\">&bull; <b>ON point</b> (X = 10): Lies ON boundary, OUTSIDE domain.</text>\n  <text x=\"410\" y=\"180\" font-size=\"10\" fill=\"var(--gd)\">&bull; <b>OFF point</b> (X = 10 &minus; &epsilon; = 9): Minimum step INSIDE domain.</text>\n\n  <text x=\"557\" y=\"212\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">In N dimensions: 2 ON points + 1 OFF point per linear boundary!</text>\n</svg>\n\n<h2>Key Domain Concepts &amp; Types of Domain Bugs</h2>\n<ul>\n  <li><b>Interior Point:</b> A point strictly inside a domain, away from all boundaries.</li>\n  <li><b>Boundary Point:</b> A point lying directly on the inequality/equality border separating two domains.</li>\n  <li><b>Extreme Point (Vertex):</b> A corner point where two or more domain boundaries intersect.</li>\n  <li><b>Closed vs. Open Boundary:</b> A boundary defined by <code>&le;</code>, <code>&ge;</code>, or <code>=</code> is <b>closed</b> (belongs to the domain); one defined by <code>&lt;</code>, <code>&gt;</code>, or <code>&ne;</code> is <b>open</b> (belongs to the adjacent domain).</li>\n</ul>\n\n<div class=\"tw\"><table>\n<tr><th>Domain Bug Type</th><th>What Goes Wrong</th><th>How ON/OFF Points Catch It</th></tr>\n<tr><td><b>Closure Bug</b></td><td>Wrong relational operator: coding <code>x &lt; 10</code> instead of <code>x &le; 10</code>.</td><td>The <b>ON point</b> (<code>x = 10</code>) immediately produces the wrong domain outcome.</td></tr>\n<tr><td><b>Shifted Boundary Bug</b></td><td>Constant offset error: coding <code>x &le; 12</code> instead of <code>x &le; 10</code>.</td><td>The <b>OFF point</b> (<code>x = 11</code>) falls into the shifted domain and fails.</td></tr>\n<tr><td><b>Tilted Boundary Bug</b></td><td>Wrong coefficient in linear inequality: coding <code>x + 2y &le; 10</code> instead of <code>x + y &le; 10</code>.</td><td>Testing <b>2 ON points</b> along the boundary line detects slope rotation.</td></tr>\n<tr><td><b>Missing / Extra Domain</b></td><td>An entire condition branch is omitted or a spurious condition splits a valid domain.</td><td>Interior and vertex test cases reveal unexpected path routing.</td></tr>\n</table></div>\n\n<h2>Worked Example: Domain Testing for Linear Inequalities</h2>\n<div class=\"cb\"><div class=\"ch\">2-Variable Domain Boundary Test Cases</div><pre><code>// Specification: Grant loan if (Age &gt;= 21) AND (Income &gt;= 30000) AND (Age + Income/1000 &lt;= 120)\n// Boundary B1 (Closed): Age &gt;= 21  (with Income = 40000 held valid)\n//   - ON point:  (Age = 21, Income = 40000) -&gt; Expected: GRANT\n//   - OFF point: (Age = 20, Income = 40000) -&gt; Expected: REJECT\n//\n// Boundary B2 (Closed): Income &gt;= 30000 (with Age = 30 held valid)\n//   - ON point:  (Age = 30, Income = 30000) -&gt; Expected: GRANT\n//   - OFF point: (Age = 30, Income = 29999) -&gt; Expected: REJECT\n//\n// Boundary B3 (Slanted Closed): Age + Income/1000 &lt;= 120\n//   - ON point 1:  (Age = 40, Income = 80000) -&gt; 40 + 80 = 120 -&gt; Expected: GRANT\n//   - ON point 2:  (Age = 60, Income = 60000) -&gt; 60 + 60 = 120 -&gt; Expected: GRANT\n//   - OFF point:   (Age = 50, Income = 71000) -&gt; 50 + 71 = 121 -&gt; Expected: REJECT</code></pre></div>\n"}, {"u": "Unit III", "t": "4. Domains and Interface Testing", "h": "\n<h2>What is Domain &amp; Interface Testing?</h2>\n<p>Real programs rarely consist of a single isolated function. Instead, a <b>caller module</b> passes output variables across an <b>interface</b> to become the input variables of a <b>callee module</b>. <b>Domain and Interface Testing</b> examines whether the <b>output domain (range)</b> produced by the caller matches the valid <b>input domain</b> expected by the callee.</p>\n\n<svg viewBox=\"0 0 760 225\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Domain Mismatch Across Module Interfaces</text>\n\n  <!-- Caller -->\n  <rect x=\"25\" y=\"55\" width=\"215\" height=\"125\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"132\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">Caller Module A</text>\n  <text x=\"132\" y=\"98\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"var(--ink)\">Produces Output Range R<sub>A</sub>:</text>\n  <text x=\"132\" y=\"116\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"var(--ink)\">x &isin; [-5, +50]</text>\n  <text x=\"132\" y=\"138\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"var(--mut)\">Includes negative values [-5, -1]</text>\n  <text x=\"132\" y=\"153\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"var(--mut)\">and zero [0]</text>\n\n  <!-- Interface Arrow -->\n  <line x1=\"240\" y1=\"117\" x2=\"320\" y2=\"117\" stroke=\"var(--g)\" stroke-width=\"2.2\"/>\n  <polygon points=\"318,112 328,117 318,122\" fill=\"var(--g)\"/>\n  <text x=\"284\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"var(--gd)\">Interface</text>\n  <text x=\"284\" y=\"133\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">passes x</text>\n\n  <!-- Callee -->\n  <rect x=\"330\" y=\"55\" width=\"215\" height=\"125\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"437\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">Callee Module B</text>\n  <text x=\"437\" y=\"98\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"var(--ink)\">Expects Input Domain D<sub>B</sub>:</text>\n  <text x=\"437\" y=\"116\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"var(--ink)\">x &isin; (0, +100]</text>\n  <text x=\"437\" y=\"138\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"var(--badb)\">Computes 100 / sqrt(x)</text>\n  <text x=\"437\" y=\"153\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"var(--badb)\">Crashes if x &le; 0!</text>\n\n  <!-- Right: Interface Diagnosis -->\n  <rect x=\"565\" y=\"55\" width=\"170\" height=\"125\" rx=\"8\" fill=\"var(--bad)\" stroke=\"var(--badb)\" stroke-width=\"1.8\"/>\n  <text x=\"650\" y=\"78\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--badb)\">Interface Defect!</text>\n  <text x=\"650\" y=\"99\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">R<sub>A</sub> &nsub; D<sub>B</sub></text>\n  <text x=\"650\" y=\"118\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">Region [-5, 0] is valid</text>\n  <text x=\"650\" y=\"132\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">in A, but causes NaN or</text>\n  <text x=\"650\" y=\"146\" font-size=\"9.5\" fill=\"var(--ink)\">Divide-by-Zero in B!</text>\n  <text x=\"650\" y=\"168\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--gd)\">Unit tests alone miss this!</text>\n</svg>\n\n<h2>Three Core Domain-Interface Compatibility Checks</h2>\n<div class=\"tw\"><table>\n<tr><th>Check</th><th>Condition</th><th>Meaning &amp; Required Action</th></tr>\n<tr><td><b>1. Domain Closure Compatibility</b></td><td>Does Caller's boundary closure (<code>&le;</code> vs <code>&lt;</code>) match Callee's?</td><td>If Caller outputs <code>x = 0</code> (closed) while Callee requires <code>x &gt; 0</code> (open), add boundary guards or align specifications.</td></tr>\n<tr><td><b>2. Domain Range Containment</b></td><td>Is Caller's output range a subset of Callee's valid input domain (<code>R<sub>Caller</sub> &sube; D<sub>Callee</sub></code>)?</td><td>Test extreme min/max outputs of Caller directly into Callee to catch overflow, truncation, or illegal values.</td></tr>\n<tr><td><b>3. Span &amp; Representation Compatibility</b></td><td>Do data types, precision, units, and scaling match across the interface?</td><td>Catches classic unit mismatches (e.g., Caller passes seconds while Callee expects milliseconds, or inches vs. centimeters).</td></tr>\n</table></div>\n\n<h2>Interface Test Design Strategy</h2>\n<ol>\n  <li><b>Map Input-to-Output Domains:</b> For each module, determine the mathematical range of every output parameter as a function of its input domains.</li>\n  <li><b>Test Caller Extremes into Callee:</b> Feed inputs into the Caller that generate its minimum, maximum, zero, and boundary outputs, and verify how the Callee processes them.</li>\n  <li><b>Verify Implicit Assumptions (Contracts):</b> Explicitly check preconditions, postconditions, null handling, and exception propagation across API and function boundaries.</li>\n</ol>\n\n<h2>Advantages &amp; Disadvantages of Domain &amp; Interface Testing</h2>\n<div class=\"tw\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>\n  <ul>\n    <li>Pinpoints off-by-one, relational operator, and threshold bugs with minimal test cases (2 ON + 1 OFF per linear boundary).</li>\n    <li>Exposes subtle integration failures between individually passing unit-tested modules.</li>\n    <li>Works effectively for both black-box specifications and white-box predicates.</li>\n  </ul>\n</td><td>\n  <ul>\n    <li>Assumes domains are defined by linear inequalities\u2014non-linear, curved, or discontinuous boundaries require far more test points.</li>\n    <li>In high-dimensional input spaces (many variables), finding vertex intersections becomes algebraically complex.</li>\n    <li>Requires numeric/ordered domains; less applicable to purely categorical or boolean flags.</li>\n  </ul>\n</td></tr>\n</table></div>\n"}];
+const side = document.getElementById('side'), main = document.getElementById('main');
+let html = '<h3>Unit III &middot; Data Flow &amp; Domain</h3>';
+T.forEach((t, i) => { html += '<a href="#t' + i + '" data-i="' + i + '">' + t.t + '</a>'; });
+side.innerHTML = html;
 
-/* TOPIC 1: SWITCH STATEMENTS & LOOPS (WHILE, DO-WHILE, FOR) */
-add('Unit III','1. Switch() Statements & Loops (while(), do-while(), for())',
-'<h2>1. Multi-Way Selection: The <code>switch()</code> Statement</h2>' +
-'<p>The PHP <b><code>switch()</code> statement</b> compares a single expression against multiple discrete <code>case</code> values using loose comparison (<code>==</code>). When a match is found, PHP executes statements sequentially until it hits a <b><code>break;</code></b> statement (or the closing brace <code>}</code>). If no case matches, the optional <b><code>default:</code></b> block runs.</p>' +
-
-'<figure class="diag">' +
-'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="16" y="18" width="230" height="180" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="131" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. switch($expr)</text>' +
-'<text x="131" y="68" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">case "A": ... break;</text>' +
-'<text x="131" y="88" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">case "B": ... break;</text>' +
-'<text x="131" y="108" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#c0392b">default: ... break;</text>' +
-'<text x="131" y="142" text-anchor="middle" font-size="9.5" fill="#222">Matches discrete constants;</text>' +
-'<text x="131" y="158" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">break prevents fall-through</text>' +
-'<rect x="260" y="18" width="230" height="180" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
-'<text x="375" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">2. while() &amp; do...while()</text>' +
-'<text x="375" y="68" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">while (cond) { body; }</text>' +
-'<text x="375" y="90" text-anchor="middle" font-size="9.5" fill="#222">&bull; <b>Entry-controlled:</b> tests first;</text>' +
-'<text x="375" y="106" text-anchor="middle" font-size="9.5" fill="#222">  runs 0 or more times</text>' +
-'<text x="375" y="132" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#b36b00">do { body; } while (cond);</text>' +
-'<text x="375" y="154" text-anchor="middle" font-size="9.5" fill="#222">&bull; <b>Exit-controlled:</b> runs &ge; 1 time</text>' +
-'<rect x="504" y="18" width="230" height="180" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2"/>' +
-'<text x="619" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">3. for() Loop</text>' +
-'<text x="619" y="68" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">for (init; test; step)</text>' +
-'<text x="619" y="92" text-anchor="middle" font-size="9.5" fill="#222">1. Init runs once at start</text>' +
-'<text x="619" y="110" text-anchor="middle" font-size="9.5" fill="#222">2. Test checked before body</text>' +
-'<text x="619" y="128" text-anchor="middle" font-size="9.5" fill="#222">3. Step runs after each pass</text>' +
-'<text x="619" y="160" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Best for known N iterations</text>' +
-'</svg>' +
-'<figcaption>Figure 3.1: PHP Multi-Way Selection (switch) and Iteration Constructs (while, do-while, for).</figcaption>' +
-'</figure>' +
-
-'<h2>2. Loop Control Statements: <code>break</code> &amp; <code>continue</code></h2>' +
-'<ul>' +
-'<li><b><code>break;</code></b> Immediately exits the innermost loop or <code>switch</code> block (accepts an optional numeric level like <code>break 2;</code> to exit nested loops).</li>' +
-'<li><b><code>continue;</code></b> Skips the remaining statements in the current iteration and jumps straight to the next loop condition/increment check.</li>' +
-'</ul>' +
-
-c('<?php\n' +
-  '$day = "WED";\n' +
-  'switch ($day) {\n' +
-  '  case "SAT": case "SUN": echo "Weekend Holiday"; break;\n' +
-  '  case "WED": echo "Mid-Week Lab Day"; break;\n' +
-  '  default: echo "Regular Working Day";\n' +
-  '}\n\n' +
-  '// for() loop generating dynamic HTML table rows\n' +
-  'for ($i = 1; $i <= 4; $i++) {\n' +
-  '  echo "Row $i: Square = " . ($i * $i) . "<br>";\n' +
-  '}\n' +
-  '?>',
-  '<div>' +
-  'Select Day Code: <select id="php_day" onchange="runSw()" style="padding:4px"><option value="MON">MON</option><option value="WED" selected>WED</option><option value="SAT">SAT</option><option value="SUN">SUN</option></select> ' +
-  '<span id="sw_out" style="margin-left:10px;font-family:Consolas,monospace">Output: <b style="color:#1f6b33">Mid-Week Lab Day</b></span><br><br>' +
-  '<div style="font-family:Consolas,monospace;font-size:.88rem">Row 1: Square = 1<br>Row 2: Square = 4<br>Row 3: Square = 9<br>Row 4: Square = 16</div>' +
-  '</div>' +
-  '<script>function runSw(){var d=document.getElementById("php_day").value;var msg=(d==="SAT"||d==="SUN")?"Weekend Holiday":(d==="WED")?"Mid-Week Lab Day":"Regular Working Day";document.getElementById("sw_out").innerHTML="Output: <b style=color:#1f6b33>"+msg+"</b>";}<\/script>',
-  'PHP switch() & for() Loop Worked Example') +
-
-pc(
-  ['<b>Clean menu &amp; route dispatching:</b> <code>switch()</code> avoids repeating <code>$choice == ...</code> across dozens of <code>elseif</code> clauses.',
-   '<b>Dynamic HTML generation:</b> PHP loops generate entire HTML tables, dropdown lists, and database result rows in 4 lines of code.'],
-  ['<b>Loose comparison (<code>==</code>) quirk in <code>switch()</code>:</b> <code>switch(0)</code> can unexpectedly match <code>case "abc":</code> in older PHP versions (PHP 8+ introduced strict <code>match()</code>).',
-   '<b>Infinite <code>while()</code> loops:</b> Forgetting <code>$i++</code> inside a <code>while</code> body hangs the PHP script until <code>max_execution_time</code> (30s) expires.']
-)
-);
-
-/* TOPIC 2: PHP FUNCTIONS */
-add('Unit III','2. PHP Functions: User-Defined, Parameters, Return Values & Variable Scope',
-'<h2>1. Defining &amp; Calling PHP Functions</h2>' +
-'<p>A <b>PHP Function</b> is a reusable named block of code declared with the <b><code>function</code></b> keyword. Function names are <b>case-insensitive</b> in PHP and execute only when invoked.</p>' +
-
-'<figure class="diag">' +
-'<svg viewBox="0 0 750 195" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="18" y="20" width="340" height="155" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="188" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Pass-by-Value (Default) &amp; Default Params</text>' +
-'<text x="188" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">function calcTotal($price, $tax = 0.18)</text>' +
-'<text x="188" y="96" text-anchor="middle" font-size="9.5" fill="#222">&bull; Receives a copy of caller\'s argument</text>' +
-'<text x="188" y="114" text-anchor="middle" font-size="9.5" fill="#222">&bull; Optional arguments use default values</text>' +
-'<text x="188" y="132" text-anchor="middle" font-size="9.5" fill="#222">&bull; <code>return</code> sends result back to caller</text>' +
-'<text x="188" y="156" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Original caller variable stays untouched</text>' +
-'<rect x="392" y="20" width="340" height="155" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
-'<text x="562" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">2. Pass-by-Reference (&amp;$param) &amp; Scope</text>' +
-'<text x="562" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">function addBonus(&amp;$marks, $pts)</text>' +
-'<text x="562" y="96" text-anchor="middle" font-size="9.5" fill="#222">&bull; Ampersand <code>&amp;</code> aliases original variable</text>' +
-'<text x="562" y="114" text-anchor="middle" font-size="9.5" fill="#222">&bull; Modifying <code>$marks</code> updates caller directly</text>' +
-'<text x="562" y="132" text-anchor="middle" font-size="9.5" fill="#222">&bull; Outer globals require <code>global $x;</code></text>' +
-'<text x="562" y="156" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">static $count retains value across calls</text>' +
-'</svg>' +
-'<figcaption>Figure 3.2: PHP Function Parameter Passing (Pass-by-Value with Default Arguments vs. Pass-by-Reference &amp;) and Scope Rules.</figcaption>' +
-'</figure>' +
-
-'<h2>2. PHP Variable Scope Rules (Crucial Exam Difference from C/JS!)</h2>' +
-'<ul>' +
-'<li><b>Local Scope:</b> Variables created inside a function exist only inside that function.</li>' +
-'<li><b>Global Scope &amp; the <code>global</code> Keyword:</b> Unlike C or JavaScript, a PHP function <b>cannot directly read a variable declared outside the function</b> unless it explicitly declares <code>global $var;</code> or reads <code>$GLOBALS[\'var\']</code>.</li>' +
-'<li><b><code>static</code> Variables:</b> Normally local variables vanish when a function finishes; declaring <code>static $calls = 0;</code> preserves its value between repeated calls.</li>' +
-'</ul>' +
-
-c('<?php\n' +
-  'function calculateBill(float $amt, float $gst = 0.18): float {\n' +
-  '  return $amt + ($amt * $gst);\n' +
-  '}\n' +
-  'function applyDiscount(&$price, $off) { $price -= $off; }\n\n' +
-  '$item = 1000;\n' +
-  'applyDiscount($item, 150);                  // $item becomes 850 by reference\n' +
-  'echo "Final Bill: Rs. " . calculateBill($item); // 850 + 18% GST = Rs. 1003\n' +
-  '?>',
-  '<div style="font-family:Consolas,monospace;font-size:.9rem">Discounted Base Price ($item modified via &amp;): <b>Rs. 850</b><br>Final Bill with 18% Default GST: <b style="color:#1f6b33">Rs. 1003</b></div>',
-  'PHP Default Arguments, Type Declarations & Pass-by-Reference Example') +
-
-pc(
-  ['<b>Modular code reuse across pages:</b> Store shared helpers in <code>functions.php</code> and import via <code>require_once "functions.php";</code>.',
-   '<b>Strict type safety (PHP 7/8):</b> Scalar type hints (<code>int, float, string, array</code>) and return types catch bugs early.'],
-  ['<b>Global scope isolation surprise:</b> Forgetting <code>global $conn;</code> inside a helper function causes an "Undefined variable" warning even when <code>$conn</code> is defined at the top of the file.']
-)
-);
-
-/* TOPIC 3: PHP ARRAYS — CREATING, MODIFYING, PROCESSING WITH LOOPS, FORMS & ARRAY FUNCTIONS */
-add('Unit III','3. PHP Arrays: Creating, Modifying, Loops, Form Selections & Array Functions',
-'<h2>1. Three Types of PHP Arrays &amp; Modifying Elements</h2>' +
-'<p>In PHP, an <b>Array</b> is an ordered map capable of holding multiple values of mixed types inside a single variable, created using <code>array(...)</code> or short bracket syntax <b><code>[...]</code></b>:</p>' +
-
-'<figure class="diag">' +
-'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="16" y="18" width="228" height="178" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="130" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">1. Indexed Array</text>' +
-'<text x="130" y="66" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">$c = ["Red", "Green", "Blue"];</text>' +
-'<text x="130" y="92" text-anchor="middle" font-size="9.5" fill="#222">[0] &rArr; "Red"</text>' +
-'<text x="130" y="110" text-anchor="middle" font-size="9.5" fill="#222">[1] &rArr; "Green"</text>' +
-'<text x="130" y="128" text-anchor="middle" font-size="9.5" fill="#222">[2] &rArr; "Blue"</text>' +
-'<text x="130" y="164" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">$c[] = "Gold"; // Appends [3]</text>' +
-'<rect x="261" y="18" width="228" height="178" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
-'<text x="375" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">2. Associative Array</text>' +
-'<text x="375" y="66" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">$s = ["id"=&gt;101, "cgpa"=&gt;9.1];</text>' +
-'<text x="375" y="92" text-anchor="middle" font-size="9.5" fill="#222">Named string keys (=&gt;)</text>' +
-'<text x="375" y="110" text-anchor="middle" font-size="9.5" fill="#222">$s["cgpa"] = 9.4; // Update</text>' +
-'<text x="375" y="128" text-anchor="middle" font-size="9.5" fill="#222">unset($s["id"]); // Delete</text>' +
-'<text x="375" y="164" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Works like HashMap / Dict</text>' +
-'<rect x="506" y="18" width="228" height="178" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2"/>' +
-'<text x="620" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">3. Multidimensional Array</text>' +
-'<text x="620" y="66" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">$grid = [[10,20], [30,40]];</text>' +
-'<text x="620" y="92" text-anchor="middle" font-size="9.5" fill="#222">Arrays nested inside arrays</text>' +
-'<text x="620" y="110" text-anchor="middle" font-size="9.5" fill="#222">$grid[1][0] &rArr; 30</text>' +
-'<text x="620" y="128" text-anchor="middle" font-size="9.5" fill="#222">Represents DB rows/tables</text>' +
-'<text x="620" y="164" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Traversed with foreach</text>' +
-'</svg>' +
-'<figcaption>Figure 3.3: Three Types of PHP Arrays (Indexed, Associative Key-Value Map, and Multidimensional) with Modification Syntax.</figcaption>' +
-'</figure>' +
-
-'<h2>2. Processing Arrays with Loops &amp; Grouping Form Selections with Arrays</h2>' +
-'<ul>' +
-'<li><b>The <code>foreach</code> Loop (Built Specifically for Arrays):</b>' +
-'<ul>' +
-'<li>Value-only syntax: <code>foreach ($colors as $val) { echo $val; }</code></li>' +
-'<li>Key + Value syntax: <code>foreach ($student as $key =&gt; $val) { echo "$key : $val"; }</code></li>' +
-'</ul>' +
-'</li>' +
-'<li><b>Grouping HTML Form Selections with Array Names (<code>name="skills[]"</code>):</b> When an HTML form has multiple checkboxes or a <code>&lt;select multiple&gt;</code> dropdown, appending empty square brackets <b><code>[]</code></b> to the HTML <code>name</code> attribute tells PHP to automatically collect all checked values into an indexed array inside <b><code>$_POST[\'skills\']</code></b>!</li>' +
-'</ul>' +
-
-'<h2>3. Essential Built-In PHP Array Functions</h2>' +
-'<div class="tw"><table>' +
-'<tr><th>Function</th><th>Action Performed</th><th>Example</th></tr>' +
-'<tr><td><b><code>count($arr)</code></b></td><td>Returns total number of elements</td><td><code>count(["A","B","C"])</code> &rarr; <code>3</code></td></tr>' +
-'<tr><td><b><code>array_push() / array_pop()</code></b></td><td>Appends element(s) to end / removes &amp; returns last element</td><td><code>array_push($a, "PHP")</code></td></tr>' +
-'<tr><td><b><code>in_array($val, $arr)</code></b></td><td>Checks if a value exists inside an array (returns <code>bool</code>)</td><td><code>in_array("PHP", $skills)</code> &rarr; <code>true</code></td></tr>' +
-'<tr><td><b><code>array_merge($a1, $a2)</code></b></td><td>Combines two or more arrays into one array</td><td><code>array_merge([1,2], [3,4])</code> &rarr; <code>[1,2,3,4]</code></td></tr>' +
-'<tr><td><b><code>sort() / rsort()</code></b></td><td>Sorts an indexed array ascending / descending (re-indexes keys)</td><td><code>sort($nums)</code></td></tr>' +
-'<tr><td><b><code>asort() / ksort()</code></b></td><td>Sorts an associative array by <b>value</b> (<code>asort</code>) or by <b>key</b> (<code>ksort</code>) while preserving key associations</td><td><code>asort($marks)</code></td></tr>' +
-'<tr><td><b><code>implode() / explode()</code></b></td><td>Joins array into string (<code>implode(", ", $a)</code>) / splits string into array (<code>explode(",", $str)</code>)</td><td><code>implode("-", ["2026","12","15"])</code></td></tr>' +
-'</table></div>' +
-
-c('<!-- HTML Form grouping checkboxes into a PHP array -->\n' +
-  '<form method="post">\n' +
-  '  <input type="checkbox" name="skills[]" value="PHP"> PHP\n' +
-  '  <input type="checkbox" name="skills[]" value="MySQL"> MySQL\n' +
-  '  <input type="checkbox" name="skills[]" value="JavaScript"> JavaScript\n' +
-  '</form>\n\n' +
-  '<?php\n' +
-  'if (!empty($_POST["skills"])) {\n' +
-  '  echo "Selected (" . count($_POST["skills"]) . "): " . implode(", ", $_POST["skills"]);\n' +
-  '}\n' +
-  '?>',
-  '<div>' +
-  'Test Form Array Grouping (<code>name="skills[]"</code>): ' +
-  '<label><input type="checkbox" class="sk_cb" value="PHP" checked onchange="simFormArr()"> PHP</label> ' +
-  '<label><input type="checkbox" class="sk_cb" value="MySQL" checked onchange="simFormArr()"> MySQL</label> ' +
-  '<label><input type="checkbox" class="sk_cb" value="JavaScript" onchange="simFormArr()"> JavaScript</label> ' +
-  '<label><input type="checkbox" class="sk_cb" value="HTML/CSS" onchange="simFormArr()"> HTML/CSS</label>' +
-  '<div id="fa_out" style="margin-top:8px;font-family:Consolas,monospace;font-size:.88rem"></div>' +
-  '</div>' +
-  '<script>function simFormArr(){var arr=[...document.querySelectorAll(".sk_cb:checked")].map(x=>x.value);document.getElementById("fa_out").innerHTML="$_POST[\'skills\'] = "+JSON.stringify(arr)+" | count() = <b>"+arr.length+"</b> | implode(\', \') = <b style=color:#1f6b33>\\""+arr.join(", ")+"\\"</b>";}simFormArr();<\/script>',
-  'Live HTML Form Array Selection (name="skills[]") & implode() Simulator') +
-
-pc(
-  ['<b>All-in-one flexible data structure:</b> A single PHP array works simultaneously as a dynamic list, stack, queue, dictionary/hash map, and database table.',
-   '<b>Effortless multi-checkbox form handling:</b> Adding <code>[]</code> to HTML input names eliminates manual <code>skill1, skill2, skill3</code> parsing.'],
-  ['<b>Higher memory consumption than fixed C arrays:</b> Because PHP arrays store internal hash tables for every element, storing 1 million integers uses significantly more RAM than a typed array.',
-   '<b><code>sort()</code> destroys associative string keys:</b> Using <code>sort()</code> instead of <code>asort()</code> on an associative array overwrites string keys with <code>0, 1, 2...</code>.']
-)
-);
-
-/* ---------- UI ---------- */
-const side=document.getElementById('side'),main=document.getElementById('main');
-let html='<h3>Unit III (Control, Functions & Arrays)</h3>';
-T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
-side.innerHTML=html;
-function show(){
-  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
-  if(!(i>=0&&i<T.length))i=0;
-  const t=T[i];
-  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live Simulators, Pros &amp; Cons</div>'+t.h+
-  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
-  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
-  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - PHP Tutorial';
+function show() {
+  let i = parseInt((location.hash.match(/^#t(\d+)$/) || [])[1] || 0);
+  if (!(i >= 0 && i < T.length)) i = 0;
+  const t = T[i];
+  main.innerHTML = '<h1>' + t.t + '</h1><div class="meta">' + t.u + ' &middot; Topic ' + (i + 1) + ' of ' + T.length + '</div>' + t.h +
+    '<div class="nav"><button ' + (i ? '' : 'style="visibility:hidden" ') + 'data-go="' + (i - 1) + '">Previous</button>' +
+    '<button ' + (i < T.length - 1 ? '' : 'style="visibility:hidden" ') + 'data-go="' + (i + 1) + '">Next</button></div>';
+  side.querySelectorAll('a').forEach(a => a.classList.toggle('on', +a.dataset.i === i));
+  side.classList.remove('open');
+  window.scrollTo(0, 0);
+  document.title = t.t + ' - Software Testing Tutorial';
 }
-main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
-document.getElementById('menu').onclick=()=>side.classList.toggle('open');
-window.addEventListener('hashchange',show);show();
+main.addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (b) location.hash = 't' + b.dataset.go; });
+document.getElementById('menu').onclick = () => side.classList.toggle('open');
+window.addEventListener('hashchange', show);
+show();
 </script>
 </body>
 </html>

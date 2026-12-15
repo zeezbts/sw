@@ -3,245 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PHP Programming: Unit IV (PHP Advanced Concepts - File Handling) In-Depth</title>
+<title>Software Testing Methodologies: Unit IV in Depth</title>
 <style>
-:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
-@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
 header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
 header b{font-size:1.2rem}
 #menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
 .wrap{display:flex;min-height:calc(100vh - 52px)}
-aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside{width:290px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
 aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
-aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.9rem;border-left:3px solid transparent;line-height:1.35}
 aside a:hover{background:var(--gl)}
 aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
-main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+main{flex:1;min-width:0;max-width:880px;padding:24px 32px 60px}
 h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
 .meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
-h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
-h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+h2{font-size:1.3rem;margin:30px 0 8px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.05rem;margin:20px 0 4px;color:var(--gd)}
 p,ul,ol{margin:10px 0}
-li{margin:5px 0}
+li{margin:4px 0}
 code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
 .cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
 pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
 pre code{background:none;padding:0}
-.out{border-top:1px dashed var(--line);background:var(--gl)}
-.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
-.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
-.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
-.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
-.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
-.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
-.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
-.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
-.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
-.pros h4{color:var(--gd)}
-.cons h4{color:var(--badb)}
-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--g);color:#fff}
 .tw{overflow-x:auto}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
 .nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
 .nav button:hover{background:var(--gd)}
-@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-300px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}}
 </style>
 </head>
 <body>
-<header><button id="menu" aria-label="Topics">Topics</button><b>PHP Programming &mdash; Unit IV (File Handling)</b></header>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Software Testing Tutorial</b></header>
 <div class="wrap"><aside id="side"></aside><main id="main"></main></div>
 <script>
-const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked Example & Interactive Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result &amp; Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
-const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
-const T=[];
-const add=(u,t,h)=>T.push({u,t,h});
+const T = [{"u": "Unit IV", "t": "1. Linguistic Metrics & Structural Metrics", "h": "\n<h2>Software Complexity Metrics in Testing</h2>\n<p>In Boris Beizer's <i>Software Testing Techniques</i>, software complexity metrics measure program structure and size quantitatively so test managers can estimate <b>test effort, defect density, and high-risk modules</b> before exhaustive testing begins. Metrics divide into two major families: <b>Linguistic Metrics</b> (based on source code text/tokens) and <b>Structural Metrics</b> (based on control flow graphs).</p>\n\n<svg viewBox=\"0 0 760 235\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Linguistic Metrics vs. Structural Metrics</text>\n\n  <!-- Left: Linguistic -->\n  <rect x=\"25\" y=\"42\" width=\"340\" height=\"175\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"195\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">1. Linguistic Metrics (Text &amp; Token Based)</text>\n  <text x=\"42\" y=\"86\" font-size=\"10.5\" fill=\"var(--ink)\">&bull; <b>LOC (Lines of Code):</b> Counts executable lines</text>\n  <text x=\"42\" y=\"106\" font-size=\"10.5\" fill=\"var(--ink)\">&bull; <b>Halstead's Software Science:</b></text>\n  <text x=\"54\" y=\"123\" font-size=\"10\" fill=\"var(--mut)\">n<sub>1</sub> = distinct operators, n<sub>2</sub> = distinct operands</text>\n  <text x=\"54\" y=\"139\" font-size=\"10\" fill=\"var(--mut)\">N<sub>1</sub> = total operators, N<sub>2</sub> = total operands</text>\n  <text x=\"54\" y=\"157\" font-size=\"10\" fill=\"var(--ink)\">Vocabulary: <b>n = n<sub>1</sub> + n<sub>2</sub></b> &nbsp;|&nbsp; Length: <b>N = N<sub>1</sub> + N<sub>2</sub></b></text>\n  <text x=\"54\" y=\"174\" font-size=\"10\" fill=\"var(--ink)\">Volume: <b>V = N &times; log<sub>2</sub>(n)</b></text>\n  <text x=\"54\" y=\"191\" font-size=\"10\" fill=\"var(--ink)\">Estimated Bugs: <b>B &approx; V / 3000</b></text>\n\n  <!-- Right: Structural -->\n  <rect x=\"395\" y=\"42\" width=\"340\" height=\"175\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--gd)\" stroke-width=\"1.8\"/>\n  <text x=\"565\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">2. Structural Metrics (Flowgraph Based)</text>\n  <text x=\"412\" y=\"86\" font-size=\"10.5\" fill=\"var(--ink)\">&bull; <b>McCabe's Cyclomatic Complexity V(G):</b></text>\n  <text x=\"424\" y=\"105\" font-size=\"10\" fill=\"var(--ink)\">1. <b>V(G) = E &minus; N + 2P</b> (Edges, Nodes, Components)</text>\n  <text x=\"424\" y=\"122\" font-size=\"10\" fill=\"var(--ink)\">2. <b>V(G) = D + 1</b> (D = binary decisions)</text>\n  <text x=\"424\" y=\"139\" font-size=\"10\" fill=\"var(--ink)\">3. <b>V(G) = R</b> (R = enclosed + outer planar regions)</text>\n  <text x=\"412\" y=\"162\" font-size=\"10.5\" fill=\"var(--ink)\">&bull; <b>Threshold Rule:</b> Keep <b>V(G) &le; 10</b> per module</text>\n  <text x=\"412\" y=\"182\" font-size=\"10.5\" fill=\"var(--ink)\">&bull; Gives exact <b>basis path count</b> for C<sub>2</sub> coverage</text>\n</svg>\n\n<h2>Linguistic Metrics (LOC &amp; Halstead's Software Science)</h2>\n<p><b>Linguistic metrics</b> treat a program as a string of lexical tokens\u2014operators (<code>+</code>, <code>=</code>, <code>if</code>, <code>while</code>, <code>;</code>) and operands (variables, constants, function names)\u2014ignoring control-flow topology.</p>\n<div class=\"tw\"><table>\n<tr><th>Halstead Metric</th><th>Formula</th><th>Testing &amp; Quality Interpretation</th></tr>\n<tr><td><b>Program Vocabulary (n)</b></td><td><code>n = n<sub>1</sub> + n<sub>2</sub></code></td><td>Total count of unique operators and unique operands.</td></tr>\n<tr><td><b>Program Length (N)</b></td><td><code>N = N<sub>1</sub> + N<sub>2</sub></code></td><td>Total token occurrences in the implementation.</td></tr>\n<tr><td><b>Program Volume (V)</b></td><td><code>V = N &times; log<sub>2</sub>(n)</code></td><td>Minimum number of bits required to encode the program.</td></tr>\n<tr><td><b>Difficulty (D)</b></td><td><code>D = (n<sub>1</sub> / 2) &times; (N<sub>2</sub> / n<sub>2</sub>)</code></td><td>Measures error-proneness during coding and comprehension.</td></tr>\n<tr><td><b>Effort (E)</b></td><td><code>E = D &times; V</code></td><td>Mental discriminations required to write or understand the module.</td></tr>\n<tr><td><b>Delivered Bugs (B)</b></td><td><code>B = V / 3000</code></td><td>Empirical estimate of residual defects prior to testing.</td></tr>\n</table></div>\n\n<h2>Structural Metrics (McCabe's Cyclomatic Complexity)</h2>\n<p><b>Structural metrics</b> analyze the Control Flow Graph (CFG) to quantify branching and looping complexity. <b>McCabe's Cyclomatic Complexity V(G)</b> measures the number of <b>linearly independent paths</b> through a program\u2014providing an upper bound on tests needed for branch coverage and a lower bound on total paths.</p>\n\n<h2>Worked Example: Calculating Halstead &amp; McCabe Metrics</h2>\n<div class=\"cb\"><div class=\"ch\">Step-by-Step Metric Calculation</div><pre><code>int maxVal(int a, int b) {     // Node 1 (Entry)\n    int m = a;\n    if (b &gt; a) {               // Decision D1 (Node 2)\n        m = b;                 // Node 3\n    }\n    return m;                  // Node 4 (Exit)\n}\n\n// 1. Structural Metric (McCabe's Cyclomatic Complexity):\n//    Nodes N = 4, Edges E = 4 [(1,2), (2,3), (2,4), (3,4)], Components P = 1\n//    V(G) = E - N + 2P = 4 - 4 + 2(1) = 2\n//    Check via binary decisions: D = 1 (if b &gt; a)  ==&gt;  V(G) = D + 1 = 2 basis paths!\n//\n// 2. Linguistic Metric (Halstead Tokens):\n//    Unique operators (n1 = 6): int, (), {}, =, if, &gt;, return, ;  (say n1 = 8, N1 = 12)\n//    Unique operands  (n2 = 4): maxVal, a, b, m  (say n2 = 4, N2 = 9)\n//    Vocabulary n = 8 + 4 = 12  |  Length N = 12 + 9 = 21\n//    Volume V = 21 * log2(12) = 21 * 3.585 = 75.28 bits</code></pre></div>\n\n<h2>Advantages &amp; Disadvantages of Software Metrics</h2>\n<div class=\"tw\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>\n  <ul>\n    <li>Identifies overly complex, defect-prone modules early (<code>V(G) &gt; 10</code>) for refactoring or extra testing.</li>\n    <li>McCabe's V(G) directly gives the exact number of basis paths required for Basis Path Testing.</li>\n    <li>Easy to compute automatically via static code analyzers.</li>\n  </ul>\n</td><td>\n  <ul>\n    <li><b>Hybrid Metrics Needed:</b> Linguistic metrics ignore nested loops, while structural metrics ignore expression complexity inside a single line.</li>\n    <li>Can be gamed if developers artificially split functions without reducing true problem complexity.</li>\n  </ul>\n</td></tr>\n</table></div>\n"}, {"u": "Unit IV", "t": "2. Path Products & Path Expressions", "h": "\n<h2>Algebraic Representation of Flowgraphs</h2>\n<p>Beizer's <b>Path Algebra</b> converts a Control Flow Graph into an algebraic formula called a <b>Path Expression</b>. By labeling every link (directed edge) with a lowercase letter (<code>a, b, c...</code>), testers can algebraically compute <b>all possible paths, total path counts, minimum/maximum path lengths, and execution probabilities</b>.</p>\n\n<svg viewBox=\"0 0 760 225\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Three Fundamental Path Algebra Operations</text>\n\n  <!-- 1. Concatenation -->\n  <rect x=\"20\" y=\"42\" width=\"225\" height=\"165\" rx=\"8\" fill=\"var(--bg)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/>\n  <text x=\"132\" y=\"63\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--gd)\">1. Serial Links (Product: a&middot;b)</text>\n  <circle cx=\"48\" cy=\"115\" r=\"12\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"48\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">1</text>\n  <line x1=\"60\" y1=\"115\" x2=\"115\" y2=\"115\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"88\" y=\"106\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">a</text>\n  <circle cx=\"128\" cy=\"115\" r=\"12\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"128\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">2</text>\n  <line x1=\"140\" y1=\"115\" x2=\"195\" y2=\"115\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"168\" y=\"106\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">b</text>\n  <circle cx=\"208\" cy=\"115\" r=\"12\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"208\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">3</text>\n  <text x=\"132\" y=\"156\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--ink)\">Expression: ab</text>\n  <text x=\"132\" y=\"175\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">Associative: (ab)c = a(bc)</text>\n  <text x=\"132\" y=\"190\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--badb)\">NOT Commutative: ab &ne; ba</text>\n\n  <!-- 2. Parallel -->\n  <rect x=\"267\" y=\"42\" width=\"225\" height=\"165\" rx=\"8\" fill=\"var(--bg)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/>\n  <text x=\"379\" y=\"63\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--gd)\">2. Parallel Links (Sum: a + b)</text>\n  <circle cx=\"305\" cy=\"115\" r=\"12\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"305\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">1</text>\n  <path d=\"M 316 108 Q 380 72 444 108\" fill=\"none\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"380\" y=\"84\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">a</text>\n  <path d=\"M 316 122 Q 380 158 444 122\" fill=\"none\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"380\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">b</text>\n  <circle cx=\"455\" cy=\"115\" r=\"12\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"455\" y=\"119\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">2</text>\n  <text x=\"379\" y=\"174\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--ink)\">Expression: a + b</text>\n  <text x=\"379\" y=\"191\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">Commutative &amp; Associative</text>\n\n  <!-- 3. Loop -->\n  <rect x=\"514\" y=\"42\" width=\"226\" height=\"165\" rx=\"8\" fill=\"var(--bg)\" stroke=\"var(--line)\" stroke-width=\"1.5\"/>\n  <text x=\"627\" y=\"63\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--gd)\">3. Self-Loop (Closure: c* / c+)</text>\n  <circle cx=\"570\" cy=\"122\" r=\"12\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"570\" y=\"126\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">1</text>\n  <path d=\"M 564 110 C 545 75, 595 75, 576 110\" fill=\"none\" stroke=\"#e67e22\" stroke-width=\"2\"/>\n  <text x=\"570\" y=\"80\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#e67e22\">c</text>\n  <line x1=\"582\" y1=\"122\" x2=\"665\" y2=\"122\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"624\" y=\"113\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">d</text>\n  <circle cx=\"678\" cy=\"122\" r=\"12\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"678\" y=\"126\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">2</text>\n  <text x=\"627\" y=\"160\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--ink)\">Expression: c*d</text>\n  <text x=\"627\" y=\"177\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">c* = 1 + c + cc + ccc + ...</text>\n  <text x=\"627\" y=\"191\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">c+ = c + cc + ccc + ... (1+ passes)</text>\n</svg>\n\n<h2>Laws of Path Algebra &amp; Node-Reduction Algorithm</h2>\n<div class=\"tw\"><table>\n<tr><th>Law / Identity</th><th>Formula</th><th>Meaning</th></tr>\n<tr><td><b>Distributive Law</b></td><td><code>a(b + c) = ab + ac</code> &nbsp;and&nbsp; <code>(b + c)d = bd + cd</code></td><td>Expands factored branch expressions into explicit individual paths.</td></tr>\n<tr><td><b>Identity Elements</b></td><td><code>1 &middot; a = a &middot; 1 = a</code> &nbsp;|&nbsp; <code>0 + a = a</code> &nbsp;|&nbsp; <code>0 &middot; a = 0</code></td><td><code>1</code> = zero-length path (empty link); <code>0</code> = empty/impossible path set.</td></tr>\n<tr><td><b>Absorption / Idempotence</b></td><td><code>a + a = a</code> (for path sets)</td><td>Duplicate path expressions collapse into a single unique path.</td></tr>\n<tr><td><b>Loop Identities</b></td><td><code>a* = 1 + a + a<sup>2</sup> + ...</code> &nbsp;|&nbsp; <code>a<sup>+</sup> = a &middot; a*</code> &nbsp;|&nbsp; <code>(a*)* = a*</code></td><td><code>a*</code> = zero or more iterations; <code>a<sup>+</sup></code> = one or more iterations.</td></tr>\n</table></div>\n\n<h2>Node-by-Node Reduction Steps (Beizer's Algorithm)</h2>\n<ol>\n  <li><b>Combine Serial Links:</b> Replace consecutive links <code>a</code> and <code>b</code> connected by a node of in-degree 1 and out-degree 1 with <code>ab</code>.</li>\n  <li><b>Combine Parallel Links:</b> Replace multiple links <code>a</code> and <code>b</code> sharing the exact same start and end nodes with <code>a + b</code>.</li>\n  <li><b>Eliminate Self-Loops:</b> If node <i>N</i> has a self-loop <code>c</code> and outgoing link <code>d</code>, replace them with <code>c*d</code>.</li>\n  <li><b>Cross-Term Node Removal:</b> For any intermediate node <i>N</i> with incoming links <code>a<sub>1</sub>, a<sub>2</sub></code> and outgoing links <code>b<sub>1</sub>, b<sub>2</sub></code>, remove <i>N</i> and create direct links <code>a<sub>1</sub>b<sub>1</sub>, a<sub>1</sub>b<sub>2</sub>, a<sub>2</sub>b<sub>1</sub>, a<sub>2</sub>b<sub>2</sub></code>. Repeat until only Entry and Exit remain.</li>\n</ol>\n\n<h2>Worked Example: Path Reduction &amp; Counting Paths</h2>\n<div class=\"cb\"><div class=\"ch\">Algebraic Reduction &amp; Path Count</div><pre><code>Given Flowgraph:\n- Entry(1) --a--&gt; Node(2)\n- Node(2) has two branches to Node(3): link 'b' (if) and link 'c' (else)\n- Node(3) has a loop-back link 'd' to Node(2), and an exit link 'e' to Exit(4)\n\nStep 1 (Parallel reduction between 2 and 3):  b + c\nStep 2 (Serial link from 1 to 3):             a(b + c)\nStep 3 (Loop from 3 back to 2 via d):         Loop body = (b + c)d\nStep 4 (Final Path Expression from 1 to 4):   P = a(b + c)[d(b + c)]*e\n\nTo count maximum paths with at most 1 loop pass (replace * with 1 + loop):\n  P_1 = a(b + c)[1 + d(b + c)]e = a(b + c)e + a(b + c)d(b + c)e\n  Replace every link letter with 1 (Path Count arithmetic):\n  Count = 1*(1 + 1)*1 + 1*(1 + 1)*1*(1 + 1)*1 = 2 + 4 = 6 distinct paths!</code></pre></div>\n"}, {"u": "Unit IV", "t": "3. Syntax Testing: Formats & Test Cases", "h": "\n<h2>What is Syntax Testing?</h2>\n<p><b>Syntax Testing</b> is a black-box, specification-driven technique used to validate systems whose inputs must follow strict grammatical or format rules\u2014such as <b>compilers, command-line parsers, SQL/JSON/XML engines, form fields (dates, emails, PAN/PIN codes), and network protocols</b>.</p>\n<p>In syntax testing, the input specification is written as a formal grammar\u2014most commonly <b>Backus-Naur Form (BNF)</b>\u2014and test cases are systematically derived to verify both <b>valid syntax</b> and <b>deliberately corrupted (dirty) syntax</b>.</p>\n\n<svg viewBox=\"0 0 760 220\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Syntax Testing Workflow (BNF Grammar &rarr; Valid &amp; Dirty Test Cases)</text>\n\n  <!-- BNF Box -->\n  <rect x=\"25\" y=\"45\" width=\"225\" height=\"145\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <text x=\"137\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--gd)\">1. Formal BNF Grammar</text>\n  <text x=\"38\" y=\"90\" font-size=\"10\" font-family=\"Consolas,monospace\" fill=\"var(--ink)\">&lt;code&gt; ::= &lt;let&gt;&lt;let&gt;-&lt;dig&gt;{3}</text>\n  <text x=\"38\" y=\"108\" font-size=\"10\" font-family=\"Consolas,monospace\" fill=\"var(--ink)\">&lt;let&gt;  ::= A | B | ... | Z</text>\n  <text x=\"38\" y=\"126\" font-size=\"10\" font-family=\"Consolas,monospace\" fill=\"var(--ink)\">&lt;dig&gt;  ::= 0 | 1 | ... | 9</text>\n  <text x=\"137\" y=\"154\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">Non-terminals: &lt;code&gt;, &lt;let&gt;</text>\n  <text x=\"137\" y=\"169\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">Terminals: A-Z, 0-9, '-'</text>\n\n  <!-- Split Arrows -->\n  <line x1=\"250\" y1=\"95\" x2=\"315\" y2=\"75\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <polygon points=\"313,70 323,73 315,80\" fill=\"var(--g)\"/>\n\n  <line x1=\"250\" y1=\"140\" x2=\"315\" y2=\"160\" stroke=\"var(--badb)\" stroke-width=\"2\"/>\n  <polygon points=\"315,155 323,162 313,165\" fill=\"var(--badb)\"/>\n\n  <!-- Valid Tests -->\n  <rect x=\"325\" y=\"42\" width=\"410\" height=\"68\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.6\"/>\n  <text x=\"530\" y=\"62\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--gd)\">2A. Normal (Valid) Test Cases \u2014 Cover Every BNF Rule</text>\n  <text x=\"342\" y=\"81\" font-size=\"10.5\" fill=\"var(--ink)\">&bull; Minimum/Boundary valid strings: <code>AA-000</code>, <code>ZZ-999</code>, <code>CS-101</code></text>\n  <text x=\"342\" y=\"98\" font-size=\"10.5\" fill=\"var(--ink)\">&bull; Every alternative (<code>|</code>) and repetition count exercised at least once</text>\n\n  <!-- Invalid / Dirty Tests -->\n  <rect x=\"325\" y=\"124\" width=\"410\" height=\"82\" rx=\"8\" fill=\"var(--bad)\" stroke=\"var(--badb)\" stroke-width=\"1.6\"/>\n  <text x=\"530\" y=\"144\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"var(--badb)\">2B. Garbage / Dirty Test Cases \u2014 Single-Error Mutations</text>\n  <text x=\"342\" y=\"163\" font-size=\"10\" fill=\"var(--ink)\">&bull; <b>Syntax error:</b> <code>cs-101</code> (lowercase), <code>CS_101</code> (wrong delimiter)</text>\n  <text x=\"342\" y=\"179\" font-size=\"10\" fill=\"var(--ink)\">&bull; <b>Length / Count error:</b> <code>CS-10</code> (too short), <code>CS-1012</code> (too long)</text>\n  <text x=\"342\" y=\"195\" font-size=\"10\" fill=\"var(--ink)\">&bull; <b>Missing / Empty:</b> <code>\"\"</code> (null/empty), <code>-101</code> (missing prefix)</text>\n</svg>\n\n<h2>BNF Notation &amp; Systematic Dirty Test Case Design</h2>\n<div class=\"tw\"><table>\n<tr><th>BNF / Syntax Element</th><th>Meaning</th><th>Dirty Test Case Mutation Strategy</th></tr>\n<tr><td><code>::=</code></td><td>\"Is defined as\" (production rule)</td><td>Feed an unexpanded non-terminal literal string like <code>\"&lt;let&gt;\"</code>.</td></tr>\n<tr><td><code>A | B</code></td><td>Alternation (Choice of A or B)</td><td>Supply an unlisted symbol outside the allowed set (e.g., <code>@</code>, lowercase, Unicode).</td></tr>\n<tr><td><code>[ X ]</code></td><td>Optional element (0 or 1 times)</td><td>Test both omitted and duplicated (<code>XX</code>) forms.</td></tr>\n<tr><td><code>{ X }</code> or <code>X*</code></td><td>Repetition (0 or more times)</td><td>Test 0 occurrences (empty), 1 occurrence, and huge buffer-overflow lengths (10,000 chars).</td></tr>\n<tr><td><b>Delimiters / Separators</b></td><td>Fixed literal tokens (<code>-</code>, <code>/</code>, <code>@</code>, <code>;</code>)</td><td>Omit delimiter, swap delimiter (<code>/</code> instead of <code>-</code>), or double delimiter (<code>--</code>).</td></tr>\n<tr><td><b>Field Values</b></td><td>Syntactically valid but semantically illegal</td><td>Test <b>Syntax vs. Semantics</b>: e.g., date <code>31/02/2026</code> matches <code>DD/MM/YYYY</code> syntax but is an invalid calendar date!</td></tr>\n</table></div>\n\n<div class=\"note\"><b>Golden Rule of Dirty Syntax Testing:</b> Introduce <b>only ONE syntax error per dirty test case</b>! If you combine three errors in a single invalid input, the parser may reject the first error and never test how it handles the other two.</div>\n\n<h2>Worked Example: BNF Grammar &amp; Test Suite for an Order ID</h2>\n<div class=\"cb\"><div class=\"ch\">BNF Specification &amp; Derived Test Cases</div><pre><code>// BNF Definition for Product Order ID:\n// &lt;order_id&gt; ::= \"ORD-\" &lt;year&gt; \"-\" &lt;seq&gt;\n// &lt;year&gt;     ::= \"202\" &lt;digit&gt;\n// &lt;seq&gt;      ::= &lt;digit&gt; &lt;digit&gt; &lt;digit&gt; &lt;digit&gt;\n// &lt;digit&gt;    ::= \"0\" | \"1\" | \"2\" | \"3\" | \"4\" | \"5\" | \"6\" | \"7\" | \"8\" | \"9\"\n\n// Valid Test Cases:\n//   TC1: \"ORD-2020-0000\"  (Lower boundary digits)\n//   TC2: \"ORD-2029-9999\"  (Upper boundary digits)\n//   TC3: \"ORD-2026-4815\"  (Nominal valid input)\n//\n// Invalid (Single-Error Dirty) Test Cases:\n//   TC4: \"ord-2026-4815\"  (Case sensitivity error in prefix)\n//   TC5: \"ORD-2019-4815\"  (Invalid decade digit '1' instead of '2')\n//   TC6: \"ORD-2026-481\"   (Sequence too short - 3 digits)\n//   TC7: \"ORD-2026-48159\" (Sequence too long - 5 digits)\n//   TC8: \"ORD/2026/4815\"  (Wrong delimiter character)\n//   TC9: \"\"               (Empty string input)</code></pre></div>\n\n<h2>Advantages &amp; Disadvantages of Syntax Testing</h2>\n<div class=\"tw\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>\n  <ul>\n    <li>Highly systematic and easily automated\u2014test generators can produce thousands of valid and mutated inputs directly from BNF grammars.</li>\n    <li>Exposes security vulnerabilities such as SQL injection, buffer overflows, and parser crashes caused by malformed input.</li>\n    <li>Writing the BNF grammar often uncovers hidden ambiguities in interface specifications before coding.</li>\n  </ul>\n</td><td>\n  <ul>\n    <li>Only validates <b>syntactic format</b>\u2014cannot verify deeper business logic or semantic correctness (e.g., whether an Account ID actually exists in the database).</li>\n    <li>Constructing a complete formal BNF grammar for complex natural-language or loosely structured inputs is time-consuming.</li>\n  </ul>\n</td></tr>\n</table></div>\n"}];
+const side = document.getElementById('side'), main = document.getElementById('main');
+let html = '<h3>Unit IV &middot; Metrics &amp; Syntax</h3>';
+T.forEach((t, i) => { html += '<a href="#t' + i + '" data-i="' + i + '">' + t.t + '</a>'; });
+side.innerHTML = html;
 
-/* TOPIC 1: PHP FILE SYSTEM ARCHITECTURE, MODES & WRITING FILES */
-add('Unit IV','1. PHP File System Architecture, File Modes & Writing Files',
-'<h2>1. Why Server-Side File Handling Matters in PHP</h2>' +
-'<p>Variables and arrays in PHP live inside volatile server RAM—the moment a PHP script finishes sending HTML to the browser, all variables vanish. <b>PHP File Handling</b> allows server-side scripts to create, write, append, read, and manage persistent files (logs, CSV exports, JSON configs, visitor counters, and text records) directly on the web server\'s disk.</p>' +
-
-'<figure class="diag">' +
-'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="18" y="25" width="195" height="155" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="115" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Open Stream (fopen)</text>' +
-'<text x="115" y="76" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">$fp = fopen($file, $mode)</text>' +
-'<text x="115" y="102" text-anchor="middle" font-size="9.5" fill="#222">Returns a <b>File Handle</b></text>' +
-'<text x="115" y="118" text-anchor="middle" font-size="9.5" fill="#222">(resource pointer) and sets</text>' +
-'<text x="115" y="134" text-anchor="middle" font-size="9.5" fill="#222">cursor at BOF or EOF</text>' +
-'<text x="115" y="162" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0392b">or die("Cannot open!")</text>' +
-'<line x1="213" y1="102" x2="265" y2="102" stroke="#2f8d46" stroke-width="2.5"/><polygon points="265,97 275,102 265,107" fill="#2f8d46"/>' +
-'<rect x="275" y="25" width="200" height="155" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
-'<text x="375" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">2. Read / Write / Lock</text>' +
-'<text x="375" y="76" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">fwrite($fp, $text)</text>' +
-'<text x="375" y="96" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">fread() / fgets() / fgetc()</text>' +
-'<text x="375" y="122" text-anchor="middle" font-size="9.5" fill="#222">Optional <code>flock($fp, LOCK_EX)</code></text>' +
-'<text x="375" y="138" text-anchor="middle" font-size="9.5" fill="#222">prevents concurrent write</text>' +
-'<text x="375" y="154" text-anchor="middle" font-size="9.5" fill="#222">corruption from 2 users</text>' +
-'<line x1="475" y1="102" x2="527" y2="102" stroke="#2f8d46" stroke-width="2.5"/><polygon points="527,97 537,102 527,107" fill="#2f8d46"/>' +
-'<rect x="537" y="25" width="195" height="155" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
-'<text x="634" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">3. Close Stream (fclose)</text>' +
-'<text x="634" y="76" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">fclose($fp);</text>' +
-'<text x="634" y="102" text-anchor="middle" font-size="9.5" fill="#222">Flushes buffered bytes</text>' +
-'<text x="634" y="118" text-anchor="middle" font-size="9.5" fill="#222">to disk, releases OS file</text>' +
-'<text x="634" y="134" text-anchor="middle" font-size="9.5" fill="#222">lock, and frees RAM</text>' +
-'<text x="634" y="162" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0392b">Mandatory Best Practice</text>' +
-'</svg>' +
-'<figcaption>Figure 4.1: Three-Stage PHP File Stream Lifecycle (fopen &rarr; fwrite/fread &rarr; fclose).</figcaption>' +
-'</figure>' +
-
-'<h2>2. PHP <code>fopen()</code> File Modes Reference Table</h2>' +
-'<div class="tw"><table>' +
-'<tr><th>Mode</th><th>Access Type</th><th>File Pointer Position</th><th>If File Already Exists</th><th>If File Does Not Exist</th></tr>' +
-'<tr><td><code>"r"</code></td><td>Read Only</td><td>Beginning (<code>BOF</code>)</td><td>Opens normally for reading</td><td>Fails (returns <code>false</code> + Warning)</td></tr>' +
-'<tr><td><code>"r+"</code></td><td>Read &amp; Write</td><td>Beginning (<code>BOF</code>)</td><td>Overwrites starting from byte 0</td><td>Fails (returns <code>false</code>)</td></tr>' +
-'<tr><td><code>"w"</code></td><td>Write Only</td><td>Beginning (<code>BOF</code>)</td><td><b>Truncates (erases) all existing content to 0 bytes!</b></td><td>Attempts to create a new file</td></tr>' +
-'<tr><td><code>"w+"</code></td><td>Read &amp; Write</td><td>Beginning (<code>BOF</code>)</td><td><b>Truncates (erases) all existing content to 0 bytes!</b></td><td>Attempts to create a new file</td></tr>' +
-'<tr><td><code>"a"</code></td><td>Append (Write Only)</td><td>End of File (<code>EOF</code>)</td><td>Preserves data; writes strictly at end</td><td>Attempts to create a new file</td></tr>' +
-'<tr><td><code>"a+"</code></td><td>Read &amp; Append</td><td>End of File (<code>EOF</code>)</td><td>Preserves data; appends at end</td><td>Attempts to create a new file</td></tr>' +
-'<tr><td><code>"x"</code> / <code>"x+"</code></td><td>Exclusive Create</td><td>Beginning (<code>BOF</code>)</td><td><b>Fails (returns <code>false</code>)</b> to prevent accidental overwrite</td><td>Creates brand-new file safely</td></tr>' +
-'</table></div>' +
-
-'<h2>3. Writing &amp; Appending Data to Files (<code>fwrite()</code> vs. <code>file_put_contents()</code>)</h2>' +
-c('<?php\n' +
-  '// Method 1: Stream-based writing with fopen() + fwrite() + fclose()\n' +
-  '$fp = fopen("students.txt", "w") or die("Unable to open file!");\n' +
-  'fwrite($fp, "101, Ananya, CSE, 92\\n");\n' +
-  'fwrite($fp, "102, Karthik, IT, 88\\n");\n' +
-  'fclose($fp);\n\n' +
-  '// Appending a new record safely without erasing old records\n' +
-  '$fp = fopen("students.txt", "a");\n' +
-  'fwrite($fp, "103, Meera, AI&DS, 95\\n");\n' +
-  'fclose($fp);\n\n' +
-  '// Method 2: One-line shortcut (combines fopen + fwrite + fclose)\n' +
-  'file_put_contents("log.txt", "User login at " . date("H:i:s") . "\\n", FILE_APPEND | LOCK_EX);\n' +
-  '?>',
-  '<b>students.txt contents on server disk:</b><br><code>101, Ananya, CSE, 92<br>102, Karthik, IT, 88<br>103, Meera, AI&amp;DS, 95</code>',
-  'Writing & Appending Records in PHP') +
-
-pc(
-  ['<b>Zero database setup required:</b> Plain text, CSV, and JSON files work immediately on any PHP server without configuring MySQL.',
-   '<b><code>file_put_contents()</code> shorthand:</b> Performs atomic open, write, lock (<code>LOCK_EX</code>), and close in a single function call.'],
-  ['<b>Destructive <code>"w"</code> mode hazard:</b> Opening an existing file in <code>"w"</code> mode immediately wipes all prior contents to zero bytes.',
-   '<b>Concurrency bottlenecks at scale:</b> Simultaneous writes from hundreds of web visitors require file locking (<code>flock()</code>), making relational databases (MySQL) much faster for high-traffic apps.']
-)
-);
-
-/* TOPIC 2: READING DATA FROM A FILE & FILE UTILITY FUNCTIONS */
-add('Unit IV','2. Reading Data from a File (fread, fgets, fgetc, file_get_contents & file)',
-'<h2>1. Five Ways to Read Data from a File in PHP</h2>' +
-'<p>PHP provides both <b>low-level stream readers</b> (which move a file cursor sequentially until End-Of-File <code>feof()</code>) and <b>high-level whole-file readers</b>:</p>' +
-
-'<figure class="diag">' +
-'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="14" y="20" width="136" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="82" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">1. fread()</text>' +
-'<text x="82" y="70" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">fread($fp, $bytes)</text>' +
-'<text x="82" y="96" text-anchor="middle" font-size="9.5" fill="#222">Reads exact number</text>' +
-'<text x="82" y="112" text-anchor="middle" font-size="9.5" fill="#222">of bytes (use</text>' +
-'<text x="82" y="128" text-anchor="middle" font-size="9.5" fill="#222"><code>filesize()</code> for all)</text>' +
-'<text x="82" y="164" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Binary &amp; Bulk Read</text>' +
-'<rect x="160" y="20" width="136" height="175" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
-'<text x="228" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">2. fgets()</text>' +
-'<text x="228" y="70" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">fgets($fp)</text>' +
-'<text x="228" y="96" text-anchor="middle" font-size="9.5" fill="#222">Reads <b>one single</b></text>' +
-'<text x="228" y="112" text-anchor="middle" font-size="9.5" fill="#222"><b>line</b> up to <code>\\n</code> or</text>' +
-'<text x="228" y="128" text-anchor="middle" font-size="9.5" fill="#222">EOF per iteration</text>' +
-'<text x="228" y="164" text-anchor="middle" font-size="9" font-weight="bold" fill="#b36b00">Line-by-Line Loop</text>' +
-'<rect x="306" y="20" width="136" height="175" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="374" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">3. fgetc()</text>' +
-'<text x="374" y="70" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">fgetc($fp)</text>' +
-'<text x="374" y="96" text-anchor="middle" font-size="9.5" fill="#222">Reads <b>one single</b></text>' +
-'<text x="374" y="112" text-anchor="middle" font-size="9.5" fill="#222"><b>character</b> at a</text>' +
-'<text x="374" y="128" text-anchor="middle" font-size="9.5" fill="#222">time until EOF</text>' +
-'<text x="374" y="164" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Char-by-Char Scan</text>' +
-'<rect x="452" y="20" width="136" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="520" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">4. file_get_contents</text>' +
-'<text x="520" y="70" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">($filename)</text>' +
-'<text x="520" y="96" text-anchor="middle" font-size="9.5" fill="#222">Reads entire file</text>' +
-'<text x="520" y="112" text-anchor="middle" font-size="9.5" fill="#222">into <b>one String</b> in</text>' +
-'<text x="520" y="128" text-anchor="middle" font-size="9.5" fill="#222">a single function</text>' +
-'<text x="520" y="164" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Fastest String Read</text>' +
-'<rect x="598" y="20" width="138" height="175" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
-'<text x="667" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c0392b">5. file()</text>' +
-'<text x="667" y="70" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">file($filename)</text>' +
-'<text x="667" y="96" text-anchor="middle" font-size="9.5" fill="#222">Reads entire file</text>' +
-'<text x="667" y="112" text-anchor="middle" font-size="9.5" fill="#222">into an <b>Indexed</b></text>' +
-'<text x="667" y="128" text-anchor="middle" font-size="9.5" fill="#222"><b>Array of Lines</b></text>' +
-'<text x="667" y="164" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0392b">Ready for foreach()</text>' +
-'</svg>' +
-'<figcaption>Figure 4.2: Comparison of PHP File Reading Functions (fread, fgets, fgetc, file_get_contents, and file).</figcaption>' +
-'</figure>' +
-
-'<h2>2. Line-by-Line Reading with <code>feof()</code> &amp; <code>fgets()</code> + Interactive File Reader</h2>' +
-c('<?php\n' +
-  '$filename = "students.txt";\n' +
-  'if (file_exists($filename)) {\n' +
-  '    $fp = fopen($filename, "r");\n' +
-  '    $lineNo = 1;\n' +
-  '    while (!feof($fp)) {              // Loop until End-Of-File marker\n' +
-  '        $line = fgets($fp);           // Read one line at a time\n' +
-  '        if (trim($line) !== "") {\n' +
-  '            echo "Record #$lineNo: " . htmlspecialchars($line) . "<br>";\n' +
-  '            $lineNo++;\n' +
-  '        }\n' +
-  '    }\n' +
-  '    fclose($fp);\n' +
-  '}\n' +
-  '?>',
-  '<div>' +
-  'Simulated Server File (<code>students.txt</code> — edit lines below to test <code>fgets()</code> / <code>feof()</code> loop):<br>' +
-  '<textarea id="php_file_txt" rows="3" oninput="simFileRead()" style="width:100%;max-width:520px;padding:6px;font-family:Consolas,monospace;margin-top:4px">101, Ananya, CSE, 92\n102, Karthik, IT, 88\n103, Meera, AI&DS, 95</textarea>' +
-  '<div id="php_file_out" style="margin-top:8px;font-family:Consolas,monospace;font-size:.88rem"></div>' +
-  '</div>' +
-  '<script>function simFileRead(){var raw=document.getElementById("php_file_txt").value;var lines=raw.split(/\\r?\\n/).filter(l=>l.trim()!=="");var html="<b>filesize():</b> "+raw.length+" bytes | <b>count(file()):</b> "+lines.length+" lines<br>";lines.forEach((l,i)=>{html+="Record #"+(i+1)+": <b>"+l.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</b><br>";});document.getElementById("php_file_out").innerHTML=html;}simFileRead();<\/script>',
-  'Live PHP fgets() + feof() File Stream Reader Simulator') +
-
-'<h2>3. Essential File System Utility Functions</h2>' +
-'<div class="tw"><table>' +
-'<tr><th>Function</th><th>Purpose &amp; Return Value</th></tr>' +
-'<tr><td><code>file_exists($path)</code></td><td>Returns <code>true</code> if the file or directory exists (always check before <code>fopen(..., "r")</code>).</td></tr>' +
-'<tr><td><code>filesize($path)</code></td><td>Returns file size in bytes (used as second argument to <code>fread($fp, filesize($path))</code>).</td></tr>' +
-'<tr><td><code>feof($fp)</code></td><td>Returns <code>true</code> once the file pointer reaches End-Of-File.</td></tr>' +
-'<tr><td><code>fseek($fp, $offset)</code> / <code>rewind($fp)</code></td><td>Moves the internal file pointer to a specific byte offset or resets it to byte 0.</td></tr>' +
-'<tr><td><code>copy($src, $dest)</code> / <code>rename($old, $new)</code></td><td>Duplicates a file or renames/moves it to another directory.</td></tr>' +
-'<tr><td><code>unlink($path)</code></td><td>Permanently deletes a file from the server disk.</td></tr>' +
-'</table></div>' +
-
-pc(
-  ['<b>Memory-efficient streaming with <code>fgets()</code>:</b> Can parse a 2 GB server log file line-by-line using only a few kilobytes of RAM.',
-   '<b>Built-in CSV parsing via <code>fgetcsv()</code>:</b> Automatically splits comma-separated rows into PHP arrays.'],
-  ['<b>Out-of-memory crash with <code>file_get_contents()</code> on huge files:</b> Loading a multi-gigabyte video or log into a single string exceeds PHP\'s <code>memory_limit</code>.',
-   '<b>Path Traversal security risk:</b> Passing unsanitized <code>$_GET[\'file\']</code> directly into <code>fopen()</code> or <code>unlink()</code> lets attackers read or delete sensitive server files—always validate with <code>basename()</code>.']
-)
-);
-
-/* ---------- UI ---------- */
-const side=document.getElementById('side'),main=document.getElementById('main');
-let html='<h3>Unit IV (PHP File Handling)</h3>';
-T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
-side.innerHTML=html;
-function show(){
-  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
-  if(!(i>=0&&i<T.length))i=0;
-  const t=T[i];
-  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live File Stream Simulator, Pros &amp; Cons</div>'+t.h+
-  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
-  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
-  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - PHP Tutorial';
+function show() {
+  let i = parseInt((location.hash.match(/^#t(\d+)$/) || [])[1] || 0);
+  if (!(i >= 0 && i < T.length)) i = 0;
+  const t = T[i];
+  main.innerHTML = '<h1>' + t.t + '</h1><div class="meta">' + t.u + ' &middot; Topic ' + (i + 1) + ' of ' + T.length + '</div>' + t.h +
+    '<div class="nav"><button ' + (i ? '' : 'style="visibility:hidden" ') + 'data-go="' + (i - 1) + '">Previous</button>' +
+    '<button ' + (i < T.length - 1 ? '' : 'style="visibility:hidden" ') + 'data-go="' + (i + 1) + '">Next</button></div>';
+  side.querySelectorAll('a').forEach(a => a.classList.toggle('on', +a.dataset.i === i));
+  side.classList.remove('open');
+  window.scrollTo(0, 0);
+  document.title = t.t + ' - Software Testing Tutorial';
 }
-main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
-document.getElementById('menu').onclick=()=>side.classList.toggle('open');
-window.addEventListener('hashchange',show);show();
+main.addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (b) location.hash = 't' + b.dataset.go; });
+document.getElementById('menu').onclick = () => side.classList.toggle('open');
+window.addEventListener('hashchange', show);
+show();
 </script>
 </body>
 </html>

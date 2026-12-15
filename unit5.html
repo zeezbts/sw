@@ -3,205 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PHP Programming: Unit V (Sessions & Cookies) In-Depth</title>
+<title>Software Testing Methodologies: Unit V in Depth</title>
 <style>
-:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
-@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
 header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
 header b{font-size:1.2rem}
 #menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
 .wrap{display:flex;min-height:calc(100vh - 52px)}
-aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside{width:290px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
 aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
-aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.9rem;border-left:3px solid transparent;line-height:1.35}
 aside a:hover{background:var(--gl)}
 aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
-main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+main{flex:1;min-width:0;max-width:880px;padding:24px 32px 60px}
 h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
 .meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
-h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
-h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+h2{font-size:1.3rem;margin:30px 0 8px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.05rem;margin:20px 0 4px;color:var(--gd)}
 p,ul,ol{margin:10px 0}
-li{margin:5px 0}
+li{margin:4px 0}
 code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
 .cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
 pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
 pre code{background:none;padding:0}
-.out{border-top:1px dashed var(--line);background:var(--gl)}
-.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
-.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
-.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
-.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
-.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
-.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
-.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
-.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
-.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
-.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
-.pros h4{color:var(--gd)}
-.cons h4{color:var(--badb)}
-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:10px 14px;margin:14px 0;border-radius:0 4px 4px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 th{background:var(--g);color:#fff}
 .tw{overflow-x:auto}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
 .nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
 .nav button:hover{background:var(--gd)}
-@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-300px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}}
 </style>
 </head>
 <body>
-<header><button id="menu" aria-label="Topics">Topics</button><b>PHP Programming &mdash; Unit V (Sessions &amp; Cookies)</b></header>
+<header><button id="menu" aria-label="Topics">Topics</button><b>Software Testing Tutorial</b></header>
 <div class="wrap"><aside id="side"></aside><main id="main"></main></div>
 <script>
-const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked PHP Code & Interactive Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result &amp; Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
-const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
-const T=[];
-const add=(u,t,h)=>T.push({u,t,h});
+const T = [{"u": "Unit V", "t": "1. Logic-Based Testing & Decision Tables", "h": "\n<h2>What is Logic-Based Testing?</h2>\n<p>In Boris Beizer's <i>Software Testing Techniques</i>, <b>Logic-Based Testing</b> applies Boolean algebra, predicate logic, and truth tables to test programs whose behavior depends on <b>complex combinations of input conditions</b> (business rules, eligibility policies, insurance underwriting, tax brackets). Because word specifications often hide contradictions or missing cases, translating rules into <b>Decision Tables</b> and <b>Karnaugh Maps (K-Maps)</b> exposes logical flaws before coding.</p>\n\n<svg viewBox=\"0 0 760 230\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Four Quadrants of a Standard Decision Table</text>\n\n  <!-- Main Grid Box -->\n  <rect x=\"45\" y=\"42\" width=\"670\" height=\"168\" rx=\"6\" fill=\"var(--bg)\" stroke=\"var(--gd)\" stroke-width=\"2\"/>\n  <line x1=\"275\" y1=\"42\" x2=\"275\" y2=\"210\" stroke=\"var(--gd)\" stroke-width=\"2\"/>\n  <line x1=\"45\" y1=\"126\" x2=\"715\" y2=\"126\" stroke=\"var(--gd)\" stroke-width=\"2\"/>\n\n  <!-- Top Left: Condition Stub -->\n  <rect x=\"47\" y=\"44\" width=\"226\" height=\"80\" fill=\"var(--gl)\"/>\n  <text x=\"160\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">1. Condition Stub</text>\n  <text x=\"160\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">Lists all input conditions</text>\n  <text x=\"160\" y=\"104\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--mut)\">(C1, C2, ... Cn)</text>\n\n  <!-- Top Right: Condition Entries -->\n  <text x=\"495\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">2. Condition Entries (Rule Columns)</text>\n  <text x=\"495\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">Combinations of Y (Yes/True), N (No/False),</text>\n  <text x=\"495\" y=\"104\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">and &mdash; / I (Immaterial / Don't Care) across 2&#x207F; rules</text>\n\n  <!-- Bottom Left: Action Stub -->\n  <text x=\"160\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">3. Action Stub</text>\n  <text x=\"160\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">Lists all possible system</text>\n  <text x=\"160\" y=\"188\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--mut)\">outputs / actions (A1, A2...)</text>\n\n  <!-- Bottom Right: Action Entries -->\n  <rect x=\"277\" y=\"128\" width=\"436\" height=\"80\" fill=\"var(--gl)\"/>\n  <text x=\"495\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"var(--gd)\">4. Action Entries</text>\n  <text x=\"495\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">Marks which actions execute ('X' or '1')</text>\n  <text x=\"495\" y=\"188\" text-anchor=\"middle\" font-size=\"10\" fill=\"var(--ink)\">for each specific condition rule column</text>\n</svg>\n\n<h2>Types of Decision Tables &amp; Completeness Checks</h2>\n<ul>\n  <li><b>Limited-Entry Decision Table:</b> Condition entries are strictly binary (<code>Y</code>, <code>N</code>, or Don't-Care <code>&mdash;</code>), and action entries are binary (<code>X</code> = execute, blank = skip). For <i>n</i> binary conditions, there are <b>2<sup>n</sup></b> elementary rules.</li>\n  <li><b>Extended-Entry Decision Table:</b> Condition entries contain multi-valued ranges or categories (e.g., <code>Age &lt; 18</code>, <code>18\u201360</code>, <code>&gt; 60</code>) instead of pure Yes/No.</li>\n  <li><b>Completeness &amp; Consistency Checks:</b>\n    <ul>\n      <li><b>Completeness:</b> Every possible combination of condition values (2<sup>n</sup> total expanded columns) must be accounted for\u2014missing columns reveal unhandled specification gaps.</li>\n      <li><b>Consistency (No Contradictions):</b> Two rules with identical condition entries must never specify conflicting actions.</li>\n      <li><b>Don't-Care Reduction (Consolidation):</b> If two rules produce the exact same action and differ in only one condition (one has <code>Y</code>, the other <code>N</code>), merge them into a single column using <code>&mdash;</code> (Immaterial).</li>\n    </ul>\n  </li>\n</ul>\n\n<h2>Worked Example: E-Commerce Shipping &amp; Discount Decision Table</h2>\n<p>Specification: <i>\"Orders above &#8377;1,000 get Free Shipping. Prime Members get Free Shipping on ALL orders plus a 10% Discount if the order is above &#8377;1,000.\"</i> (2 conditions &rArr; 2<sup>2</sup> = 4 rules).</p>\n\n<div class=\"tw\"><table>\n<tr><th>Stub / Rules</th><th>Rule 1</th><th>Rule 2</th><th>Rule 3</th><th>Rule 4</th></tr>\n<tr><td><b>C1: Prime Member?</b></td><td>Y</td><td>Y</td><td>N</td><td>N</td></tr>\n<tr><td><b>C2: Order &gt; &#8377;1,000?</b></td><td>Y</td><td>N</td><td>Y</td><td>N</td></tr>\n<tr><td><b>A1: Free Shipping</b></td><td>X</td><td>X</td><td>X</td><td>&nbsp;</td></tr>\n<tr><td><b>A2: 10% Discount</b></td><td>X</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>\n<tr><td><b>A3: Charge &#8377;50 Shipping</b></td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>X</td></tr>\n</table></div>\n<p><b>Test Case Derivation:</b> Each column becomes <b>1 mandatory test case</b> (4 test cases total), guaranteeing 100% logic combination coverage.</p>\n\n<h2>Advantages &amp; Disadvantages of Logic-Based &amp; Decision Table Testing</h2>\n<div class=\"tw\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>\n  <ul>\n    <li>Exposes missing cases, ambiguous specifications, and contradictory business rules immediately.</li>\n    <li>Maps directly 1-to-1 into executable test cases without guesswork.</li>\n    <li>Don't-Care (<code>&mdash;</code>) consolidation shrinks large rule sets cleanly.</li>\n  </ul>\n</td><td>\n  <ul>\n    <li><b>Combinatorial Explosion:</b> <i>n</i> conditions produce 2<sup>n</sup> columns (10 conditions = 1,024 rules), becoming unwieldy without modularization.</li>\n    <li>Does not model sequential time or state history (use State Transition Testing when order matters).</li>\n  </ul>\n</td></tr>\n</table></div>\n"}, {"u": "Unit V", "t": "2. Transition Testing: States & State Graphs", "h": "\n<h2>What is State Transition Testing?</h2>\n<p><b>State Transition Testing</b> models a software system as a <b>Finite State Machine (FSM)</b>. Unlike stateless functions where the same input always yields the same output, stateful systems (protocols, ATMs, login screens, order lifecycles, UI wizards, embedded controllers) produce outputs that depend on both the <b>current input (event)</b> and the <b>current internal state (history)</b>.</p>\n\n<svg viewBox=\"0 0 760 250\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">State Graph (Finite State Machine): Account Login Lockout</text>\n\n  <!-- State S0: Logged Out -->\n  <circle cx=\"110\" cy=\"130\" r=\"44\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"2.2\"/>\n  <text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">S0: Idle</text>\n  <text x=\"110\" y=\"141\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">(0 fails)</text>\n\n  <!-- Self loop on S0 -->\n  <path d=\"M 92 88 C 72 45, 148 45, 128 88\" fill=\"none\" stroke=\"var(--mut)\" stroke-width=\"1.5\"/>\n  <polygon points=\"124,84 128,92 133,85\" fill=\"var(--mut)\"/>\n  <text x=\"110\" y=\"50\" text-anchor=\"middle\" font-size=\"9\" fill=\"var(--ink)\">Reset / Show Prompt</text>\n\n  <!-- S0 -> S1 (1st Bad PIN) -->\n  <line x1=\"154\" y1=\"130\" x2=\"255\" y2=\"130\" stroke=\"#e67e22\" stroke-width=\"1.8\"/>\n  <polygon points=\"253,125 262,130 253,135\" fill=\"#e67e22\"/>\n  <text x=\"208\" y=\"114\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"#e67e22\">Bad PIN /</text>\n  <text x=\"208\" y=\"125\" text-anchor=\"middle\" font-size=\"9\" fill=\"var(--ink)\">\"Try Again\"</text>\n\n  <!-- State S1: 1 Fail -->\n  <circle cx=\"308\" cy=\"130\" r=\"44\" fill=\"var(--gl)\" stroke=\"#e67e22\" stroke-width=\"2.2\"/>\n  <text x=\"308\" y=\"126\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--ink)\">S1: Retry</text>\n  <text x=\"308\" y=\"141\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--mut)\">(1 fail)</text>\n\n  <!-- S1 -> S2 (2nd Bad PIN) -->\n  <line x1=\"352\" y1=\"130\" x2=\"455\" y2=\"130\" stroke=\"var(--badb)\" stroke-width=\"1.8\"/>\n  <polygon points=\"453,125 462,130 453,135\" fill=\"var(--badb)\"/>\n  <text x=\"407\" y=\"114\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--badb)\">Bad PIN /</text>\n  <text x=\"407\" y=\"125\" text-anchor=\"middle\" font-size=\"9\" fill=\"var(--ink)\">\"Locked!\"</text>\n\n  <!-- State S2: Locked -->\n  <circle cx=\"508\" cy=\"130\" r=\"44\" fill=\"var(--bad)\" stroke=\"var(--badb)\" stroke-width=\"2.2\"/>\n  <text x=\"508\" y=\"126\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--badb)\">S2: Locked</text>\n  <text x=\"508\" y=\"141\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">(2 fails)</text>\n\n  <!-- Valid PIN from S0 or S1 -> S3 Authenticated -->\n  <path d=\"M 140 164 Q 380 235 635 166\" fill=\"none\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <polygon points=\"632,162 642,164 635,171\" fill=\"var(--g)\"/>\n  <text x=\"380\" y=\"218\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"bold\" fill=\"var(--gd)\">Valid PIN / Grant Access (from S0 or S1)</text>\n\n  <path d=\"M 342 158 Q 485 202 630 156\" fill=\"none\" stroke=\"var(--g)\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/>\n\n  <!-- State S3: Active -->\n  <circle cx=\"680\" cy=\"130\" r=\"44\" fill=\"#2f8d46\"/>\n  <text x=\"680\" y=\"126\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#fff\">S3: Active</text>\n  <text x=\"680\" y=\"141\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#e8f5ec\">(Logged In)</text>\n</svg>\n\n<h2>Four Building Blocks of a State Graph</h2>\n<div class=\"tw\"><table>\n<tr><th>Element</th><th>Symbol in State Graph</th><th>Formal Definition</th></tr>\n<tr><td><b>1. State</b></td><td>Circle / Rounded Node (<code>S0, S1...</code>)</td><td>A stable condition or mode in which the system waits for an event (defined by stored status variables).</td></tr>\n<tr><td><b>2. Transition</b></td><td>Directed Arrow (<code>&rarr;</code>)</td><td>A change from a current state to a next state triggered by an input event.</td></tr>\n<tr><td><b>3. Input (Event)</b></td><td>Label before slash (<code>Input / ...</code>)</td><td>An external stimulus, user command, message, or timeout that triggers a transition.</td></tr>\n<tr><td><b>4. Output (Action)</b></td><td>Label after slash (<code>... / Output</code>)</td><td>The observable response produced by the system during the transition (Mealy machine model).</td></tr>\n</table></div>\n\n<h2>State Table (Tabular Representation)</h2>\n<p>While State Graphs are easy to visualize for small systems, large systems use a <b>State Table</b> (rows = current states, columns = possible inputs; each cell specifies <code>Next State / Output</code>) so missing or illegal transitions are impossible to overlook:</p>\n\n<div class=\"tw\"><table>\n<tr><th>Current State</th><th>Input: Valid PIN</th><th>Input: Bad PIN</th><th>Input: Admin Reset</th></tr>\n<tr><td><b>S0: Idle (0 fails)</b></td><td><code>S3 / Grant Access</code></td><td><code>S1 / \"Try Again\"</code></td><td><code>S0 / Show Prompt</code></td></tr>\n<tr><td><b>S1: Retry (1 fail)</b></td><td><code>S3 / Grant Access</code></td><td><code>S2 / \"Account Locked\"</code></td><td><code>S0 / Show Prompt</code></td></tr>\n<tr><td><b>S2: Locked (2 fails)</b></td><td><code>S2 / \"Still Locked\"</code></td><td><code>S2 / \"Still Locked\"</code></td><td><code>S0 / Unlock &amp; Reset</code></td></tr>\n<tr><td><b>S3: Active</b></td><td><code>S3 / Ignore</code></td><td><code>S3 / Ignore</code></td><td><code>S0 / Force Logout</code></td></tr>\n</table></div>\n\n<h2>Good State Graphs vs. Bad State Graphs (Bug Taxonomy)</h2>\n<ul>\n  <li><b>Unspecified / Missing Transitions:</b> Every state must define a response for <i>every</i> possible input (even if the action is \"ignore\" or \"log error\").</li>\n  <li><b>Unreachable States:</b> A state with no incoming path from the initial state (dead code/logic).</li>\n  <li><b>Dead (Trap) States:</b> A non-terminal state with no outgoing transitions\u2014once entered, the user is stuck forever without rebooting.</li>\n  <li><b>Non-Deterministic (Ambiguous) Transitions:</b> Two outgoing transitions from the <i>same state</i> triggered by the <i>exact same input</i> leading to different next states.</li>\n</ul>\n"}, {"u": "Unit V", "t": "3. State Testing & Transition Coverage Criteria", "h": "\n<h2>What is State Testing?</h2>\n<p><b>State Testing</b> is the systematic derivation, execution, and verification of test sequences against a State Graph or State Table. Because a single input event is meaningless without reaching the right starting state first, every state test case follows a <b>4-part sequence</b>:</p>\n\n<svg viewBox=\"0 0 760 175\" width=\"100%\" style=\"max-width:760px;margin:14px 0;border:1px solid var(--line);border-radius:8px;background:var(--side)\">\n  <text x=\"380\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"var(--gd)\">Anatomy of a State Transition Test Case</text>\n\n  <rect x=\"25\" y=\"48\" width=\"155\" height=\"95\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"102\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">1. Preamble (Setup)</text>\n  <text x=\"102\" y=\"92\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">Drive system from</text>\n  <text x=\"102\" y=\"106\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">Initial State S0 to</text>\n  <text x=\"102\" y=\"120\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">target Start State Si</text>\n\n  <line x1=\"180\" y1=\"95\" x2=\"212\" y2=\"95\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <polygon points=\"210,90 218,95 210,100\" fill=\"var(--g)\"/>\n\n  <rect x=\"220\" y=\"48\" width=\"155\" height=\"95\" rx=\"8\" fill=\"#2f8d46\"/>\n  <text x=\"297\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#fff\">2. Trigger Event</text>\n  <text x=\"297\" y=\"92\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#e8f5ec\">Apply target input</text>\n  <text x=\"297\" y=\"106\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#e8f5ec\">under test and check</text>\n  <text x=\"297\" y=\"120\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#e8f5ec\">immediate output</text>\n\n  <line x1=\"375\" y1=\"95\" x2=\"407\" y2=\"95\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <polygon points=\"405,90 413,95 405,100\" fill=\"var(--g)\"/>\n\n  <rect x=\"415\" y=\"48\" width=\"155\" height=\"95\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--g)\" stroke-width=\"1.8\"/>\n  <text x=\"492\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">3. State Verification</text>\n  <text x=\"492\" y=\"92\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">Confirm system truly</text>\n  <text x=\"492\" y=\"106\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">landed in expected</text>\n  <text x=\"492\" y=\"120\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">Next State Sj!</text>\n\n  <line x1=\"570\" y1=\"95\" x2=\"602\" y2=\"95\" stroke=\"var(--g)\" stroke-width=\"2\"/>\n  <polygon points=\"600,90 608,95 600,100\" fill=\"var(--g)\"/>\n\n  <rect x=\"610\" y=\"48\" width=\"125\" height=\"95\" rx=\"8\" fill=\"var(--gl)\" stroke=\"var(--gd)\" stroke-width=\"1.8\"/>\n  <text x=\"672\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"var(--gd)\">4. Postamble</text>\n  <text x=\"672\" y=\"92\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">Reset system</text>\n  <text x=\"672\" y=\"106\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">cleanly back to</text>\n  <text x=\"672\" y=\"120\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--ink)\">Initial State S0</text>\n</svg>\n\n<h2>State Testing Coverage Criteria (Chow's N-Switch Hierarchy)</h2>\n<div class=\"tw\"><table>\n<tr><th>Coverage Level</th><th>Formal Requirement</th><th>Strength &amp; Bug Detection</th></tr>\n<tr><td><b>1. All-States Coverage</b></td><td>Visit every state node in the state graph at least once.</td><td>Weakest metric\u2014can miss broken transitions between visited states.</td></tr>\n<tr><td><b>2. Single-Transition (0-Switch) Coverage</b></td><td>Traverse every valid directed transition edge at least once (analogous to Branch Coverage C<sub>2</sub>).</td><td><b>Minimum standard:</b> verifies every documented transition and output.</td></tr>\n<tr><td><b>3. Transition-Pair (1-Switch) Coverage</b></td><td>Execute every contiguous pair of incoming + outgoing transitions through every state.</td><td>Catches state-corruption bugs where arriving via one path breaks the next transition.</td></tr>\n<tr><td><b>4. All-Transitions + Invalid Inputs (Sneak Paths)</b></td><td>Test every cell in the full State Table\u2014including illegal/unexpected inputs in every state.</td><td><b>Strongest practical test:</b> catches \"sneak paths\" where invalid inputs accidentally trigger unauthorized actions.</td></tr>\n</table></div>\n\n<h2>Worked Example: Transition Tour &amp; Sneak-Path Test Cases</h2>\n<div class=\"cb\"><div class=\"ch\">Test Suite for Account Login Lockout FSM</div><pre><code>// 0-Switch (All-Transitions) Test Tour from Initial State S0:\n// TC1 (Normal Login):    S0 --[Valid PIN]--&gt; S3 (Output: Grant Access) -&gt; Postamble: [Admin Reset] -&gt; S0\n// TC2 (Lockout Flow):    S0 --[Bad PIN]--&gt; S1 (\"Try Again\") --[Bad PIN]--&gt; S2 (\"Account Locked\")\n// TC3 (Sneak Path Test): From S2 (Locked), apply [Valid PIN] -&gt; Must stay in S2 (\"Still Locked\")!\n//                        (If system grants access while locked, a critical Sneak Path bug exists!)\n// TC4 (Recovery Flow):   From S2 (Locked), apply [Admin Reset] -&gt; Transitions to S0 (\"Unlock &amp; Reset\")</code></pre></div>\n\n<h2>Advantages &amp; Disadvantages of State Transition Testing</h2>\n<div class=\"tw\"><table>\n<tr><th>Advantages</th><th>Disadvantages</th></tr>\n<tr><td>\n  <ul>\n    <li>Ideal for event-driven software, network protocols, GUIs, and embedded controllers where history matters.</li>\n    <li>State tables systematically uncover missing error handlers, trap states, and sneak-path security bugs.</li>\n    <li>Provides clear visual models that developers, testers, and domain experts can review together.</li>\n  </ul>\n</td><td>\n  <ul>\n    <li><b>State Explosion:</b> Systems with many independent flags or counters generate millions of states (e.g., a 32-bit integer has 2<sup>32</sup> states), requiring state abstraction.</li>\n    <li>Requires state observability\u2014if internal state variables are hidden without logs/queries, verifying Next State S<sub>j</sub> is difficult.</li>\n  </ul>\n</td></tr>\n</table></div>\n"}];
+const side = document.getElementById('side'), main = document.getElementById('main');
+let html = '<h3>Unit V &middot; Logic &amp; State Testing</h3>';
+T.forEach((t, i) => { html += '<a href="#t' + i + '" data-i="' + i + '">' + t.t + '</a>'; });
+side.innerHTML = html;
 
-/* TOPIC 1: MANAGING SESSIONS, USING SESSION VARIABLES & DESTROYING A SESSION */
-add('Unit V','1. Managing Sessions, Session Variables & Destroying a Session',
-'<h2>1. Why State Management Is Needed (Stateless HTTP)</h2>' +
-'<p>The <b>HTTP protocol is stateless</b>—every page request is completely independent, so the web server immediately forgets who you are once a page finishes loading. <b>PHP Sessions</b> solve this by storing user-specific data (login identity, role, shopping cart items) securely on the <b>Web Server</b>, linked to the browser via a single unique cryptographic token called the <b>Session ID (<code>PHPSESSID</code>)</b>.</p>' +
-
-'<figure class="diag">' +
-'<svg viewBox="0 0 750 220" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="18" y="22" width="215" height="176" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
-'<text x="125" y="46" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">Client Web Browser</text>' +
-'<text x="125" y="74" text-anchor="middle" font-size="10" fill="#222">Stores ONLY the tiny</text>' +
-'<text x="125" y="92" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" font-weight="bold" fill="#1f6b33">PHPSESSID=a9f4k2x8...</text>' +
-'<text x="125" y="114" text-anchor="middle" font-size="9.5" fill="#444">(inside a temporary cookie)</text>' +
-'<text x="125" y="148" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">Cannot view or tamper with</text>' +
-'<text x="125" y="164" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">actual server session data!</text>' +
-'<line x1="233" y1="84" x2="292" y2="84" stroke="#2f8d46" stroke-width="2.2"/><polygon points="292,79 302,84 292,89" fill="#2f8d46"/>' +
-'<text x="267" y="76" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">1. Login</text>' +
-'<line x1="302" y1="138" x2="243" y2="138" stroke="#d9822b" stroke-width="2.2"/><polygon points="243,133 233,138 243,143" fill="#d9822b"/>' +
-'<text x="267" y="154" text-anchor="middle" font-size="9" font-weight="bold" fill="#b36b00">2. Set-Cookie</text>' +
-'<rect x="302" y="22" width="430" height="176" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
-'<text x="517" y="46" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">Web Server (PHP Engine + /tmp/sess_a9f4k2x8)</text>' +
-'<text x="517" y="74" text-anchor="middle" font-size="10.5" font-family="Consolas,monospace" font-weight="bold" fill="#111">session_start();  // MUST be first line before HTML!</text>' +
-'<text x="517" y="102" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#1f6b33">$_SESSION["user"] = "Ananya";  $_SESSION["role"] = "Admin";</text>' +
-'<text x="517" y="130" text-anchor="middle" font-size="10" fill="#222">Reads/writes superglobal <code>$_SESSION</code> array across all pages</text>' +
-'<text x="517" y="164" text-anchor="middle" font-size="10" font-family="Consolas,monospace" font-weight="bold" fill="#c0392b">Logout: session_unset(); session_destroy();</text>' +
-'</svg>' +
-'<figcaption>Figure 5.1: PHP Server-Side Session Architecture — Browser holds only PHPSESSID while sensitive data stays on the Server.</figcaption>' +
-'</figure>' +
-
-'<h2>2. Complete Session Lifecycle: Start, Read/Write &amp; Destroy</h2>' +
-'<ol>' +
-'<li><b>Starting a Session (<code>session_start()</code>):</b> Must be called at the <b>very top of every PHP script before any HTML or <code>echo</code> output</b> (otherwise PHP throws <i>"Warning: Cannot send session cookie - headers already sent"</i>).</li>' +
-'<li><b>Storing &amp; Accessing Session Variables (<code>$_SESSION</code>):</b> Read and write values using the associative superglobal array <code>$_SESSION[\'key\']</code>, and check login status with <code>isset($_SESSION[\'user\'])</code>.</li>' +
-'<li><b>Destroying a Session Safely (Logout Workflow):</b> Always execute all three steps to wipe server memory, server disk file, and browser cookie:' +
-'<ul>' +
-'<li><code>$_SESSION = [];</code> or <code>session_unset();</code> &mdash; Clears all variables from the current script\'s <code>$_SESSION</code> array.</li>' +
-'<li><code>setcookie(session_name(), \'\', time() - 3600, \'/\');</code> &mdash; Expires the <code>PHPSESSID</code> cookie in the browser.</li>' +
-'<li><code>session_destroy();</code> &mdash; Permanently deletes the session storage file from the server disk.</li>' +
-'</ul>' +
-'</li>' +
-'</ol>' +
-
-c('<?php\n' +
-  '// login.php (Start & Write)\n' +
-  'session_start();\n' +
-  'session_regenerate_id(true); // Prevents Session Fixation attacks\n' +
-  '$_SESSION["username"] = "Karthik";\n' +
-  '$_SESSION["cart_count"] = 3;\n\n' +
-  '// dashboard.php (Read & Verify)\n' +
-  'session_start();\n' +
-  'if (isset($_SESSION["username"])) {\n' +
-  '  echo "Welcome, " . $_SESSION["username"];\n' +
-  '}\n\n' +
-  '// logout.php (Destroy Completely)\n' +
-  'session_start();\n' +
-  'session_unset();\n' +
-  'session_destroy();\n' +
-  '?>',
-  '<div>' +
-  '<input id="s_user" type="text" value="Karthik" style="padding:4px;width:130px"> ' +
-  '<button type="button" onclick="simSess(\'login\')" style="background:#2f8d46;color:#fff;border:0;padding:5px 10px;border-radius:4px;cursor:pointer">1. session_start() &amp; Login</button> ' +
-  '<button type="button" onclick="simSess(\'cart\')" style="background:#d9822b;color:#fff;border:0;padding:5px 10px;border-radius:4px;cursor:pointer">2. Add Cart Item</button> ' +
-  '<button type="button" onclick="simSess(\'logout\')" style="background:#c0392b;color:#fff;border:0;padding:5px 10px;border-radius:4px;cursor:pointer">3. session_destroy()</button>' +
-  '<pre id="sess_out" style="margin-top:8px;background:#fff;color:#111"></pre>' +
-  '</div>' +
-  '<script>var st={active:false,id:"",user:"",cart:0};function simSess(act){if(act==="login"){st={active:true,id:"sess_"+Math.random().toString(36).slice(2,10),user:document.getElementById("s_user").value||"Guest",cart:1};}else if(act==="cart"&&st.active){st.cart++;}else if(act==="logout"){st={active:false,id:"",user:"",cart:0};}document.getElementById("sess_out").textContent=st.active?"Active PHPSESSID: "+st.id+"\\n$_SESSION = "+JSON.stringify({username:st.user,cart_count:st.cart}):"No active session ($_SESSION = [], Server session file destroyed).";}simSess("login");<\/script>',
-  'Live PHP Session Lifecycle Simulator') +
-
-pc(
-  ['<b>High security for sensitive data:</b> Passwords, user roles, and cart totals stay on the server where users cannot inspect or edit them.',
-   '<b>Unlimited data size &amp; complex types:</b> <code>$_SESSION</code> can store large nested arrays and objects far beyond the 4 KB cookie limit.'],
-  ['<b>Consumes server RAM/disk resources:</b> Millions of concurrent visitors generate millions of session files on the web server.',
-   '<b>Expires when browser closes (by default):</b> Not suitable for multi-month "Remember Me" preferences unless paired with persistent cookies.']
-)
-);
-
-/* TOPIC 2: STORING DATA IN COOKIES, SETTING COOKIES & SESSIONS VS COOKIES */
-add('Unit V','2. Storing Data in Cookies, Setting Cookies & Sessions vs. Cookies',
-'<h2>1. What is an HTTP Cookie &amp; How <code>setcookie()</code> Works?</h2>' +
-'<p>A <b>Cookie</b> is a small text file (maximum <b>4 KB</b> per cookie) sent by the web server in an HTTP response header (<code>Set-Cookie</code>) and stored directly on the <b>Client\'s Computer / Browser</b>. On every subsequent request to the same domain, the browser automatically sends stored cookies back to PHP inside the <code>$_COOKIE</code> superglobal array.</p>' +
-
-'<figure class="diag">' +
-'<svg viewBox="0 0 750 195" xmlns="http://www.w3.org/2000/svg">' +
-'<rect x="16" y="18" width="718" height="62" rx="6" fill="#fff" stroke="#2f8d46" stroke-width="1.8"/>' +
-'<text x="375" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" font-family="Consolas,monospace" fill="#1f6b33">setcookie( name, value, expire, path, domain, secure, httponly );</text>' +
-'<text x="375" y="64" text-anchor="middle" font-size="10" fill="#333">Must be called BEFORE any HTML output &bull; Example: setcookie("theme", "dark", time() + 86400 * 30, "/", "", true, true);</text>' +
-'<rect x="16" y="96" width="225" height="84" rx="6" fill="#e8f5ec" stroke="#2f8d46" stroke-width="1.8"/>' +
-'<text x="128" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">1. Create / Update Cookie</text>' +
-'<text x="128" y="138" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">time() + (86400 * 7)</text>' +
-'<text x="128" y="156" text-anchor="middle" font-size="9.5" fill="#222">Persists on disk for 7 days</text>' +
-'<rect x="262" y="96" width="225" height="84" rx="6" fill="#fff8e6" stroke="#d9822b" stroke-width="1.8"/>' +
-'<text x="374" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#b36b00">2. Read Cookie Value</text>' +
-'<text x="374" y="138" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">$_COOKIE["theme"] ?? "light"</text>' +
-'<text x="374" y="156" text-anchor="middle" font-size="9.5" fill="#222">Available on NEXT page load</text>' +
-'<rect x="508" y="96" width="226" height="84" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>' +
-'<text x="621" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#c0392b">3. Delete / Expire Cookie</text>' +
-'<text x="621" y="138" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">time() - 3600 (Past Time)</text>' +
-'<text x="621" y="156" text-anchor="middle" font-size="9.5" fill="#222">Browser deletes expired cookie</text>' +
-'</svg>' +
-'<figcaption>Figure 5.2: PHP setcookie() Parameters and the Three Cookie Operations (Create/Update, Read via $_COOKIE, Delete via Past Timestamp).</figcaption>' +
-'</figure>' +
-
-'<h2>2. PHP Sessions vs. PHP Cookies (Exam Comparison Table)</h2>' +
-'<div class="tw"><table>' +
-'<tr><th>Parameter</th><th>PHP Sessions (<code>$_SESSION</code>)</th><th>PHP Cookies (<code>$_COOKIE</code>)</th></tr>' +
-'<tr><td><b>Storage Location</b></td><td>Stored on the <b>Web Server</b> (only Session ID is in browser).</td><td>Stored directly on the <b>Client\'s Browser / Hard Drive</b>.</td></tr>' +
-'<tr><td><b>Security</b></td><td><b>High</b> &mdash; users cannot view or alter server session values.</td><td><b>Low</b> &mdash; users can inspect, edit, or delete cookies via DevTools.</td></tr>' +
-'<tr><td><b>Storage Capacity</b></td><td><b>Unlimited</b> (limited only by server RAM/disk).</td><td><b>Maximum 4 KB (4,096 bytes)</b> per cookie (~50 cookies/domain).</td></tr>' +
-'<tr><td><b>Data Types Allowed</b></td><td>Strings, numbers, arrays, and serialized objects.</td><td><b>Text strings only</b> (arrays require <code>json_encode()</code>).</td></tr>' +
-'<tr><td><b>Lifespan</b></td><td>Ends automatically when the browser closes or times out (default 24 mins).</td><td>Can persist for days, months, or years via future Unix timestamp.</td></tr>' +
-'<tr><td><b>Primary Use Cases</b></td><td>User authentication, admin roles, shopping carts, OTP verification.</td><td>"Remember Me" username, Dark/Light theme, language preference, analytics.</td></tr>' +
-'</table></div>' +
-
-pc(
-  ['<b>Zero server storage load:</b> Cookies live on the visitor\'s browser, making them ideal for long-term UI preferences (theme, language, currency) across millions of users.',
-   '<b>Survives browser restarts:</b> Persistent cookies remain active until their exact Unix expiration timestamp passes.'],
-  ['<b>Vulnerable to tampering &amp; XSS theft:</b> Never store plain-text passwords, admin flags, or product prices inside cookies; always set <code>httponly = true</code> and <code>secure = true</code>.',
-   '<b>Strict 4 KB size limit &amp; user-blockable:</b> Users can disable cookies in browser privacy settings, breaking cookie-dependent features.']
-)
-);
-
-/* ---------- UI ---------- */
-const side=document.getElementById('side'),main=document.getElementById('main');
-let html='<h3>Unit V (Sessions & Cookies)</h3>';
-T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
-side.innerHTML=html;
-function show(){
-  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
-  if(!(i>=0&&i<T.length))i=0;
-  const t=T[i];
-  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live Session Simulator, Pros &amp; Cons</div>'+t.h+
-  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
-  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
-  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - PHP Programming Tutorial';
+function show() {
+  let i = parseInt((location.hash.match(/^#t(\d+)$/) || [])[1] || 0);
+  if (!(i >= 0 && i < T.length)) i = 0;
+  const t = T[i];
+  main.innerHTML = '<h1>' + t.t + '</h1><div class="meta">' + t.u + ' &middot; Topic ' + (i + 1) + ' of ' + T.length + '</div>' + t.h +
+    '<div class="nav"><button ' + (i ? '' : 'style="visibility:hidden" ') + 'data-go="' + (i - 1) + '">Previous</button>' +
+    '<button ' + (i < T.length - 1 ? '' : 'style="visibility:hidden" ') + 'data-go="' + (i + 1) + '">Next</button></div>';
+  side.querySelectorAll('a').forEach(a => a.classList.toggle('on', +a.dataset.i === i));
+  side.classList.remove('open');
+  window.scrollTo(0, 0);
+  document.title = t.t + ' - Software Testing Tutorial';
 }
-main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
-document.getElementById('menu').onclick=()=>side.classList.toggle('open');
-window.addEventListener('hashchange',show);show();
+main.addEventListener('click', ev => { const b = ev.target.closest('[data-go]'); if (b) location.hash = 't' + b.dataset.go; });
+document.getElementById('menu').onclick = () => side.classList.toggle('open');
+window.addEventListener('hashchange', show);
+show();
 </script>
 </body>
 </html>
