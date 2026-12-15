@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP Programming: Unit II (Syntax, Variables, Data Types, Operators & Conditionals) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>PHP Programming &mdash; Unit II (Syntax, Variables &amp; Conditionals)</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'PHP Code Example & Rendered Browser Output')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Rendered Browser Output / Interactive Simulator</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Pitfalls</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: PHP SYNTAX, EMBEDDING PHP IN HTML & EMBEDDING HTML IN PHP */
+add('Unit II','1. PHP Programming Basics: Syntax, Embedding PHP in HTML & HTML in PHP',
+'<h2>1. Core Syntax Rules of PHP</h2>' +
+'<p>Every PHP script is saved with a <b><code>.php</code></b> extension and parsed on the server by the Zend Engine. Only code inside PHP delimiter tags is executed by the PHP interpreter; everything outside those tags is sent directly to the browser as plain HTML:</p>' +
+'<ul>' +
+'<li><b>Standard Delimiter Tags:</b> <code>&lt;?php ... ?&gt;</code> (always enabled on every server). Short echo tag <code>&lt;?= $var ?&gt;</code> is shorthand for <code>&lt;?php echo $var; ?&gt;</code>.</li>' +
+'<li><b>Statement Terminator:</b> Every PHP statement must end with a semicolon (<code>;</code>).</li>' +
+'<li><b>Case Sensitivity:</b> <b>Variables</b> (<code>$name</code> vs. <code>$Name</code>) and <b>Constants</b> are <b>strictly case-sensitive</b>, whereas keywords (<code>if, echo, while</code>) and function names are case-insensitive.</li>' +
+'<li><b>Comments:</b> Single-line <code>// comment</code> or <code># comment</code>; Multi-line <code>/* block comment */</code>.</li>' +
+'<li><b>Output Statements:</b> <code>echo</code> (faster, takes multiple comma-separated arguments, returns no value) vs. <code>print</code> (takes one argument, returns <code>1</code> so it can be used inside expressions).</li>' +
+'</ul>' +
+
+'<h2>2. Two Bidirectional Embedding Patterns</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="18" width="345" height="180" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="190" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">Pattern A: Embedding PHP inside HTML</text>' +
+'<text x="190" y="64" text-anchor="middle" font-size="10" fill="#222">HTML layout dominates; small &lt;?php ?&gt; islands inject data</text>' +
+'<rect x="36" y="76" width="308" height="84" rx="5" fill="#fff" stroke="#2f8d46"/>' +
+'<text x="48" y="96" font-size="10" font-family="Consolas,monospace" fill="#111">&lt;h2&gt;Welcome, &lt;?php echo $user; ?&gt;!&lt;/h2&gt;</text>' +
+'<text x="48" y="116" font-size="10" font-family="Consolas,monospace" fill="#111">&lt;p&gt;City: &lt;?= $city ?&gt;&lt;/p&gt;</text>' +
+'<text x="48" y="136" font-size="10" font-family="Consolas,monospace" fill="#1f6b33">&lt;!-- Clean designer-friendly HTML --&gt;</text>' +
+'<text x="190" y="182" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Best for Web Pages, Templates &amp; Views</text>' +
+'<rect x="387" y="18" width="345" height="180" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="559" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">Pattern B: Embedding HTML inside PHP</text>' +
+'<text x="559" y="64" text-anchor="middle" font-size="10" fill="#222">PHP logic dominates; echo/print generates HTML markup</text>' +
+'<rect x="405" y="76" width="308" height="84" rx="5" fill="#fff" stroke="#d9822b"/>' +
+'<text x="417" y="96" font-size="10" font-family="Consolas,monospace" fill="#111">&lt;?php</text>' +
+'<text x="417" y="114" font-size="10" font-family="Consolas,monospace" fill="#111">  echo "&lt;div class=\'card\'&gt;&lt;b&gt;$msg&lt;/b&gt;&lt;/div&gt;";</text>' +
+'<text x="417" y="132" font-size="10" font-family="Consolas,monospace" fill="#111">?&gt;</text>' +
+'<text x="559" y="182" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Best for Dynamic Loops, Alerts &amp; Table Rows</text>' +
+'</svg>' +
+'<figcaption>Figure 2.1: Bidirectional Integration — Embedding PHP Islands inside HTML Templates vs. Echoing HTML Tags inside PHP Scripts.</figcaption>' +
+'</figure>' +
+
+c('<!DOCTYPE html>\n' +
+  '<html>\n' +
+  '<body>\n' +
+  '  <?php\n' +
+  '    $student = "Aravind";\n' +
+  '    $course  = "B.Sc Computer Science";\n' +
+  '    // Embedding HTML inside PHP:\n' +
+  '    echo "<div style=\'padding:10px;border-left:4px solid #2f8d46;background:#fff\'>";\n' +
+  '    echo "<strong>Student:</strong> " . $student . "<br>";\n' +
+  '  ?>\n' +
+  '    <!-- Embedding PHP inside HTML: -->\n' +
+  '    <strong>Department:</strong> <?= $course ?>\n' +
+  '  </div>\n' +
+  '</body>\n' +
+  '</html>',
+  '<div style="padding:10px;border-left:4px solid #2f8d46;background:#fff;color:#111">' +
+  '<strong>Student:</strong> Aravind<br>' +
+  '<strong>Department:</strong> B.Sc Computer Science' +
+  '</div>',
+  'Embedding PHP in HTML & HTML in PHP Example') +
+
+pc(
+  ['<b>Seamless HTML interoperability:</b> Designers edit standard HTML tags while developers drop in dynamic PHP variables anywhere.',
+   '<b>Fast switching:</b> Opening and closing <code>&lt;?php ... ?&gt;</code> multiple times in one file preserves variable state across the entire script.'],
+  ['<b>Quote-escaping clutter when echoing large HTML blocks:</b> Mixing double quotes inside <code>echo "&lt;a href=\\"...\\"&gt;"</code> becomes error-prone unless single quotes or Heredoc syntax (<code>&lt;&lt;&lt;HTML</code>) are used.',
+   '<b>Spaghetti code risk:</b> Mixing heavy SQL queries directly inside HTML markup makes large projects harder to maintain.']
+)
+);
+
+/* TOPIC 2: PHP VARIABLES & UNDERSTANDING DATA TYPES */
+add('Unit II','2. Introduction to PHP Variables & Understanding Data Types',
+'<h2>1. PHP Variables &amp; Dynamic (Loose) Typing</h2>' +
+'<p>In PHP, a <b>Variable</b> is a named container in server memory that always begins with a <b>dollar sign (<code>$</code>)</b>. PHP is a <b>loosely typed (dynamically typed)</b> language—you do not declare data types manually; PHP automatically infers the type from the assigned value:</p>' +
+'<ul>' +
+'<li><b>Naming Rules:</b> Must start with <code>$</code> followed by a letter (<code>a–z, A–Z</code>) or underscore (<code>_</code>), followed by letters, digits, or underscores. Cannot start with a number (<code>$1name</code> is invalid) and is <b>case-sensitive</b>.</li>' +
+'<li><b>Variable Constants:</b> Defined via <code>define("SITE_NAME", "Anna University");</code> or <code>const TAX = 0.18;</code> (no <code>$</code> prefix, immutable).</li>' +
+'<li><b>Double vs. Single Quotes:</b> Double-quoted strings (<code>"Hello $name"</code>) <b>interpolate (expand)</b> variables and escape sequences (<code>\\n, \\t</code>), whereas single-quoted strings (<code>\'Hello $name\'</code>) print literally.</li>' +
+'</ul>' +
+
+'<h2>2. Eight Core PHP Data Types (Scalar, Compound &amp; Special)</h2>' +
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="16" y="18" width="232" height="180" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="132" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Scalar Types (4 Single Values)</text>' +
+'<text x="132" y="70" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Integer:</b> <code>$age = 20;</code></text>' +
+'<text x="132" y="92" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Float (Double):</b> <code>$gpa = 8.95;</code></text>' +
+'<text x="132" y="114" text-anchor="middle" font-size="10" fill="#111">&bull; <b>String:</b> <code>$city = "Chennai";</code></text>' +
+'<text x="132" y="136" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Boolean:</b> <code>$pass = true;</code></text>' +
+'<text x="132" y="174" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Holds One Atomic Value</text>' +
+'<rect x="260" y="18" width="230" height="180" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="375" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">2. Compound Types (2 Multi-Value)</text>' +
+'<text x="375" y="76" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Array:</b> Ordered map of keys &amp; values</text>' +
+'<text x="375" y="96" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#333">$marks = [85, 90, 78];</text>' +
+'<text x="375" y="126" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Object:</b> Instance of a PHP Class</text>' +
+'<text x="375" y="146" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#333">$obj = new Student();</text>' +
+'<text x="375" y="174" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Holds Collections &amp; Properties</text>' +
+'<rect x="502" y="18" width="232" height="180" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="618" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">3. Special Types (2 System)</text>' +
+'<text x="618" y="76" text-anchor="middle" font-size="10" fill="#111">&bull; <b>NULL:</b> Variable with no value</text>' +
+'<text x="618" y="96" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#333">$data = null;</text>' +
+'<text x="618" y="126" text-anchor="middle" font-size="10" fill="#111">&bull; <b>Resource:</b> External handle</text>' +
+'<text x="618" y="146" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#333">$fp = fopen("a.txt","r");</text>' +
+'<text x="618" y="174" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c0392b">System &amp; Empty States</text>' +
+'</svg>' +
+'<figcaption>Figure 2.2: Eight Core PHP Data Types grouped into Scalar, Compound, and Special Categories (inspected via <code>var_dump()</code>).</figcaption>' +
+'</figure>' +
+
+c('<?php\n' +
+  '  $rollNo = 1042;              // integer\n' +
+  '  $cgpa   = 9.18;              // float\n' +
+  '  $name   = "Priya";           // string\n' +
+  '  $active = true;              // boolean\n' +
+  '  $remark = null;              // NULL\n' +
+  '  var_dump($rollNo, $cgpa, $name, $active, $remark);\n' +
+  '?>',
+  '<pre style="margin:0;background:#fff;color:#111">int(1042)\nfloat(9.18)\nstring(5) "Priya"\nbool(true)\nNULL</pre>',
+  'Inspecting PHP Data Types with var_dump()') +
+
+pc(
+  ['<b>Rapid prototyping:</b> Loose typing lets variables convert seamlessly between numeric strings (<code>"25"</code>) and integers during HTTP form handling.',
+   '<b>Built-in inspection:</b> <code>var_dump($x)</code> and <code>gettype($x)</code> instantly display exact data type, byte length, and value during debugging.'],
+  ['<b>Silent type-juggling bugs:</b> Comparing <code>0 == "abc"</code> in older PHP versions evaluated to <code>true</code> due to implicit string-to-number coercion—always use strict <code>===</code>!']
+)
+);
+
+/* TOPIC 3: USING OPERATORS IN PHP */
+add('Unit II','3. Using Operators in PHP (Arithmetic, String, Comparison, Logical & Null Coalescing)',
+'<h2>1. Categories of PHP Operators</h2>' +
+'<p>PHP provides a rich set of operators to manipulate variables and values:</p>' +
+'<div class="tw"><table>' +
+'<tr><th>Category</th><th>Operators</th><th>PHP-Specific Behavior &amp; Examples</th></tr>' +
+'<tr><td><b>1. Arithmetic</b></td><td><code>+ &nbsp; - &nbsp; * &nbsp; / &nbsp; % &nbsp; **</code></td><td><code>10 ** 3</code> = <code>1000</code> (Exponentiation); <code>17 % 5</code> = <code>2</code> (Modulus remainder).</td></tr>' +
+'<tr><td><b>2. String Operators</b></td><td><code>.</code> (Concatenation)<br><code>.=</code> (Concat Assign)</td><td><b>CRITICAL:</b> PHP uses <b>dot (<code>.</code>)</b>, NOT <code>+</code>, to join strings! <code>"Hi " . "All"</code> &rarr; <code>"Hi All"</code>.</td></tr>' +
+'<tr><td><b>3. Assignment &amp; Inc/Dec</b></td><td><code>= &nbsp; += &nbsp; -= &nbsp; *= &nbsp; /=</code><br><code>++$x &nbsp; $x++ &nbsp; --$x &nbsp; $x--</code></td><td><code>++$x</code> (Pre-increment: adds 1 first, then returns); <code>$x++</code> (Post-increment: returns first, then adds 1).</td></tr>' +
+'<tr><td><b>4. Comparison</b></td><td><code>== &nbsp; === &nbsp; != &nbsp; &lt;&gt; &nbsp; !==<br>&lt; &nbsp; &gt; &nbsp; &lt;= &nbsp; &gt;= &nbsp; &lt;=&gt;</code></td><td><code>==</code> checks <b>value only</b> (<code>5 == "5"</code> is <code>true</code>); <code>===</code> (Identical) checks <b>value AND data type</b> (<code>5 === "5"</code> is <code>false</code>). Spaceship <code>$a &lt;=&gt; $b</code> returns <code>-1, 0, 1</code>.</td></tr>' +
+'<tr><td><b>5. Logical</b></td><td><code>&amp;&amp; &nbsp; || &nbsp; ! &nbsp; and &nbsp; or &nbsp; xor</code></td><td>Prefer <code>&amp;&amp;</code> and <code>||</code> over <code>and</code>/<code>or</code> because <code>=</code> has higher precedence than <code>and</code>/<code>or</code>!</td></tr>' +
+'<tr><td><b>6. Ternary &amp; Null Coalescing</b></td><td><code>? :</code> &nbsp; and &nbsp; <code>??</code></td><td><code>$user = $_POST[\'name\'] ?? "Guest";</code> returns left operand if set &amp; not null, else <code>"Guest"</code>.</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Dedicated dot (<code>.</code>) string operator:</b> Eliminates ambiguity between string concatenation (<code>"10" . "20" = "1020"</code>) and numeric addition (<code>"10" + "20" = 30</code>).',
+   '<b>Null coalescing (<code>??</code>):</b> Simplifies safe default values for optional HTML form fields without Undefined Array Key warnings.'],
+  ['<b><code>and</code> / <code>or</code> vs. <code>=</code> precedence trap:</b> Writing <code>$res = false || true;</code> sets <code>$res = true</code>, whereas <code>$res = false or true;</code> assigns <code>false</code> to <code>$res</code> first!']
+)
+);
+
+/* TOPIC 4: CONDITIONAL STATEMENTS — IF(), ELSE IF() AND ELSE */
+add('Unit II','4. Conditional Statements: if(), elseif() / else if() & else',
+'<h2>1. Decision-Making Flow in PHP</h2>' +
+'<p>Conditional statements execute different PHP code blocks depending on whether test conditions evaluate to <code>true</code> or <code>false</code>. PHP supports both <b><code>elseif</code></b> (one word, recommended) and <b><code>else if</code></b> (two words) inside curly-brace syntax:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="20" width="225" height="165" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="130" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. if (condition)</text>' +
+'<text x="130" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">if ($age &gt;= 18) { ... }</text>' +
+'<text x="130" y="102" text-anchor="middle" font-size="10" fill="#222">Executes block ONLY when</text>' +
+'<text x="130" y="118" text-anchor="middle" font-size="10" fill="#222">condition is true.</text>' +
+'<text x="130" y="160" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Single-Branch Guard</text>' +
+'<rect x="262" y="20" width="225" height="165" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="374" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">2. if ... else</text>' +
+'<text x="374" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">if ($m &gt;= 40) ... else ...</text>' +
+'<text x="374" y="102" text-anchor="middle" font-size="10" fill="#222">Chooses True branch OR</text>' +
+'<text x="374" y="118" text-anchor="middle" font-size="10" fill="#222">Fallback False branch.</text>' +
+'<text x="374" y="160" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Binary Decision (Pass/Fail)</text>' +
+'<rect x="506" y="20" width="225" height="165" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="618" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">3. if ... elseif ... else</text>' +
+'<text x="618" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">if(c1).. elseif(c2).. else..</text>' +
+'<text x="618" y="102" text-anchor="middle" font-size="10" fill="#222">Evaluates top-to-bottom;</text>' +
+'<text x="618" y="118" text-anchor="middle" font-size="10" fill="#222">runs FIRST true match only.</text>' +
+'<text x="618" y="160" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Multi-Tiered Slabs &amp; Grades</text>' +
+'</svg>' +
+'<figcaption>Figure 2.3: PHP Conditional Branching Structures — Single if(), Binary if-else, and Multi-Branch if-elseif-else Ladder.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Worked PHP Program &amp; Live Interactive Conditional Simulator</h2>' +
+c('<?php\n' +
+  '  $units = 240; // Electricity units consumed\n' +
+  '  if ($units <= 100) {\n' +
+  '    $bill = $units * 2.50;\n' +
+  '  } elseif ($units <= 200) {\n' +
+  '    $bill = (100 * 2.50) + (($units - 100) * 4.00);\n' +
+  '  } else {\n' +
+  '    $bill = (100 * 2.50) + (100 * 4.00) + (($units - 200) * 6.00);\n' +
+  '  }\n' +
+  '  echo "Units: $units | Total Bill: Rs. " . number_format($bill, 2);\n' +
+  '?>',
+  '<div>' +
+  'Test Electricity Units (<code>$units</code>): <input id="php_u" type="number" value="240" min="0" oninput="calcPhpBill()" style="width:80px;padding:4px"> ' +
+  '<span id="php_bout" style="margin-left:10px;font-family:Consolas,monospace;font-size:.9rem"></span>' +
+  '</div>' +
+  '<script>function calcPhpBill(){var u=Math.max(0,Number(document.getElementById("php_u").value)),b=0,br="";if(u<=100){b=u*2.5;br="if ($units <= 100)";}else if(u<=200){b=250+(u-100)*4;br="elseif ($units <= 200)";}else{b=650+(u-200)*6;br="else ($units > 200)";}document.getElementById("php_bout").innerHTML="Matched: <b style=color:#1f6b33>"+br+"</b> &rarr; Bill = <b>Rs. "+b.toFixed(2)+"</b>";}calcPhpBill();<\/script>',
+  'PHP if / elseif / else Progressive Electricity Tariff Program & Simulator') +
+
+pc(
+  ['<b>Flexible range &amp; compound logic:</b> Unlike <code>switch()</code>, <code>if / elseif / else</code> handles inequalities (<code>&gt;=, &lt;=</code>), ranges, and multi-variable <code>&amp;&amp; / ||</code> conditions.',
+   '<b>Template-friendly alternative syntax:</b> <code>&lt;?php if ($loggedIn): ?&gt; ... &lt;?php endif; ?&gt;</code> keeps HTML templates readable without tangled curly braces.'],
+  ['<b>Order-sensitive ladder traps:</b> Placing <code>if ($marks &gt;= 50)</code> before <code>elseif ($marks &gt;= 90)</code> prevents <code>95</code> from ever reaching the <code>90</code> branch—always order conditions from most specific to broadest!']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit II (PHP Basics)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live PHP Simulators, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - PHP Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

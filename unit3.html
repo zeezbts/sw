@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP Programming: Unit III (Switch, Loops, Functions & Arrays) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>PHP Programming &mdash; Unit III</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'PHP Worked Example & Live Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Browser Output &amp; Interactive Result</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: SWITCH STATEMENTS & LOOPS (WHILE, DO-WHILE, FOR) */
+add('Unit III','1. Switch() Statements & Loops (while(), do-while(), for())',
+'<h2>1. Multi-Way Selection: The <code>switch()</code> Statement</h2>' +
+'<p>The PHP <b><code>switch()</code> statement</b> compares a single expression against multiple discrete <code>case</code> values using loose comparison (<code>==</code>). When a match is found, PHP executes statements sequentially until it hits a <b><code>break;</code></b> statement (or the closing brace <code>}</code>). If no case matches, the optional <b><code>default:</code></b> block runs.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="16" y="18" width="230" height="180" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="131" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. switch($expr)</text>' +
+'<text x="131" y="68" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">case "A": ... break;</text>' +
+'<text x="131" y="88" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">case "B": ... break;</text>' +
+'<text x="131" y="108" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#c0392b">default: ... break;</text>' +
+'<text x="131" y="142" text-anchor="middle" font-size="9.5" fill="#222">Matches discrete constants;</text>' +
+'<text x="131" y="158" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">break prevents fall-through</text>' +
+'<rect x="260" y="18" width="230" height="180" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="375" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">2. while() &amp; do...while()</text>' +
+'<text x="375" y="68" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">while (cond) { body; }</text>' +
+'<text x="375" y="90" text-anchor="middle" font-size="9.5" fill="#222">&bull; <b>Entry-controlled:</b> tests first;</text>' +
+'<text x="375" y="106" text-anchor="middle" font-size="9.5" fill="#222">  runs 0 or more times</text>' +
+'<text x="375" y="132" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#b36b00">do { body; } while (cond);</text>' +
+'<text x="375" y="154" text-anchor="middle" font-size="9.5" fill="#222">&bull; <b>Exit-controlled:</b> runs &ge; 1 time</text>' +
+'<rect x="504" y="18" width="230" height="180" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="619" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">3. for() Loop</text>' +
+'<text x="619" y="68" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">for (init; test; step)</text>' +
+'<text x="619" y="92" text-anchor="middle" font-size="9.5" fill="#222">1. Init runs once at start</text>' +
+'<text x="619" y="110" text-anchor="middle" font-size="9.5" fill="#222">2. Test checked before body</text>' +
+'<text x="619" y="128" text-anchor="middle" font-size="9.5" fill="#222">3. Step runs after each pass</text>' +
+'<text x="619" y="160" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Best for known N iterations</text>' +
+'</svg>' +
+'<figcaption>Figure 3.1: PHP Multi-Way Selection (switch) and Iteration Constructs (while, do-while, for).</figcaption>' +
+'</figure>' +
+
+'<h2>2. Loop Control Statements: <code>break</code> &amp; <code>continue</code></h2>' +
+'<ul>' +
+'<li><b><code>break;</code></b> Immediately exits the innermost loop or <code>switch</code> block (accepts an optional numeric level like <code>break 2;</code> to exit nested loops).</li>' +
+'<li><b><code>continue;</code></b> Skips the remaining statements in the current iteration and jumps straight to the next loop condition/increment check.</li>' +
+'</ul>' +
+
+c('<?php\n' +
+  '$day = "WED";\n' +
+  'switch ($day) {\n' +
+  '  case "SAT": case "SUN": echo "Weekend Holiday"; break;\n' +
+  '  case "WED": echo "Mid-Week Lab Day"; break;\n' +
+  '  default: echo "Regular Working Day";\n' +
+  '}\n\n' +
+  '// for() loop generating dynamic HTML table rows\n' +
+  'for ($i = 1; $i <= 4; $i++) {\n' +
+  '  echo "Row $i: Square = " . ($i * $i) . "<br>";\n' +
+  '}\n' +
+  '?>',
+  '<div>' +
+  'Select Day Code: <select id="php_day" onchange="runSw()" style="padding:4px"><option value="MON">MON</option><option value="WED" selected>WED</option><option value="SAT">SAT</option><option value="SUN">SUN</option></select> ' +
+  '<span id="sw_out" style="margin-left:10px;font-family:Consolas,monospace">Output: <b style="color:#1f6b33">Mid-Week Lab Day</b></span><br><br>' +
+  '<div style="font-family:Consolas,monospace;font-size:.88rem">Row 1: Square = 1<br>Row 2: Square = 4<br>Row 3: Square = 9<br>Row 4: Square = 16</div>' +
+  '</div>' +
+  '<script>function runSw(){var d=document.getElementById("php_day").value;var msg=(d==="SAT"||d==="SUN")?"Weekend Holiday":(d==="WED")?"Mid-Week Lab Day":"Regular Working Day";document.getElementById("sw_out").innerHTML="Output: <b style=color:#1f6b33>"+msg+"</b>";}<\/script>',
+  'PHP switch() & for() Loop Worked Example') +
+
+pc(
+  ['<b>Clean menu &amp; route dispatching:</b> <code>switch()</code> avoids repeating <code>$choice == ...</code> across dozens of <code>elseif</code> clauses.',
+   '<b>Dynamic HTML generation:</b> PHP loops generate entire HTML tables, dropdown lists, and database result rows in 4 lines of code.'],
+  ['<b>Loose comparison (<code>==</code>) quirk in <code>switch()</code>:</b> <code>switch(0)</code> can unexpectedly match <code>case "abc":</code> in older PHP versions (PHP 8+ introduced strict <code>match()</code>).',
+   '<b>Infinite <code>while()</code> loops:</b> Forgetting <code>$i++</code> inside a <code>while</code> body hangs the PHP script until <code>max_execution_time</code> (30s) expires.']
+)
+);
+
+/* TOPIC 2: PHP FUNCTIONS */
+add('Unit III','2. PHP Functions: User-Defined, Parameters, Return Values & Variable Scope',
+'<h2>1. Defining &amp; Calling PHP Functions</h2>' +
+'<p>A <b>PHP Function</b> is a reusable named block of code declared with the <b><code>function</code></b> keyword. Function names are <b>case-insensitive</b> in PHP and execute only when invoked.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 195" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="20" width="340" height="155" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="188" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Pass-by-Value (Default) &amp; Default Params</text>' +
+'<text x="188" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">function calcTotal($price, $tax = 0.18)</text>' +
+'<text x="188" y="96" text-anchor="middle" font-size="9.5" fill="#222">&bull; Receives a copy of caller\'s argument</text>' +
+'<text x="188" y="114" text-anchor="middle" font-size="9.5" fill="#222">&bull; Optional arguments use default values</text>' +
+'<text x="188" y="132" text-anchor="middle" font-size="9.5" fill="#222">&bull; <code>return</code> sends result back to caller</text>' +
+'<text x="188" y="156" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Original caller variable stays untouched</text>' +
+'<rect x="392" y="20" width="340" height="155" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="562" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">2. Pass-by-Reference (&amp;$param) &amp; Scope</text>' +
+'<text x="562" y="72" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">function addBonus(&amp;$marks, $pts)</text>' +
+'<text x="562" y="96" text-anchor="middle" font-size="9.5" fill="#222">&bull; Ampersand <code>&amp;</code> aliases original variable</text>' +
+'<text x="562" y="114" text-anchor="middle" font-size="9.5" fill="#222">&bull; Modifying <code>$marks</code> updates caller directly</text>' +
+'<text x="562" y="132" text-anchor="middle" font-size="9.5" fill="#222">&bull; Outer globals require <code>global $x;</code></text>' +
+'<text x="562" y="156" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">static $count retains value across calls</text>' +
+'</svg>' +
+'<figcaption>Figure 3.2: PHP Function Parameter Passing (Pass-by-Value with Default Arguments vs. Pass-by-Reference &amp;) and Scope Rules.</figcaption>' +
+'</figure>' +
+
+'<h2>2. PHP Variable Scope Rules (Crucial Exam Difference from C/JS!)</h2>' +
+'<ul>' +
+'<li><b>Local Scope:</b> Variables created inside a function exist only inside that function.</li>' +
+'<li><b>Global Scope &amp; the <code>global</code> Keyword:</b> Unlike C or JavaScript, a PHP function <b>cannot directly read a variable declared outside the function</b> unless it explicitly declares <code>global $var;</code> or reads <code>$GLOBALS[\'var\']</code>.</li>' +
+'<li><b><code>static</code> Variables:</b> Normally local variables vanish when a function finishes; declaring <code>static $calls = 0;</code> preserves its value between repeated calls.</li>' +
+'</ul>' +
+
+c('<?php\n' +
+  'function calculateBill(float $amt, float $gst = 0.18): float {\n' +
+  '  return $amt + ($amt * $gst);\n' +
+  '}\n' +
+  'function applyDiscount(&$price, $off) { $price -= $off; }\n\n' +
+  '$item = 1000;\n' +
+  'applyDiscount($item, 150);                  // $item becomes 850 by reference\n' +
+  'echo "Final Bill: Rs. " . calculateBill($item); // 850 + 18% GST = Rs. 1003\n' +
+  '?>',
+  '<div style="font-family:Consolas,monospace;font-size:.9rem">Discounted Base Price ($item modified via &amp;): <b>Rs. 850</b><br>Final Bill with 18% Default GST: <b style="color:#1f6b33">Rs. 1003</b></div>',
+  'PHP Default Arguments, Type Declarations & Pass-by-Reference Example') +
+
+pc(
+  ['<b>Modular code reuse across pages:</b> Store shared helpers in <code>functions.php</code> and import via <code>require_once "functions.php";</code>.',
+   '<b>Strict type safety (PHP 7/8):</b> Scalar type hints (<code>int, float, string, array</code>) and return types catch bugs early.'],
+  ['<b>Global scope isolation surprise:</b> Forgetting <code>global $conn;</code> inside a helper function causes an "Undefined variable" warning even when <code>$conn</code> is defined at the top of the file.']
+)
+);
+
+/* TOPIC 3: PHP ARRAYS — CREATING, MODIFYING, PROCESSING WITH LOOPS, FORMS & ARRAY FUNCTIONS */
+add('Unit III','3. PHP Arrays: Creating, Modifying, Loops, Form Selections & Array Functions',
+'<h2>1. Three Types of PHP Arrays &amp; Modifying Elements</h2>' +
+'<p>In PHP, an <b>Array</b> is an ordered map capable of holding multiple values of mixed types inside a single variable, created using <code>array(...)</code> or short bracket syntax <b><code>[...]</code></b>:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="16" y="18" width="228" height="178" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="130" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">1. Indexed Array</text>' +
+'<text x="130" y="66" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">$c = ["Red", "Green", "Blue"];</text>' +
+'<text x="130" y="92" text-anchor="middle" font-size="9.5" fill="#222">[0] &rArr; "Red"</text>' +
+'<text x="130" y="110" text-anchor="middle" font-size="9.5" fill="#222">[1] &rArr; "Green"</text>' +
+'<text x="130" y="128" text-anchor="middle" font-size="9.5" fill="#222">[2] &rArr; "Blue"</text>' +
+'<text x="130" y="164" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">$c[] = "Gold"; // Appends [3]</text>' +
+'<rect x="261" y="18" width="228" height="178" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="375" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">2. Associative Array</text>' +
+'<text x="375" y="66" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">$s = ["id"=&gt;101, "cgpa"=&gt;9.1];</text>' +
+'<text x="375" y="92" text-anchor="middle" font-size="9.5" fill="#222">Named string keys (=&gt;)</text>' +
+'<text x="375" y="110" text-anchor="middle" font-size="9.5" fill="#222">$s["cgpa"] = 9.4; // Update</text>' +
+'<text x="375" y="128" text-anchor="middle" font-size="9.5" fill="#222">unset($s["id"]); // Delete</text>' +
+'<text x="375" y="164" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#b36b00">Works like HashMap / Dict</text>' +
+'<rect x="506" y="18" width="228" height="178" rx="8" fill="#e8f5ec" stroke="#1f6b33" stroke-width="2"/>' +
+'<text x="620" y="42" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">3. Multidimensional Array</text>' +
+'<text x="620" y="66" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">$grid = [[10,20], [30,40]];</text>' +
+'<text x="620" y="92" text-anchor="middle" font-size="9.5" fill="#222">Arrays nested inside arrays</text>' +
+'<text x="620" y="110" text-anchor="middle" font-size="9.5" fill="#222">$grid[1][0] &rArr; 30</text>' +
+'<text x="620" y="128" text-anchor="middle" font-size="9.5" fill="#222">Represents DB rows/tables</text>' +
+'<text x="620" y="164" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b33">Traversed with foreach</text>' +
+'</svg>' +
+'<figcaption>Figure 3.3: Three Types of PHP Arrays (Indexed, Associative Key-Value Map, and Multidimensional) with Modification Syntax.</figcaption>' +
+'</figure>' +
+
+'<h2>2. Processing Arrays with Loops &amp; Grouping Form Selections with Arrays</h2>' +
+'<ul>' +
+'<li><b>The <code>foreach</code> Loop (Built Specifically for Arrays):</b>' +
+'<ul>' +
+'<li>Value-only syntax: <code>foreach ($colors as $val) { echo $val; }</code></li>' +
+'<li>Key + Value syntax: <code>foreach ($student as $key =&gt; $val) { echo "$key : $val"; }</code></li>' +
+'</ul>' +
+'</li>' +
+'<li><b>Grouping HTML Form Selections with Array Names (<code>name="skills[]"</code>):</b> When an HTML form has multiple checkboxes or a <code>&lt;select multiple&gt;</code> dropdown, appending empty square brackets <b><code>[]</code></b> to the HTML <code>name</code> attribute tells PHP to automatically collect all checked values into an indexed array inside <b><code>$_POST[\'skills\']</code></b>!</li>' +
+'</ul>' +
+
+'<h2>3. Essential Built-In PHP Array Functions</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Function</th><th>Action Performed</th><th>Example</th></tr>' +
+'<tr><td><b><code>count($arr)</code></b></td><td>Returns total number of elements</td><td><code>count(["A","B","C"])</code> &rarr; <code>3</code></td></tr>' +
+'<tr><td><b><code>array_push() / array_pop()</code></b></td><td>Appends element(s) to end / removes &amp; returns last element</td><td><code>array_push($a, "PHP")</code></td></tr>' +
+'<tr><td><b><code>in_array($val, $arr)</code></b></td><td>Checks if a value exists inside an array (returns <code>bool</code>)</td><td><code>in_array("PHP", $skills)</code> &rarr; <code>true</code></td></tr>' +
+'<tr><td><b><code>array_merge($a1, $a2)</code></b></td><td>Combines two or more arrays into one array</td><td><code>array_merge([1,2], [3,4])</code> &rarr; <code>[1,2,3,4]</code></td></tr>' +
+'<tr><td><b><code>sort() / rsort()</code></b></td><td>Sorts an indexed array ascending / descending (re-indexes keys)</td><td><code>sort($nums)</code></td></tr>' +
+'<tr><td><b><code>asort() / ksort()</code></b></td><td>Sorts an associative array by <b>value</b> (<code>asort</code>) or by <b>key</b> (<code>ksort</code>) while preserving key associations</td><td><code>asort($marks)</code></td></tr>' +
+'<tr><td><b><code>implode() / explode()</code></b></td><td>Joins array into string (<code>implode(", ", $a)</code>) / splits string into array (<code>explode(",", $str)</code>)</td><td><code>implode("-", ["2026","12","15"])</code></td></tr>' +
+'</table></div>' +
+
+c('<!-- HTML Form grouping checkboxes into a PHP array -->\n' +
+  '<form method="post">\n' +
+  '  <input type="checkbox" name="skills[]" value="PHP"> PHP\n' +
+  '  <input type="checkbox" name="skills[]" value="MySQL"> MySQL\n' +
+  '  <input type="checkbox" name="skills[]" value="JavaScript"> JavaScript\n' +
+  '</form>\n\n' +
+  '<?php\n' +
+  'if (!empty($_POST["skills"])) {\n' +
+  '  echo "Selected (" . count($_POST["skills"]) . "): " . implode(", ", $_POST["skills"]);\n' +
+  '}\n' +
+  '?>',
+  '<div>' +
+  'Test Form Array Grouping (<code>name="skills[]"</code>): ' +
+  '<label><input type="checkbox" class="sk_cb" value="PHP" checked onchange="simFormArr()"> PHP</label> ' +
+  '<label><input type="checkbox" class="sk_cb" value="MySQL" checked onchange="simFormArr()"> MySQL</label> ' +
+  '<label><input type="checkbox" class="sk_cb" value="JavaScript" onchange="simFormArr()"> JavaScript</label> ' +
+  '<label><input type="checkbox" class="sk_cb" value="HTML/CSS" onchange="simFormArr()"> HTML/CSS</label>' +
+  '<div id="fa_out" style="margin-top:8px;font-family:Consolas,monospace;font-size:.88rem"></div>' +
+  '</div>' +
+  '<script>function simFormArr(){var arr=[...document.querySelectorAll(".sk_cb:checked")].map(x=>x.value);document.getElementById("fa_out").innerHTML="$_POST[\'skills\'] = "+JSON.stringify(arr)+" | count() = <b>"+arr.length+"</b> | implode(\', \') = <b style=color:#1f6b33>\\""+arr.join(", ")+"\\"</b>";}simFormArr();<\/script>',
+  'Live HTML Form Array Selection (name="skills[]") & implode() Simulator') +
+
+pc(
+  ['<b>All-in-one flexible data structure:</b> A single PHP array works simultaneously as a dynamic list, stack, queue, dictionary/hash map, and database table.',
+   '<b>Effortless multi-checkbox form handling:</b> Adding <code>[]</code> to HTML input names eliminates manual <code>skill1, skill2, skill3</code> parsing.'],
+  ['<b>Higher memory consumption than fixed C arrays:</b> Because PHP arrays store internal hash tables for every element, storing 1 million integers uses significantly more RAM than a typed array.',
+   '<b><code>sort()</code> destroys associative string keys:</b> Using <code>sort()</code> instead of <code>asort()</code> on an associative array overwrites string keys with <code>0, 1, 2...</code>.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit III (Control, Functions & Arrays)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live Simulators, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - PHP Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

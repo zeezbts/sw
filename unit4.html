@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP Programming: Unit IV (PHP Advanced Concepts - File Handling) In-Depth</title>
+<style>
+:root{--g:#2f8d46;--gd:#1f6b33;--gl:#e8f5ec;--bg:#fff;--ink:#222;--mut:#666;--line:#ddd;--side:#f7f9f8;--code:#f4f4f4;--ch:#2b2b2b;--bad:#fdecea;--badb:#c0392b;--warn:#fff8e6;--warnb:#d9822b}
+@media(prefers-color-scheme:dark){:root{--g:#4cc26b;--gd:#2f8d46;--gl:#17301f;--bg:#161a17;--ink:#e6e6e6;--mut:#9a9a9a;--line:#2e332f;--side:#1b201c;--code:#0f120f;--ch:#2e332f;--bad:#321a18;--badb:#e46a5d;--warn:#2d2412;--warnb:#e0a145}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Verdana,"Segoe UI",system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:10}
+header b{font-size:1.2rem}
+#menu{display:none;background:none;border:1px solid #fff;color:#fff;border-radius:4px;padding:4px 10px;font-size:1rem;cursor:pointer}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+aside{width:300px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:14px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
+aside h3{margin:14px 18px 4px;font-size:.85rem;color:var(--gd);text-transform:uppercase;letter-spacing:.5px}
+aside a{display:block;padding:7px 18px;color:var(--ink);text-decoration:none;font-size:.88rem;border-left:3px solid transparent;line-height:1.35}
+aside a:hover{background:var(--gl)}
+aside a.on{background:var(--gl);border-left-color:var(--g);color:var(--gd);font-weight:bold}
+main{flex:1;min-width:0;max-width:900px;padding:24px 32px 60px}
+h1{font-size:1.85rem;margin:0 0 6px;color:var(--gd);line-height:1.25}
+.meta{color:var(--mut);font-size:.85rem;margin-bottom:18px;border-bottom:2px solid var(--g);padding-bottom:10px}
+h2{font-size:1.3rem;margin:32px 0 10px;border-left:4px solid var(--g);padding-left:10px}
+h3.s{font-size:1.08rem;margin:22px 0 6px;color:var(--gd)}
+p,ul,ol{margin:10px 0}
+li{margin:5px 0}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font:.88em Consolas,monospace}
+.cb{margin:14px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ch{background:var(--ch);color:#ddd;font-size:.75rem;padding:4px 12px}
+pre{margin:0;padding:12px 14px;background:var(--code);overflow-x:auto;font:.86rem/1.5 Consolas,"Courier New",monospace}
+pre code{background:none;padding:0}
+.out{border-top:1px dashed var(--line);background:var(--gl)}
+.out b{display:block;padding:3px 14px 0;font-size:.75rem;color:var(--gd)}
+.out .render{padding:14px 16px;font-family:inherit;color:var(--ink)}
+.note{background:var(--gl);border-left:4px solid var(--g);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.bad{background:var(--bad);border-left:4px solid var(--badb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnb);padding:12px 14px;margin:16px 0;border-radius:0 4px 4px 0}
+.diag{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--side);text-align:center}
+.diag svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.diag figcaption{font-size:.82rem;color:var(--mut);margin-top:8px;font-style:italic}
+.proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.pros{background:var(--gl);border:1px solid var(--g);border-radius:6px;padding:12px 14px}
+.cons{background:var(--bad);border:1px solid var(--badb);border-radius:6px;padding:12px 14px}
+.pros h4,.cons h4{margin:0 0 6px;font-size:.95rem}
+.pros h4{color:var(--gd)}
+.cons h4{color:var(--badb)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--g);color:#fff}
+.tw{overflow-x:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px}
+.nav button{background:var(--g);color:#fff;border:0;padding:9px 18px;border-radius:5px;cursor:pointer;font:inherit;font-size:.9rem}
+.nav button:hover{background:var(--gd)}
+@media(max-width:800px){#menu{display:block}aside{position:fixed;left:-310px;top:52px;z-index:9;transition:left .2s}aside.open{left:0}main{padding:18px}.proscons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="Topics">Topics</button><b>PHP Programming &mdash; Unit IV (File Handling)</b></header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<script>
+const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=(code,out,lang)=>'<div class="cb"><div class="ch">'+(lang||'Worked Example & Interactive Simulator')+'</div><pre><code>'+e(code.trim())+'</code></pre>'+(out!==undefined?'<div class="out"><b>Result &amp; Interactive Output</b><div class="render">'+out+'</div></div>':'')+'</div>';
+const pc=(pros,cons)=>'<div class="proscons"><div class="pros"><h4>&#10004; Advantages</h4><ul>'+pros.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="cons"><h4>&#10008; Disadvantages &amp; Limitations</h4><ul>'+cons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>';
+const T=[];
+const add=(u,t,h)=>T.push({u,t,h});
+
+/* TOPIC 1: PHP FILE SYSTEM ARCHITECTURE, MODES & WRITING FILES */
+add('Unit IV','1. PHP File System Architecture, File Modes & Writing Files',
+'<h2>1. Why Server-Side File Handling Matters in PHP</h2>' +
+'<p>Variables and arrays in PHP live inside volatile server RAM—the moment a PHP script finishes sending HTML to the browser, all variables vanish. <b>PHP File Handling</b> allows server-side scripts to create, write, append, read, and manage persistent files (logs, CSV exports, JSON configs, visitor counters, and text records) directly on the web server\'s disk.</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 205" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="18" y="25" width="195" height="155" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="115" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f6b33">1. Open Stream (fopen)</text>' +
+'<text x="115" y="76" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">$fp = fopen($file, $mode)</text>' +
+'<text x="115" y="102" text-anchor="middle" font-size="9.5" fill="#222">Returns a <b>File Handle</b></text>' +
+'<text x="115" y="118" text-anchor="middle" font-size="9.5" fill="#222">(resource pointer) and sets</text>' +
+'<text x="115" y="134" text-anchor="middle" font-size="9.5" fill="#222">cursor at BOF or EOF</text>' +
+'<text x="115" y="162" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0392b">or die("Cannot open!")</text>' +
+'<line x1="213" y1="102" x2="265" y2="102" stroke="#2f8d46" stroke-width="2.5"/><polygon points="265,97 275,102 265,107" fill="#2f8d46"/>' +
+'<rect x="275" y="25" width="200" height="155" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="375" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#b36b00">2. Read / Write / Lock</text>' +
+'<text x="375" y="76" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">fwrite($fp, $text)</text>' +
+'<text x="375" y="96" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">fread() / fgets() / fgetc()</text>' +
+'<text x="375" y="122" text-anchor="middle" font-size="9.5" fill="#222">Optional <code>flock($fp, LOCK_EX)</code></text>' +
+'<text x="375" y="138" text-anchor="middle" font-size="9.5" fill="#222">prevents concurrent write</text>' +
+'<text x="375" y="154" text-anchor="middle" font-size="9.5" fill="#222">corruption from 2 users</text>' +
+'<line x1="475" y1="102" x2="527" y2="102" stroke="#2f8d46" stroke-width="2.5"/><polygon points="527,97 537,102 527,107" fill="#2f8d46"/>' +
+'<rect x="537" y="25" width="195" height="155" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="634" y="50" text-anchor="middle" font-size="12" font-weight="bold" fill="#c0392b">3. Close Stream (fclose)</text>' +
+'<text x="634" y="76" text-anchor="middle" font-size="10" font-family="Consolas,monospace" fill="#111">fclose($fp);</text>' +
+'<text x="634" y="102" text-anchor="middle" font-size="9.5" fill="#222">Flushes buffered bytes</text>' +
+'<text x="634" y="118" text-anchor="middle" font-size="9.5" fill="#222">to disk, releases OS file</text>' +
+'<text x="634" y="134" text-anchor="middle" font-size="9.5" fill="#222">lock, and frees RAM</text>' +
+'<text x="634" y="162" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0392b">Mandatory Best Practice</text>' +
+'</svg>' +
+'<figcaption>Figure 4.1: Three-Stage PHP File Stream Lifecycle (fopen &rarr; fwrite/fread &rarr; fclose).</figcaption>' +
+'</figure>' +
+
+'<h2>2. PHP <code>fopen()</code> File Modes Reference Table</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Mode</th><th>Access Type</th><th>File Pointer Position</th><th>If File Already Exists</th><th>If File Does Not Exist</th></tr>' +
+'<tr><td><code>"r"</code></td><td>Read Only</td><td>Beginning (<code>BOF</code>)</td><td>Opens normally for reading</td><td>Fails (returns <code>false</code> + Warning)</td></tr>' +
+'<tr><td><code>"r+"</code></td><td>Read &amp; Write</td><td>Beginning (<code>BOF</code>)</td><td>Overwrites starting from byte 0</td><td>Fails (returns <code>false</code>)</td></tr>' +
+'<tr><td><code>"w"</code></td><td>Write Only</td><td>Beginning (<code>BOF</code>)</td><td><b>Truncates (erases) all existing content to 0 bytes!</b></td><td>Attempts to create a new file</td></tr>' +
+'<tr><td><code>"w+"</code></td><td>Read &amp; Write</td><td>Beginning (<code>BOF</code>)</td><td><b>Truncates (erases) all existing content to 0 bytes!</b></td><td>Attempts to create a new file</td></tr>' +
+'<tr><td><code>"a"</code></td><td>Append (Write Only)</td><td>End of File (<code>EOF</code>)</td><td>Preserves data; writes strictly at end</td><td>Attempts to create a new file</td></tr>' +
+'<tr><td><code>"a+"</code></td><td>Read &amp; Append</td><td>End of File (<code>EOF</code>)</td><td>Preserves data; appends at end</td><td>Attempts to create a new file</td></tr>' +
+'<tr><td><code>"x"</code> / <code>"x+"</code></td><td>Exclusive Create</td><td>Beginning (<code>BOF</code>)</td><td><b>Fails (returns <code>false</code>)</b> to prevent accidental overwrite</td><td>Creates brand-new file safely</td></tr>' +
+'</table></div>' +
+
+'<h2>3. Writing &amp; Appending Data to Files (<code>fwrite()</code> vs. <code>file_put_contents()</code>)</h2>' +
+c('<?php\n' +
+  '// Method 1: Stream-based writing with fopen() + fwrite() + fclose()\n' +
+  '$fp = fopen("students.txt", "w") or die("Unable to open file!");\n' +
+  'fwrite($fp, "101, Ananya, CSE, 92\\n");\n' +
+  'fwrite($fp, "102, Karthik, IT, 88\\n");\n' +
+  'fclose($fp);\n\n' +
+  '// Appending a new record safely without erasing old records\n' +
+  '$fp = fopen("students.txt", "a");\n' +
+  'fwrite($fp, "103, Meera, AI&DS, 95\\n");\n' +
+  'fclose($fp);\n\n' +
+  '// Method 2: One-line shortcut (combines fopen + fwrite + fclose)\n' +
+  'file_put_contents("log.txt", "User login at " . date("H:i:s") . "\\n", FILE_APPEND | LOCK_EX);\n' +
+  '?>',
+  '<b>students.txt contents on server disk:</b><br><code>101, Ananya, CSE, 92<br>102, Karthik, IT, 88<br>103, Meera, AI&amp;DS, 95</code>',
+  'Writing & Appending Records in PHP') +
+
+pc(
+  ['<b>Zero database setup required:</b> Plain text, CSV, and JSON files work immediately on any PHP server without configuring MySQL.',
+   '<b><code>file_put_contents()</code> shorthand:</b> Performs atomic open, write, lock (<code>LOCK_EX</code>), and close in a single function call.'],
+  ['<b>Destructive <code>"w"</code> mode hazard:</b> Opening an existing file in <code>"w"</code> mode immediately wipes all prior contents to zero bytes.',
+   '<b>Concurrency bottlenecks at scale:</b> Simultaneous writes from hundreds of web visitors require file locking (<code>flock()</code>), making relational databases (MySQL) much faster for high-traffic apps.']
+)
+);
+
+/* TOPIC 2: READING DATA FROM A FILE & FILE UTILITY FUNCTIONS */
+add('Unit IV','2. Reading Data from a File (fread, fgets, fgetc, file_get_contents & file)',
+'<h2>1. Five Ways to Read Data from a File in PHP</h2>' +
+'<p>PHP provides both <b>low-level stream readers</b> (which move a file cursor sequentially until End-Of-File <code>feof()</code>) and <b>high-level whole-file readers</b>:</p>' +
+
+'<figure class="diag">' +
+'<svg viewBox="0 0 750 215" xmlns="http://www.w3.org/2000/svg">' +
+'<rect x="14" y="20" width="136" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="82" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">1. fread()</text>' +
+'<text x="82" y="70" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">fread($fp, $bytes)</text>' +
+'<text x="82" y="96" text-anchor="middle" font-size="9.5" fill="#222">Reads exact number</text>' +
+'<text x="82" y="112" text-anchor="middle" font-size="9.5" fill="#222">of bytes (use</text>' +
+'<text x="82" y="128" text-anchor="middle" font-size="9.5" fill="#222"><code>filesize()</code> for all)</text>' +
+'<text x="82" y="164" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Binary &amp; Bulk Read</text>' +
+'<rect x="160" y="20" width="136" height="175" rx="8" fill="#fff8e6" stroke="#d9822b" stroke-width="2"/>' +
+'<text x="228" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b36b00">2. fgets()</text>' +
+'<text x="228" y="70" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">fgets($fp)</text>' +
+'<text x="228" y="96" text-anchor="middle" font-size="9.5" fill="#222">Reads <b>one single</b></text>' +
+'<text x="228" y="112" text-anchor="middle" font-size="9.5" fill="#222"><b>line</b> up to <code>\\n</code> or</text>' +
+'<text x="228" y="128" text-anchor="middle" font-size="9.5" fill="#222">EOF per iteration</text>' +
+'<text x="228" y="164" text-anchor="middle" font-size="9" font-weight="bold" fill="#b36b00">Line-by-Line Loop</text>' +
+'<rect x="306" y="20" width="136" height="175" rx="8" fill="#fff" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="374" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1f6b33">3. fgetc()</text>' +
+'<text x="374" y="70" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">fgetc($fp)</text>' +
+'<text x="374" y="96" text-anchor="middle" font-size="9.5" fill="#222">Reads <b>one single</b></text>' +
+'<text x="374" y="112" text-anchor="middle" font-size="9.5" fill="#222"><b>character</b> at a</text>' +
+'<text x="374" y="128" text-anchor="middle" font-size="9.5" fill="#222">time until EOF</text>' +
+'<text x="374" y="164" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Char-by-Char Scan</text>' +
+'<rect x="452" y="20" width="136" height="175" rx="8" fill="#e8f5ec" stroke="#2f8d46" stroke-width="2"/>' +
+'<text x="520" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f6b33">4. file_get_contents</text>' +
+'<text x="520" y="70" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">($filename)</text>' +
+'<text x="520" y="96" text-anchor="middle" font-size="9.5" fill="#222">Reads entire file</text>' +
+'<text x="520" y="112" text-anchor="middle" font-size="9.5" fill="#222">into <b>one String</b> in</text>' +
+'<text x="520" y="128" text-anchor="middle" font-size="9.5" fill="#222">a single function</text>' +
+'<text x="520" y="164" text-anchor="middle" font-size="9" font-weight="bold" fill="#1f6b33">Fastest String Read</text>' +
+'<rect x="598" y="20" width="138" height="175" rx="8" fill="#fdecea" stroke="#c0392b" stroke-width="2"/>' +
+'<text x="667" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c0392b">5. file()</text>' +
+'<text x="667" y="70" text-anchor="middle" font-size="9.5" font-family="Consolas,monospace" fill="#111">file($filename)</text>' +
+'<text x="667" y="96" text-anchor="middle" font-size="9.5" fill="#222">Reads entire file</text>' +
+'<text x="667" y="112" text-anchor="middle" font-size="9.5" fill="#222">into an <b>Indexed</b></text>' +
+'<text x="667" y="128" text-anchor="middle" font-size="9.5" fill="#222"><b>Array of Lines</b></text>' +
+'<text x="667" y="164" text-anchor="middle" font-size="9" font-weight="bold" fill="#c0392b">Ready for foreach()</text>' +
+'</svg>' +
+'<figcaption>Figure 4.2: Comparison of PHP File Reading Functions (fread, fgets, fgetc, file_get_contents, and file).</figcaption>' +
+'</figure>' +
+
+'<h2>2. Line-by-Line Reading with <code>feof()</code> &amp; <code>fgets()</code> + Interactive File Reader</h2>' +
+c('<?php\n' +
+  '$filename = "students.txt";\n' +
+  'if (file_exists($filename)) {\n' +
+  '    $fp = fopen($filename, "r");\n' +
+  '    $lineNo = 1;\n' +
+  '    while (!feof($fp)) {              // Loop until End-Of-File marker\n' +
+  '        $line = fgets($fp);           // Read one line at a time\n' +
+  '        if (trim($line) !== "") {\n' +
+  '            echo "Record #$lineNo: " . htmlspecialchars($line) . "<br>";\n' +
+  '            $lineNo++;\n' +
+  '        }\n' +
+  '    }\n' +
+  '    fclose($fp);\n' +
+  '}\n' +
+  '?>',
+  '<div>' +
+  'Simulated Server File (<code>students.txt</code> — edit lines below to test <code>fgets()</code> / <code>feof()</code> loop):<br>' +
+  '<textarea id="php_file_txt" rows="3" oninput="simFileRead()" style="width:100%;max-width:520px;padding:6px;font-family:Consolas,monospace;margin-top:4px">101, Ananya, CSE, 92\n102, Karthik, IT, 88\n103, Meera, AI&DS, 95</textarea>' +
+  '<div id="php_file_out" style="margin-top:8px;font-family:Consolas,monospace;font-size:.88rem"></div>' +
+  '</div>' +
+  '<script>function simFileRead(){var raw=document.getElementById("php_file_txt").value;var lines=raw.split(/\\r?\\n/).filter(l=>l.trim()!=="");var html="<b>filesize():</b> "+raw.length+" bytes | <b>count(file()):</b> "+lines.length+" lines<br>";lines.forEach((l,i)=>{html+="Record #"+(i+1)+": <b>"+l.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</b><br>";});document.getElementById("php_file_out").innerHTML=html;}simFileRead();<\/script>',
+  'Live PHP fgets() + feof() File Stream Reader Simulator') +
+
+'<h2>3. Essential File System Utility Functions</h2>' +
+'<div class="tw"><table>' +
+'<tr><th>Function</th><th>Purpose &amp; Return Value</th></tr>' +
+'<tr><td><code>file_exists($path)</code></td><td>Returns <code>true</code> if the file or directory exists (always check before <code>fopen(..., "r")</code>).</td></tr>' +
+'<tr><td><code>filesize($path)</code></td><td>Returns file size in bytes (used as second argument to <code>fread($fp, filesize($path))</code>).</td></tr>' +
+'<tr><td><code>feof($fp)</code></td><td>Returns <code>true</code> once the file pointer reaches End-Of-File.</td></tr>' +
+'<tr><td><code>fseek($fp, $offset)</code> / <code>rewind($fp)</code></td><td>Moves the internal file pointer to a specific byte offset or resets it to byte 0.</td></tr>' +
+'<tr><td><code>copy($src, $dest)</code> / <code>rename($old, $new)</code></td><td>Duplicates a file or renames/moves it to another directory.</td></tr>' +
+'<tr><td><code>unlink($path)</code></td><td>Permanently deletes a file from the server disk.</td></tr>' +
+'</table></div>' +
+
+pc(
+  ['<b>Memory-efficient streaming with <code>fgets()</code>:</b> Can parse a 2 GB server log file line-by-line using only a few kilobytes of RAM.',
+   '<b>Built-in CSV parsing via <code>fgetcsv()</code>:</b> Automatically splits comma-separated rows into PHP arrays.'],
+  ['<b>Out-of-memory crash with <code>file_get_contents()</code> on huge files:</b> Loading a multi-gigabyte video or log into a single string exceeds PHP\'s <code>memory_limit</code>.',
+   '<b>Path Traversal security risk:</b> Passing unsanitized <code>$_GET[\'file\']</code> directly into <code>fopen()</code> or <code>unlink()</code> lets attackers read or delete sensitive server files—always validate with <code>basename()</code>.']
+)
+);
+
+/* ---------- UI ---------- */
+const side=document.getElementById('side'),main=document.getElementById('main');
+let html='<h3>Unit IV (PHP File Handling)</h3>';
+T.forEach((t,i)=>{html+='<a href="#t'+i+'" data-i="'+i+'">'+t.t+'</a>'});
+side.innerHTML=html;
+function show(){
+  let i=parseInt((location.hash.match(/^#t(\d+)$/)||[])[1]||0);
+  if(!(i>=0&&i<T.length))i=0;
+  const t=T[i];
+  main.innerHTML='<h1>'+t.t+'</h1><div class="meta">'+t.u+' &middot; Topic '+(i+1)+' of '+T.length+' &middot; Deep Dive with SVG Diagrams, Live File Stream Simulator, Pros &amp; Cons</div>'+t.h+
+  '<div class="nav"><button '+(i?'':'style="visibility:hidden" ')+'data-go="'+(i-1)+'">Previous</button><button '+(i<T.length-1?'':'style="visibility:hidden" ')+'data-go="'+(i+1)+'">Next</button></div>';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',+a.dataset.i===i));
+  side.classList.remove('open');window.scrollTo(0,0);document.title=t.t+' - PHP Tutorial';
+}
+main.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)location.hash='t'+b.dataset.go});
+document.getElementById('menu').onclick=()=>side.classList.toggle('open');
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
